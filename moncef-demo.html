@@ -3,29 +3,66 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Moncef (منصف) Demo Card — Atlas Coops &amp; Moncef Desk</title>
-  <meta name="description" content="Démonstration interactive Moncef / Jazolino WhatsApp AI : scénarios coopératives, persona sur mesure, tableau de bord support avec reprise humaine et architecture Pocket S20 FE." />
+  <title>Démo Moncef Live — Atlas Coops &amp; Moncef Desk</title>
+  <meta name="description" content="Démo WhatsApp IA Moncef (منصف) prête en 1 clic pour les directeurs CCIS : Argan, Miel, Safran, vocal Darija, commande B2B et reprise humaine." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Newsreader:opsz,wght@6..72,600;6..72,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./assets/shared.css" />
   <style>
-    .demo-top-grid {
+    .subtab-bar {
       display: grid;
-      grid-template-columns: 1fr;
-      gap: 1.15rem;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.35rem;
+      background: var(--paper-tint);
+      border: 1px solid var(--rule);
+      border-radius: 13px;
+      padding: 4px;
+      margin-bottom: 0.85rem;
     }
-    @media (min-width: 960px) {
-      .demo-top-grid {
-        grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
-        align-items: start;
-      }
+    .subtab-btn {
+      min-height: 44px;
+      border: 0;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--ink-soft);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 0.35rem 0.25rem;
+      line-height: 1.15;
+      position: relative;
     }
-    /* Simulated WhatsApp Frame */
+    .subtab-btn.is-active {
+      background: var(--surface);
+      color: var(--atlas-deep);
+      box-shadow: var(--shadow-sm);
+    }
+    .subtab-dot {
+      display: none;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--ochre-bright);
+      position: absolute;
+      top: 6px;
+      right: 6px;
+    }
+    .subtab-dot.is-visible {
+      display: block;
+    }
+    .tab-panel {
+      display: none;
+    }
+    .tab-panel.is-active {
+      display: block;
+    }
+    /* One-Tap Phone Frame Above the Fold */
     .phone-frame {
-      background: #12211d;
-      border-radius: 24px;
-      padding: 10px;
+      background: #10201c;
+      border-radius: 22px;
+      padding: 8px;
       box-shadow: var(--shadow-lg);
       max-width: 520px;
       width: 100%;
@@ -37,17 +74,22 @@
       background: var(--wa-bg);
       display: flex;
       flex-direction: column;
-      min-height: 490px;
-      max-height: 600px;
+      height: 360px;
+    }
+    @media (min-height: 760px) {
+      .phone-screen {
+        height: 400px;
+      }
     }
     .wa-header {
       background: var(--wa-header);
       color: #ffffff;
-      padding: 0.7rem 0.9rem;
+      padding: 0.6rem 0.85rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.6rem;
+      gap: 0.55rem;
+      flex-shrink: 0;
     }
     .wa-identity {
       display: flex;
@@ -64,12 +106,12 @@
       display: grid;
       place-items: center;
       font-weight: 800;
-      font-size: 0.9rem;
+      font-size: 0.95rem;
       flex-shrink: 0;
     }
     .wa-name {
       font-weight: 700;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       line-height: 1.15;
       white-space: nowrap;
       overflow: hidden;
@@ -77,37 +119,38 @@
     }
     .wa-sub {
       font-size: 0.71rem;
-      color: rgba(255, 255, 255, 0.85);
+      color: rgba(255, 255, 255, 0.88);
     }
     .wa-takeover-banner {
       background: var(--ochre-soft);
-      color: #5a3a05;
+      color: #5b3a05;
       border-bottom: 1px solid var(--ochre-border);
-      padding: 0.45rem 0.8rem;
+      padding: 0.42rem 0.75rem;
       font-size: 0.78rem;
       font-weight: 700;
       display: none;
       align-items: center;
       justify-content: space-between;
-      gap: 0.5rem;
+      gap: 0.45rem;
+      flex-shrink: 0;
     }
     .wa-takeover-banner.is-active {
       display: flex;
     }
     .wa-chat-log {
-      flex: 1;
+      flex: 1 1 auto;
       overflow-y: auto;
-      padding: 0.8rem;
+      padding: 0.7rem;
       display: flex;
       flex-direction: column;
-      gap: 0.55rem;
+      gap: 0.5rem;
     }
     .wa-msg {
       max-width: 88%;
-      padding: 0.52rem 0.72rem;
-      border-radius: 10px;
-      font-size: 0.84rem;
-      line-height: 1.48;
+      padding: 0.5rem 0.72rem;
+      border-radius: 11px;
+      font-size: 0.87rem;
+      line-height: 1.45;
       box-shadow: 0 1px 1px rgba(0, 0, 0, 0.08);
       white-space: pre-line;
       word-break: break-word;
@@ -116,34 +159,30 @@
       align-self: flex-start;
       background: var(--wa-in);
       color: var(--ink);
-      border-top-left-radius: 2px;
+      border-top-left-radius: 3px;
     }
     .wa-msg.is-out {
       align-self: flex-end;
       background: var(--wa-out);
       color: #102a1d;
-      border-top-right-radius: 2px;
+      border-top-right-radius: 3px;
     }
     .wa-msg.is-human {
       align-self: flex-end;
       background: #dbeafe;
       color: #102a49;
       border: 1px solid #93c5fd;
-      border-top-right-radius: 2px;
+      border-top-right-radius: 3px;
     }
     .wa-msg-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
-      margin-top: 0.3rem;
+      margin-top: 0.22rem;
       font-size: 0.68rem;
       color: var(--wa-meta);
     }
     .wa-trace-line {
       display: inline-block;
-      margin-top: 0.28rem;
-      padding: 0.12rem 0.38rem;
+      margin-top: 0.25rem;
+      padding: 0.1rem 0.36rem;
       border-radius: 4px;
       background: rgba(7, 94, 84, 0.1);
       color: #0b4a42;
@@ -154,7 +193,7 @@
       display: inline-flex;
       align-items: center;
       gap: 2px;
-      height: 16px;
+      height: 14px;
       vertical-align: middle;
       margin-inline-end: 0.35rem;
     }
@@ -164,86 +203,117 @@
       background: var(--wa-accent);
       border-radius: 2px;
     }
-    .wa-triggers {
-      padding: 0.5rem 0.65rem;
-      background: #f3f0eb;
-      border-top: 1px solid #dad2c6;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.32rem;
-    }
-    .wa-chip-btn {
-      border: 1px solid var(--atlas-border);
-      background: #ffffff;
-      color: var(--atlas-deep);
-      border-radius: 999px;
-      padding: 0.26rem 0.6rem;
-      font-family: inherit;
-      font-size: 0.72rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .wa-chip-btn:hover {
-      background: var(--atlas-soft);
-    }
-    .wa-chip-btn.is-warn {
-      border-color: var(--ochre-border);
-      color: var(--ochre);
-    }
     .wa-composer {
       display: flex;
       gap: 0.4rem;
-      padding: 0.5rem 0.65rem;
+      padding: 0.45rem 0.6rem;
       background: #ebe7e0;
       border-top: 1px solid #d4ccc0;
+      flex-shrink: 0;
     }
     .wa-composer input {
+      min-height: 44px;
       border-radius: 999px;
-      padding: 0.44rem 0.85rem;
-      font-size: 0.84rem;
+      padding: 0.4rem 0.85rem;
+      font-size: 0.94rem;
     }
-    /* Dashboard & Persona Controls */
-    .sse-dot {
-      display: inline-block;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #16a34a;
-      margin-inline-end: 0.35rem;
-      animation: pulse-sse 1.8s infinite;
+    .wa-composer .btn {
+      min-height: 44px;
+      border-radius: 999px;
+      padding: 0 0.95rem;
     }
-    @keyframes pulse-sse {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.35; }
+    /* 6 Giant 1-Tap Demo Buttons Right Below the Phone */
+    .demo-pad {
+      max-width: 520px;
+      margin: 0.7rem auto 0;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.45rem;
     }
-    .thread-row {
-      border: 1px solid var(--rule);
-      border-radius: var(--radius-sm);
-      padding: 0.58rem 0.72rem;
-      background: var(--paper);
+    .demo-tap-btn {
+      min-height: 50px;
+      padding: 0.42rem 0.35rem;
+      border-radius: 12px;
+      border: 1.5px solid var(--rule-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
       display: flex;
-      flex-direction: column;
-      gap: 0.2rem;
+      align-items: center;
+      justify-content: center;
+      gap: 0.25rem;
+      text-align: center;
+      line-height: 1.15;
     }
-    .thread-row.is-escalated {
-      border-color: var(--ochre-border);
+    .demo-tap-btn:hover {
+      background: var(--paper-tint);
+    }
+    .demo-tap-btn.is-active {
+      background: var(--atlas-soft);
+      border-color: var(--atlas);
+      color: var(--atlas-deep);
+    }
+    .demo-tap-btn.is-takeover {
       background: var(--ochre-soft);
+      border-color: var(--ochre-border);
+      color: #6b4305;
+    }
+    .demo-tap-btn.is-takeover.is-paused {
+      background: var(--atlas-deep);
+      border-color: var(--atlas-deep);
+      color: #ffffff;
+    }
+    .demo-secondary-row {
+      max-width: 520px;
+      margin: 0.5rem auto 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.45rem;
+    }
+    /* Persona / Dashboard / Tech Tabs */
+    .persona-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.5rem;
+    }
+    .persona-btn {
+      min-height: 62px;
+      text-align: start;
+      padding: 0.65rem 0.75rem;
+      border: 1.5px solid var(--rule-strong);
+      border-radius: 12px;
+      background: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .persona-btn span {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+      margin-top: 0.15rem;
+    }
+    .persona-btn.is-active {
+      background: var(--atlas-soft);
+      border-color: var(--atlas);
+      color: var(--atlas-deep);
     }
     .catalog-mini {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.81rem;
+      font-size: 0.86rem;
     }
     .catalog-mini th,
     .catalog-mini td {
-      padding: 0.38rem 0.5rem;
+      padding: 0.45rem 0.5rem;
       border-bottom: 1px solid var(--rule);
       text-align: start;
-    }
-    .catalog-mini th {
-      color: var(--ink-muted);
-      font-weight: 700;
-      font-size: 0.74rem;
     }
     .pulse-kpi-row {
       display: grid;
@@ -253,94 +323,59 @@
     .pulse-kpi {
       background: var(--paper);
       border: 1px solid var(--rule);
-      border-radius: var(--radius-sm);
-      padding: 0.55rem;
+      border-radius: 10px;
+      padding: 0.65rem;
     }
     .pulse-kpi .k-lbl {
-      font-size: 0.7rem;
+      font-size: 0.72rem;
       color: var(--ink-muted);
       font-weight: 600;
     }
     .pulse-kpi .k-val {
       font-family: var(--font-mono);
-      font-size: 1rem;
+      font-size: 1.08rem;
       font-weight: 700;
       color: var(--ink);
-      margin-top: 0.12rem;
+      margin-top: 0.15rem;
     }
-    .persona-tabs {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 0.4rem;
+    .sse-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #16a34a;
+      margin-inline-end: 0.3rem;
     }
-    .persona-btn {
-      text-align: start;
-      padding: 0.5rem 0.65rem;
-      border: 1px solid var(--rule-strong);
-      border-radius: var(--radius-sm);
-      background: var(--surface);
-      color: var(--ink);
-      font-family: inherit;
-      font-size: 0.8rem;
-      font-weight: 600;
-      cursor: pointer;
+    .thread-row {
+      border: 1px solid var(--rule);
+      border-radius: 10px;
+      padding: 0.65rem 0.75rem;
+      background: var(--paper);
     }
-    .persona-btn span {
-      display: block;
-      font-size: 0.71rem;
-      font-weight: 400;
-      color: var(--ink-muted);
-      margin-top: 0.1rem;
-    }
-    .persona-btn.is-active {
-      background: var(--atlas-soft);
-      border-color: var(--atlas);
-      color: var(--atlas-deep);
+    .thread-row.is-escalated {
+      border-color: var(--ochre-border);
+      background: var(--ochre-soft);
     }
     .arch-card {
       background: var(--surface);
       border: 1px solid var(--rule);
       border-top: 3px solid var(--cobalt);
-      border-radius: var(--radius-md);
-      padding: 1rem 1.1rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.55rem;
+      border-radius: 14px;
+      padding: 1rem;
     }
     .arch-card h3 {
-      margin: 0;
+      margin: 0.45rem 0 0.4rem;
       font-family: var(--font-display);
       font-size: 1.12rem;
     }
     .arch-list {
       margin: 0;
       padding-inline-start: 1.15rem;
-      font-size: 0.83rem;
+      font-size: 0.86rem;
       color: var(--ink-soft);
     }
     .arch-list li + li {
-      margin-top: 0.3rem;
-    }
-    .cloner-steps {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 0.55rem;
-      margin-top: 0.35rem;
-    }
-    .cloner-step {
-      display: flex;
-      align-items: flex-start;
-      gap: 0.55rem;
-      background: var(--paper);
-      border: 1px solid var(--rule);
-      border-radius: var(--radius-sm);
-      padding: 0.52rem 0.65rem;
-      font-size: 0.8rem;
-    }
-    .cloner-step strong {
-      font-family: var(--font-mono);
-      color: var(--cobalt);
-      flex-shrink: 0;
+      margin-top: 0.32rem;
     }
   </style>
 </head>
@@ -348,233 +383,192 @@
   <div class="zellige-strip no-print" aria-hidden="true"></div>
   <header class="masthead no-print">
     <div class="masthead-inner">
-      <div class="brand-row">
-        <a href="./index.html" class="brand">
-          <span class="brand-mark" aria-hidden="true">A</span>
-          <span class="brand-text">
-            <span class="brand-title">Atlas Coops &amp; Moncef Desk</span>
-            <span class="brand-sub">Outil 3 · Moncef (منصف) Demo Card</span>
-          </span>
-        </a>
-        <span class="status-pill-top"><span class="status-dot" aria-hidden="true"></span>Réf. Jazolino Do Brazil</span>
-      </div>
-      <nav class="nav-links" aria-label="Navigation principale">
-        <a href="./index.html" class="nav-link">Company Hub</a>
-        <a href="./pitch-builder.html" class="nav-link"><span class="nav-num">1</span> Pitch Builder</a>
-        <a href="./qa-simulator.html" class="nav-link"><span class="nav-num">2</span> Q&amp;A Simulator</a>
-        <a href="./moncef-demo.html" class="nav-link is-active" aria-current="page"><span class="nav-num">3</span> Moncef Démo</a>
-        <a href="./collab-onepager.html" class="nav-link"><span class="nav-num">4</span> One-Pager PDF</a>
+      <a href="./index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">A</span>
+        <span class="brand-text">
+          <span class="brand-title">Démo Moncef</span>
+          <span class="brand-sub">Réf. Jazolino Do Brazil · Live</span>
+        </span>
+      </a>
+      <nav class="desktop-nav" aria-label="Navigation principale">
+        <a href="./index.html" class="nav-link">Accueil</a>
+        <a href="./pitch-builder.html" class="nav-link">Pitch</a>
+        <a href="./qa-simulator.html" class="nav-link">Q&amp;A</a>
+        <a href="./moncef-demo.html" class="nav-link is-active" aria-current="page">Démo</a>
+        <a href="./collab-onepager.html" class="nav-link">PDF</a>
       </nav>
+      <div class="header-actions">
+        <button type="button" class="top-pill-btn" data-open-edit-drawer>✏️ Infos</button>
+        <button type="button" class="top-pill-btn is-send" data-open-send-drawer>⚡ Envoyer</button>
+      </div>
     </div>
   </header>
 
   <main class="main-wrap">
-    <div class="page-head">
-      <div class="page-head-copy">
-        <div class="page-kicker">
-          <span class="badge badge-cobalt">Outil 3 · Architecture vérifiée Jazolino / Omniroute</span>
-          <span class="badge badge-ochre">Chat = simulation démo offline</span>
-        </div>
-        <h1 class="page-title">Moncef (<bdi dir="rtl" class="ar">منصف</bdi>) — WhatsApp AI pour Coopératives</h1>
-        <p class="page-desc">
-          Basé sur la plateforme réelle déployée pour <strong>Jazolino Do Brazil</strong> (Rue Al Araar, Casablanca · <span class="mono">@jazolino_do_brazil</span>). Changez de coopérative, testez le persona et activez la <strong>reprise humaine en 1 clic</strong>.
-        </p>
-      </div>
-      <div class="page-actions">
-        <a href="./collab-onepager.html" class="btn btn-primary">Voir dans le One-Pager</a>
-      </div>
+    <!-- 1-Tap Sub-Tabs -->
+    <div class="subtab-bar" role="tablist" aria-label="Sections de la démo Moncef">
+      <button type="button" class="subtab-btn is-active" role="tab" aria-selected="true" data-subtab="live">Démo Live</button>
+      <button type="button" class="subtab-btn" role="tab" aria-selected="false" data-subtab="persona">Personnaliser</button>
+      <button type="button" class="subtab-btn" role="tab" aria-selected="false" data-subtab="team">
+        Tableau Équipe
+        <span class="subtab-dot" id="team-alert-dot" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="subtab-btn" role="tab" aria-selected="false" data-subtab="tech">Tech $0</button>
     </div>
 
-    <!-- Cooperative Scenario Switcher -->
-    <section class="panel" style="margin-bottom:1.1rem;" aria-label="Choix du scénario coopérative">
-      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.6rem;">
-        <div>
-          <strong style="font-size:0.88rem;">Scénario coopérative simulé :</strong>
-          <span class="muted" style="font-size:0.78rem;">Prix/stocks ci-dessous = données d’illustration modifiables en 3 min via <code class="mono">clone_demo.mjs</code>.</span>
+    <!-- TAB 1: LIVE WHATSAPP DEMO (ABOVE THE FOLD!) -->
+    <section class="tab-panel is-active" id="panel-live" role="tabpanel">
+      <div class="phone-frame">
+        <div class="phone-screen">
+          <div class="wa-header">
+            <div class="wa-identity">
+              <div class="wa-avatar" id="wa-avatar">A</div>
+              <div style="min-width:0;">
+                <div class="wa-name" id="wa-coop-name">Argan Souss</div>
+                <div class="wa-sub" id="wa-bot-status">Moncef IA actif · Darija / FR / EN</div>
+              </div>
+            </div>
+            <span class="badge" style="background:rgba(255,255,255,0.16); color:#fff; border-color:rgba(255,255,255,0.28); font-size:0.68rem;">DÉMO</span>
+          </div>
+
+          <div class="wa-takeover-banner" id="wa-takeover-banner">
+            <span>Reprise humaine active</span>
+            <button type="button" class="btn btn-sm" id="btn-banner-resume" style="min-height:32px; padding:0.15rem 0.55rem;">Réactiver IA</button>
+          </div>
+
+          <div class="wa-chat-log" id="wa-chat-log" aria-live="polite"></div>
+
+          <form class="wa-composer" id="wa-form">
+            <input type="text" id="wa-input" placeholder="Tapez un message test…" autocomplete="off" />
+            <button type="submit" class="btn btn-primary">OK</button>
+          </form>
         </div>
-        <div class="segmented" id="coop-switcher" role="group" aria-label="Scénarios coopératives">
-          <button type="button" class="is-active" data-coop="argan">Argan Souss</button>
-          <button type="button" data-coop="miel">Miel Atlas</button>
-          <button type="button" data-coop="safran">Safran Taliouine</button>
-          <button type="button" data-coop="amlou">Amlou / Couscous</button>
-        </div>
+      </div>
+
+      <!-- 6 BIG 1-Tap Buttons -->
+      <div class="demo-pad" role="group" aria-label="Boutons rapides démo Moncef">
+        <button type="button" class="demo-tap-btn is-active" data-quick-coop="argan">🫒 Argan</button>
+        <button type="button" class="demo-tap-btn" data-quick-coop="miel">🍯 Miel</button>
+        <button type="button" class="demo-tap-btn" data-quick-coop="safran">🌺 Safran</button>
+        <button type="button" class="demo-tap-btn" data-trigger="voice">🎙️ Vocal Darija</button>
+        <button type="button" class="demo-tap-btn" data-trigger="b2b">🤝 Commande B2B</button>
+        <button type="button" class="demo-tap-btn is-takeover" id="btn-quick-takeover">✋ Prendre la main</button>
+      </div>
+
+      <div class="demo-secondary-row">
+        <button type="button" class="btn btn-sm" data-trigger="order">📦 Simuler commande</button>
+        <button type="button" class="btn btn-sm" data-trigger="fren">🌍 Question FR / EN</button>
       </div>
     </section>
 
-    <!-- Main Interactive Demo Grid -->
-    <section class="demo-top-grid" aria-label="Simulation WhatsApp et Dashboard Support">
-      <!-- Left: Simulated WhatsApp Chat -->
-      <div>
-        <div class="phone-frame">
-          <div class="phone-screen">
-            <div class="wa-header">
-              <div class="wa-identity">
-                <div class="wa-avatar" id="wa-avatar">A</div>
-                <div style="min-width:0;">
-                  <div class="wa-name" id="wa-coop-name">Argan Souss</div>
-                  <div class="wa-sub" id="wa-bot-status">Moncef IA actif · Darija / FR / EN</div>
-                </div>
-              </div>
-              <span class="badge" style="background:rgba(255,255,255,0.16); color:#fff; border-color:rgba(255,255,255,0.28); font-size:0.68rem;">SIMULATION</span>
-            </div>
-
-            <div class="wa-takeover-banner" id="wa-takeover-banner">
-              <span>Reprise humaine active — Bot Moncef en pause</span>
-              <button type="button" class="btn btn-sm" id="btn-banner-resume" style="padding:0.2rem 0.5rem;">Réactiver IA</button>
-            </div>
-
-            <div class="wa-chat-log" id="wa-chat-log" aria-live="polite"></div>
-
-            <div class="wa-triggers" id="wa-triggers">
-              <button type="button" class="wa-chip-btn" data-trigger="darija">Texte Darija</button>
-              <button type="button" class="wa-chip-btn" data-trigger="voice">Vocal simulé</button>
-              <button type="button" class="wa-chip-btn" data-trigger="fren">Question FR/EN</button>
-              <button type="button" class="wa-chip-btn" data-trigger="order">Commande live</button>
-              <button type="button" class="wa-chip-btn is-warn" data-trigger="b2b">Demande B2B</button>
-            </div>
-
-            <form class="wa-composer" id="wa-form">
-              <input type="text" id="wa-input" placeholder="Simuler un message client…" autocomplete="off" />
-              <button type="submit" class="btn btn-primary btn-sm" id="wa-send-btn">Envoyer</button>
-            </form>
+    <!-- TAB 2: PERSONNALISER -->
+    <section class="tab-panel" id="panel-persona" role="tabpanel">
+      <div class="stack-md">
+        <div class="panel stack-sm">
+          <strong style="font-size:0.95rem;">Choisir une coopérative</strong>
+          <div class="persona-grid" id="coop-switcher">
+            <button type="button" class="persona-btn is-active" data-coop="argan">🫒 Argan Souss<span>Huile Bio &amp; Terroir</span></button>
+            <button type="button" class="persona-btn" data-coop="miel">🍯 Miel Atlas<span>Daghmous &amp; Thym</span></button>
+            <button type="button" class="persona-btn" data-coop="safran">🌺 Safran Taliouine<span>Cat. I &amp; Coffrets</span></button>
+            <button type="button" class="persona-btn" data-coop="amlou">🥣 Amlou / Couscous<span>Beldi 5 Céréales</span></button>
           </div>
         </div>
-      </div>
 
-      <!-- Right: Persona Switcher + Team & Support Dashboard -->
-      <div class="stack-md">
-        <!-- Per-Cooperative Persona Switcher -->
-        <section class="panel stack-sm" aria-labelledby="persona-heading">
-          <div style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem; flex-wrap:wrap;">
-            <h2 style="margin:0; font-family:var(--font-display); font-size:1.12rem;" id="persona-heading">Persona par coopérative (<code class="mono" style="font-size:0.76rem;">bot-persona.ts</code>)</h2>
+        <div class="panel stack-sm">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:0.4rem;">
+            <strong style="font-size:0.95rem;">Persona IA (<code class="mono">bot-persona.ts</code>)</strong>
             <span class="badge badge-atlas" id="active-persona-badge">Warm Moroccan Darija</span>
           </div>
-          <div class="persona-tabs" id="persona-tabs">
-            <button type="button" class="persona-btn" data-persona="classic">
-              Classic Pro
-              <span>Formel, rassurant, structuré (FR/AR)</span>
-            </button>
-            <button type="button" class="persona-btn is-active" data-persona="warm_darija">
-              Warm Moroccan Darija
-              <span>Chaleureux, terroir, proximité client</span>
-            </button>
-            <button type="button" class="persona-btn" data-persona="witty">
-              Witty / Memorable
-              <span>Humain, vif, mémorable sans lourdeur</span>
-            </button>
-            <button type="button" class="persona-btn" data-persona="custom">
-              Custom Prompt
-              <span>Consigne libre jusqu’à 1 200 car.</span>
-            </button>
+          <div class="persona-grid" id="persona-tabs">
+            <button type="button" class="persona-btn" data-persona="classic">Classic Pro<span>Formel, structuré</span></button>
+            <button type="button" class="persona-btn is-active" data-persona="warm_darija">Warm Darija<span>Chaleureux, terroir</span></button>
+            <button type="button" class="persona-btn" data-persona="witty">Witty / Vif<span>Humain, mémorable</span></button>
+            <button type="button" class="persona-btn" data-persona="custom">Custom Prompt<span>Libre (1 200 car.)</span></button>
           </div>
           <div id="custom-prompt-wrap" style="display:none;" class="field">
-            <label for="custom-prompt-input">Prompt personnalisé de la coopérative (<span class="num" id="custom-char-count">0</span> / <span class="num">1200</span>)</label>
-            <textarea id="custom-prompt-input" maxlength="1200" placeholder="Ex. Toujours saluer poliment, mettre en avant la récolte familiale et proposer la livraison Amana…"></textarea>
+            <label for="custom-prompt-input">Consigne libre (<span class="num" id="custom-char-count">0</span> / <span class="num">1200</span>)</label>
+            <textarea id="custom-prompt-input" maxlength="1200" placeholder="Ex. Mettre en avant la récolte familiale et proposer la livraison Amana…"></textarea>
           </div>
-        </section>
+        </div>
 
-        <!-- Team & Support Dashboard Preview -->
-        <section class="panel stack-sm" aria-labelledby="dash-heading">
-          <div style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem; flex-wrap:wrap;">
-            <h2 style="margin:0; font-family:var(--font-display); font-size:1.12rem;" id="dash-heading">Team &amp; Support Dashboard</h2>
-            <span class="badge badge-cobalt" style="font-family:var(--font-mono); font-size:0.7rem;"><span class="sse-dot" aria-hidden="true"></span>SSE live · <span id="dash-latency">~4.0s</span></span>
-          </div>
-
-          <div style="display:flex; align-items:center; justify-content:space-between; gap:0.6rem; flex-wrap:wrap; background:var(--paper); border:1px solid var(--rule); border-radius:var(--radius-sm); padding:0.6rem 0.75rem;">
-            <div>
-              <strong style="font-size:0.84rem;">Contrôle 1-Tap Human Takeover</strong>
-              <div class="muted" style="font-size:0.74rem;" id="takeover-desc">Bot IA actif — prêt à basculer en mode équipe humaine.</div>
-            </div>
-            <button type="button" class="btn btn-sm btn-ochre" id="btn-human-takeover">Prendre la main (Mute IA)</button>
-          </div>
-
-          <div style="font-size:0.76rem; font-family:var(--font-mono); background:#f1f5f9; border:1px solid var(--cobalt-border); border-radius:var(--radius-sm); padding:0.45rem 0.6rem; color:#133452;">
-            Trace IA : <span id="dash-trace">En attente d’une interaction dans la simulation</span>
-          </div>
-
-          <!-- Owner MAD Revenue Pulse (strictly demo session counter) -->
-          <div>
-            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:0.35rem;">
-              <strong style="font-size:0.8rem;">Owner MAD Revenue Pulse</strong>
-              <span class="badge badge-ochre" style="font-size:0.66rem;">Session démo simulée</span>
-            </div>
-            <div class="pulse-kpi-row">
-              <div class="pulse-kpi">
-                <div class="k-lbl">Total simulé</div>
-                <div class="k-val num" id="pulse-mad">0 DH</div>
-              </div>
-              <div class="pulse-kpi">
-                <div class="k-lbl">Commandes démo</div>
-                <div class="k-val num" id="pulse-orders">0</div>
-              </div>
-              <div class="pulse-kpi">
-                <div class="k-lbl">Escalades B2B</div>
-                <div class="k-val num" id="pulse-escalations">0</div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Cooperative Catalog (Demo illustration) -->
-          <div>
-            <strong style="font-size:0.8rem; display:block; margin-bottom:0.3rem;">Catalogue simulé (<span id="cat-coop-label">Argan Souss</span>)</strong>
-            <table class="catalog-mini" id="coop-catalog-table">
-              <thead>
-                <tr><th>Produit (exemple)</th><th>Prix</th><th>Stock</th></tr>
-              </thead>
-              <tbody></tbody>
-            </table>
-          </div>
-
-          <!-- Escalation / Thread Queue -->
-          <div class="stack-sm" id="dash-threads"></div>
-        </section>
+        <div class="panel stack-sm">
+          <strong style="font-size:0.92rem;">Catalogue simulé (<span id="cat-coop-label">Argan Souss</span>)</strong>
+          <table class="catalog-mini" id="coop-catalog-table">
+            <thead><tr><th>Produit (exemple)</th><th>Prix</th><th>Stock</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
       </div>
     </section>
 
-    <!-- Verified Technical Architecture Cards -->
-    <section class="section-block" aria-labelledby="arch-heading">
-      <div class="section-head">
-        <div>
-          <h2 class="section-title" id="arch-heading">Architecture réelle vérifiée (<code class="mono" style="font-size:0.85rem;">MONCEF_JAZOLINO_EXTRACTION.md</code>)</h2>
-          <p class="section-sub">Conçue pour les réalités marocaines : autonomie batterie/4G, zéro facture cloud lourde et déploiement terrain rapide.</p>
+    <!-- TAB 3: TABLEAU ÉQUIPE -->
+    <section class="tab-panel" id="panel-team" role="tabpanel">
+      <div class="stack-md">
+        <div class="panel stack-sm">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem; flex-wrap:wrap;">
+            <strong style="font-size:1rem;">Contrôle Équipe &amp; Reprise Humaine</strong>
+            <span class="badge badge-cobalt" style="font-family:var(--font-mono);"><span class="sse-dot" aria-hidden="true"></span>SSE · <span id="dash-latency">~4.0s</span></span>
+          </div>
+          <p class="muted" style="margin:0; font-size:0.84rem;" id="takeover-desc">Bot IA actif — basculez en mode humain en 1 clic.</p>
+          <button type="button" class="btn btn-ochre btn-lg" id="btn-human-takeover" style="width:100%;">✋ Prendre la main (Mute IA)</button>
+          <div style="font-size:0.78rem; font-family:var(--font-mono); background:#f1f5f9; border:1px solid var(--cobalt-border); border-radius:8px; padding:0.55rem 0.65rem; color:#133452;">
+            Trace IA : <span id="dash-trace">En attente d’une interaction</span>
+          </div>
         </div>
-        <span class="badge badge-atlas">Specs production Jazolino</span>
-      </div>
 
+        <div class="panel stack-sm">
+          <div style="display:flex; align-items:center; justify-content:space-between;">
+            <strong style="font-size:0.92rem;">Owner MAD Revenue Pulse</strong>
+            <span class="badge badge-ochre">Session démo simulée</span>
+          </div>
+          <div class="pulse-kpi-row">
+            <div class="pulse-kpi"><div class="k-lbl">Total simulé</div><div class="k-val num" id="pulse-mad">0 DH</div></div>
+            <div class="pulse-kpi"><div class="k-lbl">Commandes</div><div class="k-val num" id="pulse-orders">0</div></div>
+            <div class="pulse-kpi"><div class="k-lbl">Escalades B2B</div><div class="k-val num" id="pulse-escalations">0</div></div>
+          </div>
+        </div>
+
+        <div class="panel stack-sm">
+          <strong style="font-size:0.92rem;">Alertes &amp; fils récents</strong>
+          <div id="dash-threads" class="stack-sm"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: TECH $0 (Specs de référence Jazolino vérifiées) -->
+    <section class="tab-panel" id="panel-tech" role="tabpanel">
       <div class="grid-3">
         <article class="arch-card">
-          <span class="badge badge-cobalt" style="align-self:flex-start;">Hardware Pocket</span>
-          <h3>Samsung S20 FE (« SFE »)</h3>
+          <span class="badge badge-cobalt">Hardware Pocket</span>
+          <h3>Samsung Galaxy S20 FE (« SFE »)</h3>
           <ul class="arch-list">
-            <li>Empreinte ultra-légère : <strong class="num">~65–85 MB RAM</strong> au total.</li>
-            <li>Moteur autonome <strong>bare-Termux ARM64</strong> : Node <span class="num">22</span> + HTTP API + SSE + Baileys <span class="num">v7</span> WhatsApp + SQLite WAL + Mobile POS/Admin.</li>
-            <li><strong>Batterie intégrée (UPS)</strong> + bascule automatique <strong>SIM 4G</strong> + tunnel sécurisé <code class="mono">cloudflared</code>.</li>
-            <li>Sauvegardes quotidiennes automatisées (<code class="mono">jazolino.db</code>, <code class="mono">whatsapp-auth/</code>).</li>
+            <li>Production réelle : <strong>Jazolino Do Brazil</strong> (Rue Al Araar, Casablanca · <span class="mono">@jazolino_do_brazil</span>).</li>
+            <li>Empreinte : <strong class="num">~65–85 MB RAM</strong> sous <strong>bare-Termux ARM64</strong> (Node <span class="num">22</span> + Baileys <span class="num">v7</span> + SQLite WAL + Mobile POS/Admin).</li>
+            <li><strong>Batterie UPS</strong> + bascule <strong>SIM 4G</strong> + tunnel <code class="mono">cloudflared</code>.</li>
+            <li>Sauvegardes quotidiennes (<code class="mono">jazolino.db</code>, <code class="mono">whatsapp-auth/</code>).</li>
           </ul>
         </article>
 
         <article class="arch-card" style="border-top-color:var(--atlas);">
-          <span class="badge badge-atlas" style="align-self:flex-start;">Moteur IA · $0.00 Bridge</span>
-          <h3>Pocket AI &amp; Layer-0 Shield</h3>
+          <span class="badge badge-atlas">Pocket AI · $0.00 Bridge</span>
+          <h3>Gemini 4 Hydrogen &amp; Layer-0</h3>
           <ul class="arch-list">
-            <li><strong>Layer-0 (<span class="num">0</span> token) :</strong> règles déterministes (horaires, frais par zone, boutons numérotés, statuts).</li>
-            <li><strong>Gemini 4 Hydrogen (<span class="num">~4–7s</span>) :</strong> compréhension Darija (arabe &amp; Arabizi), FR et EN — texte &amp; notes vocales.</li>
-            <li><strong>Gemini 4 Neon (Vision) :</strong> lecture photo de stock/vitrine avec confirmation diff en 1 clic.</li>
-            <li><strong>Mémoire client :</strong> langue, script préféré, produits favoris, historique &amp; statut VIP (<code class="mono">customer-memory.ts</code>).</li>
+            <li><strong>Layer-0 (<span class="num">0</span> token) :</strong> prix, horaires, frais par zone et statuts verrouillés hors IA.</li>
+            <li><strong>Gemini 4 Hydrogen (<span class="num">~4–7s</span>) :</strong> Darija (arabe &amp; Arabizi), FR et EN — texte &amp; notes vocales.</li>
+            <li><strong>Gemini 4 Neon Vision :</strong> lecture photo de stock/vitrine avec confirmation diff 1 clic.</li>
+            <li>Mémoire client longue durée (<code class="mono">customer-memory.ts</code>) + <code class="mono">bot-persona.ts</code>.</li>
           </ul>
         </article>
 
         <article class="arch-card" style="border-top-color:var(--ochre-bright);">
-          <span class="badge badge-ochre" style="align-self:flex-start;">Démo Live Réunion</span>
+          <span class="badge badge-ochre">Démo 3 min</span>
           <h3>3-Minute Demo Cloner</h3>
-          <p style="margin:0; font-size:0.82rem; color:var(--ink-muted);">
-            Via <code class="mono">sales-hq/tools/clone_demo.mjs</code>, une Chambre de Commerce voit immédiatement une coopérative réelle tourner :
-          </p>
-          <div class="cloner-steps">
-            <div class="cloner-step"><strong>0:00</strong><span>Saisie de 5 produits phares + prix + zone de livraison d’une coopérative.</span></div>
-            <div class="cloner-step"><strong>1:30</strong><span>Sélection du persona (Classique, Darija chaleureuse ou Prompt libre <span class="num">1 200</span> car.).</span></div>
-            <div class="cloner-step"><strong>3:00</strong><span>Démo WhatsApp live face à la présidente + vue <code class="mono">RolePortalView</code> &amp; PIN Owner <span class="num">4</span> chiffres.</span></div>
-          </div>
+          <ul class="arch-list">
+            <li>Clonage rapide automatisé à partir d’un modèle unique.</li>
+            <li><strong>0:00</strong> — 5 produits phares + prix + zone livraison.</li>
+            <li><strong>1:30</strong> — Choix persona (Classic, Darija chaleureuse, Custom <span class="num">1 200</span> car.).</li>
+            <li><strong>3:00</strong> — Démo WhatsApp live + vue <code class="mono">RolePortalView</code> &amp; PIN Owner <span class="num">4</span> chiffres.</li>
+          </ul>
         </article>
       </div>
     </section>
@@ -582,8 +576,8 @@
 
   <footer class="site-footer no-print">
     <div class="site-footer-inner">
-      <span>Outil 3 · Moncef Demo Card — <a href="./collab-onepager.html">Étape suivante : Collab One-Pager PDF</a></span>
-      <span class="muted">Référence vérifiée : Jazolino Do Brazil (Casablanca) · Chat en mode simulation locale</span>
+      <span><a href="./collab-onepager.html">Étape suivante : Fiche PDF (1 Page A4) ›</a></span>
+      <span class="muted">Chat simulé localement · Specs Jazolino vérifiées</span>
     </div>
   </footer>
 
@@ -695,6 +689,7 @@
         return new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
       }
 
+      // P1-03 preserved: customNote strictly gated on state.persona === 'custom' && non-empty, b2b ternary parenthesized
       function applyPersonaReply(kind, userText) {
         const sc = SCENARIOS[state.coop];
         const customNote = (state.persona === 'custom' && state.customPrompt.trim())
@@ -704,11 +699,11 @@
         if (kind === 'b2b') {
           return {
             text: (state.persona === 'classic'
-              ? 'Bonjour. Votre demande professionnelle dépasse notre grille standard. J’alerte immédiatement la présidente sur le Dashboard Support pour un devis gros.'
+              ? 'Bonjour. Votre demande professionnelle dépasse notre grille standard. J’alerte immédiatement la présidente sur le Tableau Équipe.'
               : state.persona === 'witty'
-                ? 'Ah, une vraie commande de pro ! Je range ma casquette de robot et j’appelle la présidente tout de suite sur le Dashboard pour négocier le tarif gros aux petits oignons.'
-                : 'Marhba bik ! Talab B2B bhal hada khassou tarif gros khass. Hani seft alerte l ra2issa f Dashboard Support bach t-tawasel m3ak daba !') + customNote,
-            trace: 'Escalade needsHuman=true · Bot Alert Dashboard · ~3.9s',
+                ? 'Ah, une vraie commande de pro ! Je passe la main à la présidente tout de suite sur le Tableau Équipe pour le tarif gros.'
+                : 'Marhba bik ! Talab B2B bhal hada khassou tarif gros khass. Hani seft alerte l ra2issa f Tableau Équipe bach t-tawasel m3ak daba !') + customNote,
+            trace: 'Escalade needsHuman=true · ~3.9s',
             latency: '~3.9s',
             escalate: true
           };
@@ -717,11 +712,11 @@
         if (kind === 'order') {
           return {
             text: (state.persona === 'classic'
-              ? 'Commande simulée enregistrée :\n• ' + sc.sampleOrderDesc + '\n• Total estimé : ' + sc.sampleOrderTotal + ' DH (exemple démo, hors livraison).\nMerci de confirmer votre ville et nom complet.'
+              ? 'Commande simulée enregistrée :\n• ' + sc.sampleOrderDesc + '\n• Total : ' + sc.sampleOrderTotal + ' DH (démo).'
               : state.persona === 'witty'
-                ? 'Et hop, réservé avant que le stock disparaisse ! 🎯\n• ' + sc.sampleOrderDesc + '\n• Total démo : ' + sc.sampleOrderTotal + ' DH (COD).\nEnvoie juste ton nom et ta ville pour préparer le colis.'
-                : 'Bssa7a w ra7a ! ✨ Sjelt lik had l-commande (simulation) :\n• ' + sc.sampleOrderDesc + '\n• Total : ' + sc.sampleOrderTotal + ' DH (khlass f tawsil).\nSift smitek w l-mdina bach n-confirméw !') + customNote,
-            trace: 'Gemini 4 Hydrogen · ~4.1s · Layer-0 prix verrouillés · Demo Pulse +' + sc.sampleOrderTotal + ' DH',
+                ? 'Réservé avant rupture ! 🎯\n• ' + sc.sampleOrderDesc + '\n• Total démo : ' + sc.sampleOrderTotal + ' DH (COD).'
+                : 'Bssa7a w ra7a ! ✨ Sjelt lik (simulation) :\n• ' + sc.sampleOrderDesc + '\n• Total : ' + sc.sampleOrderTotal + ' DH (khlass f tawsil).') + customNote,
+            trace: 'Layer-0 prix verrouillés · +' + sc.sampleOrderTotal + ' DH',
             latency: '~4.1s',
             orderAmount: sc.sampleOrderTotal
           };
@@ -730,11 +725,11 @@
         if (kind === 'fren') {
           return {
             text: (state.persona === 'classic'
-              ? 'Bonjour / Welcome! Yes, ' + sc.baseFacts.product + ' is available. ' + sc.baseFacts.delivery + '. Would you like to confirm a quantity?'
+              ? 'Bonjour / Welcome! Yes, ' + sc.baseFacts.product + ' is available. ' + sc.baseFacts.delivery + '.'
               : state.persona === 'witty'
-                ? 'Good news: yes, we deliver ' + sc.baseFacts.product + ' straight to your door! Tell me how many boxes and I’ll lock them in.'
-                : 'Marhba / Welcome! Oui, disponible daba : ' + sc.baseFacts.product + '. ' + sc.baseFacts.delivery + '. Bghiti n-reserve lik?') + customNote,
-            trace: 'Gemini 4 Hydrogen · ~4.3s · Auto-langue FR/EN · customer-memory.ts',
+                ? 'Good news: yes, we deliver ' + sc.baseFacts.product + ' straight to your door!'
+                : 'Marhba / Welcome! Oui, disponible daba : ' + sc.baseFacts.product + '. ' + sc.baseFacts.delivery + '.') + customNote,
+            trace: 'Gemini 4 Hydrogen · Auto-langue FR/EN',
             latency: '~4.3s'
           };
         }
@@ -742,31 +737,30 @@
         if (kind === 'voice') {
           return {
             text: (state.persona === 'classic'
-              ? 'Note vocale bien comprise. Article identifié : ' + sc.baseFacts.product + '. ' + sc.baseFacts.delivery + '. Confirmez-vous la réservation ?'
+              ? 'Note vocale bien comprise. Article identifié : ' + sc.baseFacts.product + '. ' + sc.baseFacts.delivery + '.'
               : state.persona === 'witty'
-                ? 'Vocal reçu 5 sur 5 ! J’ai repéré ce que tu cherches : ' + sc.baseFacts.product + '. Je te mets ça de côté ?'
-                : 'Sm3t l-vocal dyalk mzyan! 🎤 Kayn daba : ' + sc.baseFacts.product + '. ' + sc.baseFacts.delivery + '. N-confirmi lik l-commande?') + customNote,
-            trace: 'Gemini 4 Hydrogen (Audio Darija) · ~5.2s · 0 DH API bridge',
+                ? 'Vocal reçu 5/5 ! J’ai repéré : ' + sc.baseFacts.product + '. Je vous le mets de côté ?'
+                : 'Sm3t l-vocal dyalk mzyan! 🎤 Kayn daba : ' + sc.baseFacts.product + '. ' + sc.baseFacts.delivery + '. N-confirmi lik?') + customNote,
+            trace: 'Audio Darija · Gemini 4 Hydrogen (~5.2s)',
             latency: '~5.2s'
           };
         }
 
-        // Default Darija or free text
         const lower = (userText || '').toLowerCase();
         if (lower.includes('horaire') || lower.includes('m7loul') || lower.includes('ouvert')) {
           return {
-            text: 'Horaires simulés de la coopérative : Lundi–Samedi 09h00–19h00 (géré par la couche déterministe Layer-0 à 0 token).',
-            trace: 'Layer-0 Deterministic Rule · ~0.1s · 0 token',
+            text: 'Horaires simulés : Lundi–Samedi 09h00–19h00 (Layer-0 déterministe, 0 token).',
+            trace: 'Layer-0 Rule · 0 token · ~0.1s',
             latency: '~0.1s'
           };
         }
         return {
           text: (state.persona === 'classic'
-            ? 'Merci pour votre message. Produit phare : ' + sc.baseFacts.product + '. ' + sc.baseFacts.delivery + '. Comment puis-je vous aider ?'
+            ? 'Merci pour votre message. Produit phare : ' + sc.baseFacts.product + '. ' + sc.baseFacts.delivery + '.'
             : state.persona === 'witty'
-              ? 'Salam ! Excellent choix de venir chez ' + sc.name + '. Le best-seller du moment : ' + sc.baseFacts.product + '. On prépare combien ?'
-              : 'Ahlan wa sahlan! Marhba bik f ' + sc.name + '. ' + sc.baseFacts.product + ' kayn frais daba. ' + sc.baseFacts.delivery + '. Chhal bghiti?') + customNote,
-          trace: 'Gemini 4 Hydrogen · ~4.0s · Persona: ' + state.persona,
+              ? 'Salam ! Excellent choix chez ' + sc.name + '. Best-seller : ' + sc.baseFacts.product + '. On prépare combien ?'
+              : 'Ahlan wa sahlan! Marhba f ' + sc.name + '. ' + sc.baseFacts.product + ' kayn daba. ' + sc.baseFacts.delivery + '. Chhal bghiti?') + customNote,
+          trace: 'Gemini 4 Hydrogen · ' + state.persona,
           latency: '~4.0s'
         };
       }
@@ -780,19 +774,28 @@
         const log = document.getElementById('wa-chat-log');
         log.innerHTML = state.messages.map(function (m) {
           const cls = m.role === 'in' ? 'is-in' : (m.role === 'human' ? 'is-human' : 'is-out');
-          const tag = m.role === 'human' ? ' · Équipe humaine' : (m.role === 'out' ? ' · Moncef IA' : '');
+          const tag = m.role === 'human' ? ' · Humain' : (m.role === 'out' ? ' · Moncef IA' : '');
           const wave = m.isVoice
-            ? '<span class="voice-wave" aria-hidden="true"><span style="height:6px;"></span><span style="height:13px;"></span><span style="height:9px;"></span><span style="height:15px;"></span><span style="height:8px;"></span><span style="height:12px;"></span></span>'
+            ? '<span class="voice-wave" aria-hidden="true"><span style="height:5px;"></span><span style="height:12px;"></span><span style="height:8px;"></span><span style="height:14px;"></span><span style="height:7px;"></span></span>'
             : '';
           return (
             '<div class="wa-msg ' + cls + '">' +
               '<div>' + wave + '<bdi dir="auto">' + S.esc(m.text) + '</bdi></div>' +
               (m.trace ? '<span class="wa-trace-line">' + S.esc(m.trace) + '</span>' : '') +
-              '<div class="wa-msg-meta"><span>' + S.esc(m.time + tag) + '</span></div>' +
+              '<div class="wa-msg-meta">' + S.esc(m.time + tag) + '</div>' +
             '</div>'
           );
         }).join('');
         log.scrollTop = log.scrollHeight;
+      }
+
+      function syncCoopButtons() {
+        document.querySelectorAll('[data-quick-coop]').forEach(function (b) {
+          b.classList.toggle('is-active', b.getAttribute('data-quick-coop') === state.coop);
+        });
+        document.querySelectorAll('#coop-switcher [data-coop]').forEach(function (b) {
+          b.classList.toggle('is-active', b.getAttribute('data-coop') === state.coop);
+        });
       }
 
       function renderDashboard() {
@@ -802,24 +805,28 @@
         document.getElementById('cat-coop-label').textContent = sc.name;
 
         const banner = document.getElementById('wa-takeover-banner');
+        const btnQuickTake = document.getElementById('btn-quick-takeover');
         const btnTake = document.getElementById('btn-human-takeover');
         const desc = document.getElementById('takeover-desc');
         const botStatus = document.getElementById('wa-bot-status');
         const input = document.getElementById('wa-input');
 
         banner.classList.toggle('is-active', state.humanTakeover);
+        btnQuickTake.classList.toggle('is-paused', state.humanTakeover);
         if (state.humanTakeover) {
-          btnTake.textContent = 'Réactiver Moncef IA';
-          btnTake.className = 'btn btn-sm btn-primary';
-          desc.textContent = 'Bot mis en pause : vos messages partent en mode équipe humaine.';
-          botStatus.textContent = 'Mode humain actif (IA en pause)';
-          input.placeholder = 'Répondre en tant qu’équipe humaine…';
+          btnQuickTake.textContent = '🤖 Réactiver IA';
+          btnTake.textContent = '🤖 Réactiver Moncef IA';
+          btnTake.className = 'btn btn-primary btn-lg';
+          desc.textContent = 'Mode humain actif : vos messages partent directement sans IA.';
+          botStatus.textContent = 'Humain actif (IA en pause)';
+          input.placeholder = 'Répondre en tant qu’équipe…';
         } else {
-          btnTake.textContent = 'Prendre la main (Mute IA)';
-          btnTake.className = 'btn btn-sm btn-ochre';
-          desc.textContent = 'Bot IA actif — prêt à basculer en mode équipe humaine.';
-          botStatus.textContent = 'Moncef IA actif · ' + PERSONA_LABELS[state.persona];
-          input.placeholder = 'Simuler un message client…';
+          btnQuickTake.textContent = '✋ Prendre la main';
+          btnTake.textContent = '✋ Prendre la main (Mute IA)';
+          btnTake.className = 'btn btn-ochre btn-lg';
+          desc.textContent = 'Bot IA actif — basculez en mode humain en 1 clic.';
+          botStatus.textContent = 'Moncef IA · ' + PERSONA_LABELS[state.persona];
+          input.placeholder = 'Tapez un message test…';
         }
 
         document.getElementById('pulse-mad').textContent = state.pulseMad + ' DH';
@@ -832,16 +839,16 @@
 
         const threadsWrap = document.getElementById('dash-threads');
         if (state.threads.length === 0) {
-          threadsWrap.innerHTML = '<div class="muted" style="font-size:0.78rem; background:var(--paper); padding:0.55rem 0.7rem; border-radius:var(--radius-sm); border:1px dashed var(--rule-strong);">Déclenchez « Commande live » ou « Demande B2B » pour voir l’événement remonter ici.</div>';
+          threadsWrap.innerHTML = '<div class="empty-state">Touchez « 🤝 Commande B2B » ou « 📦 Simuler commande » pour voir l’événement ici.</div>';
         } else {
-          threadsWrap.innerHTML = state.threads.slice(0, 3).map(function (th) {
+          threadsWrap.innerHTML = state.threads.slice(0, 4).map(function (th) {
             return (
               '<div class="thread-row' + (th.escalate ? ' is-escalated' : '') + '">' +
                 '<div style="display:flex; justify-content:space-between; gap:0.4rem; align-items:center;">' +
-                  '<strong style="font-size:0.8rem;">' + S.esc(th.title) + '</strong>' +
-                  '<span class="badge ' + (th.escalate ? 'badge-ochre' : 'badge-atlas') + '" style="font-size:0.66rem;">' + S.esc(th.badge) + '</span>' +
+                  '<strong style="font-size:0.84rem;">' + S.esc(th.title) + '</strong>' +
+                  '<span class="badge ' + (th.escalate ? 'badge-ochre' : 'badge-atlas') + '">' + S.esc(th.badge) + '</span>' +
                 '</div>' +
-                '<span class="muted" style="font-size:0.74rem;">' + S.esc(th.detail) + '</span>' +
+                '<div class="muted" style="font-size:0.78rem;">' + S.esc(th.detail) + '</div>' +
               '</div>'
             );
           }).join('');
@@ -851,7 +858,7 @@
       function handleIncoming(kind, userText, isVoice) {
         if (state.humanTakeover) {
           pushMsg({ role: 'human', text: userText });
-          document.getElementById('dash-trace').textContent = 'Message envoyé manuellement par l’équipe (Bot IA en pause).';
+          document.getElementById('dash-trace').textContent = 'Message humain direct (IA en pause).';
           document.getElementById('dash-latency').textContent = 'humain';
           return;
         }
@@ -863,31 +870,35 @@
           state.pulseMad += reply.orderAmount;
           state.pulseOrders += 1;
           state.threads.unshift({
-            title: SCENARIOS[state.coop].name + ' · Commande simulée',
+            title: SCENARIOS[state.coop].name + ' · Commande',
             badge: '+' + reply.orderAmount + ' DH',
             detail: SCENARIOS[state.coop].sampleOrderDesc,
             escalate: false
           });
+          document.getElementById('team-alert-dot').classList.add('is-visible');
         }
         if (reply.escalate) {
           state.pulseEscalations += 1;
           state.threads.unshift({
             title: SCENARIOS[state.coop].name + ' · Escalade B2B',
-            badge: 'needsHuman=true',
-            detail: 'Demande de tarif gros — cliquez « Prendre la main » pour répondre.',
+            badge: 'needsHuman',
+            detail: 'Devis gros demandé — reprise humaine conseillée.',
             escalate: true
           });
+          document.getElementById('team-alert-dot').classList.add('is-visible');
         }
         setTimeout(function () {
           pushMsg({ role: 'out', text: reply.text, trace: reply.trace });
           renderDashboard();
-        }, 180);
+        }, 160);
       }
 
       function loadCoop(key) {
+        if (!SCENARIOS[key]) return;
         state.coop = key;
         state.humanTakeover = false;
         state.messages = [];
+        syncCoopButtons();
         const sc = SCENARIOS[key];
         pushMsg({ role: 'in', text: sc.darijaQ });
         const first = applyPersonaReply('darija', sc.darijaQ);
@@ -897,11 +908,42 @@
         renderDashboard();
       }
 
-      document.querySelectorAll('#coop-switcher button').forEach(function (btn) {
+      function switchSubtab(tabId) {
+        document.querySelectorAll('[data-subtab]').forEach(function (b) {
+          const active = b.getAttribute('data-subtab') === tabId;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        document.querySelectorAll('.tab-panel').forEach(function (p) {
+          p.classList.toggle('is-active', p.id === 'panel-' + tabId);
+        });
+        if (tabId === 'team') {
+          document.getElementById('team-alert-dot').classList.remove('is-visible');
+        }
+      }
+
+      function toggleTakeover() {
+        state.humanTakeover = !state.humanTakeover;
+        renderDashboard();
+        S.showToast(state.humanTakeover ? 'Humain actif — Moncef IA en pause' : 'Moncef IA réactivé ✓');
+      }
+
+      document.querySelectorAll('[data-subtab]').forEach(function (btn) {
         btn.addEventListener('click', function () {
-          document.querySelectorAll('#coop-switcher button').forEach(function (b) { b.classList.remove('is-active'); });
-          btn.classList.add('is-active');
+          switchSubtab(btn.getAttribute('data-subtab'));
+        });
+      });
+
+      document.querySelectorAll('[data-quick-coop]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          loadCoop(btn.getAttribute('data-quick-coop'));
+        });
+      });
+
+      document.querySelectorAll('#coop-switcher [data-coop]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
           loadCoop(btn.getAttribute('data-coop'));
+          S.showToast('Démo chargée : ' + SCENARIOS[state.coop].name);
         });
       });
 
@@ -913,9 +955,10 @@
           document.getElementById('active-persona-badge').textContent = PERSONA_LABELS[state.persona];
           document.getElementById('custom-prompt-wrap').style.display = state.persona === 'custom' ? 'flex' : 'none';
           const preview = applyPersonaReply('darija', SCENARIOS[state.coop].darijaQ);
-          pushMsg({ role: 'out', text: preview.text, trace: 'Switch persona → ' + state.persona + ' · ' + preview.latency });
-          document.getElementById('dash-trace').textContent = 'Persona mis à jour : ' + PERSONA_LABELS[state.persona];
+          pushMsg({ role: 'out', text: preview.text, trace: 'Persona → ' + state.persona });
+          document.getElementById('dash-trace').textContent = 'Persona : ' + PERSONA_LABELS[state.persona];
           renderDashboard();
+          S.showToast('Persona : ' + PERSONA_LABELS[state.persona]);
         });
       });
 
@@ -924,7 +967,7 @@
         document.getElementById('custom-char-count').textContent = String(state.customPrompt.length);
       });
 
-      document.querySelectorAll('#wa-triggers button').forEach(function (btn) {
+      document.querySelectorAll('[data-trigger]').forEach(function (btn) {
         btn.addEventListener('click', function () {
           const type = btn.getAttribute('data-trigger');
           const sc = SCENARIOS[state.coop];
@@ -932,11 +975,10 @@
             state.humanTakeover = false;
             renderDashboard();
           }
-          if (type === 'darija') handleIncoming('darija', sc.darijaQ, false);
-          else if (type === 'voice') handleIncoming('voice', sc.voiceTranscript, true);
-          else if (type === 'fren') handleIncoming('fren', sc.frenQ, false);
-          else if (type === 'order') handleIncoming('order', 'Bghit n-confirmi : ' + sc.sampleOrderDesc, false);
+          if (type === 'voice') handleIncoming('voice', sc.voiceTranscript, true);
           else if (type === 'b2b') handleIncoming('b2b', sc.b2bQ, false);
+          else if (type === 'order') handleIncoming('order', 'Bghit n-confirmi : ' + sc.sampleOrderDesc, false);
+          else if (type === 'fren') handleIncoming('fren', sc.frenQ, false);
         });
       });
 
@@ -949,15 +991,11 @@
         handleIncoming('darija', txt, false);
       });
 
-      function toggleTakeover() {
-        state.humanTakeover = !state.humanTakeover;
-        renderDashboard();
-        S.showToast(state.humanTakeover ? 'Bot Moncef mis en pause — Mode humain actif' : 'Bot Moncef IA réactivé');
-      }
-
+      document.getElementById('btn-quick-takeover').addEventListener('click', toggleTakeover);
       document.getElementById('btn-human-takeover').addEventListener('click', toggleTakeover);
       document.getElementById('btn-banner-resume').addEventListener('click', toggleTakeover);
 
+      S.mountShell({ activeTab: 'demo' });
       loadCoop('argan');
     })();
   </script>

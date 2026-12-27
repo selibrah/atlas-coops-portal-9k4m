@@ -3,132 +3,122 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Collab One-Pager PDF — Atlas Coops &amp; Moncef Desk</title>
-  <meta name="description" content="Note de partenariat institutionnel exactement calibrée sur 1 page A4, synchronisée avec les chiffres du portail et prête à exporter en PDF." />
+  <title>Fiche PDF (1 Page A4) — Atlas Coops &amp; Moncef Desk</title>
+  <meta name="description" content="Note de partenariat institutionnel exactement calibrée sur 1 page A4, synchronisée et exportable en PDF en 1 clic." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Newsreader:opsz,wght@6..72,600;6..72,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./assets/shared.css" />
   <style>
-    /* Screen Preview Toolbar */
-    .preview-toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.7rem;
-      margin-bottom: 1rem;
+    .pdf-top-actions {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.55rem;
+      margin-bottom: 0.9rem;
     }
-
-    /* Quick Drawer Editor */
-    .inline-edit-panel {
-      display: none;
-      margin-bottom: 1rem;
+    @media (min-width: 640px) {
+      .pdf-top-actions {
+        grid-template-columns: 1.5fr 1fr;
+      }
     }
-    .inline-edit-panel.is-open {
-      display: block;
-    }
-
-    /* Exact A4 Canvas on Screen */
     .a4-viewport {
       width: 100%;
       overflow-x: auto;
-      padding: 0.35rem 0 1.2rem;
+      padding: 0.2rem 0 1.2rem;
     }
-
     .a4-sheet {
       width: 100%;
       max-width: 210mm;
       margin-inline: auto;
       background: #ffffff;
-      color: #0f1f1b;
+      color: #0d1f1a;
       border: 1px solid var(--rule-strong);
-      border-radius: 4px;
+      border-radius: 6px;
       box-shadow: var(--shadow-md);
       padding: 12mm;
       display: flex;
       flex-direction: column;
-      gap: 3.4mm;
+      gap: 3.2mm;
       font-size: 9pt;
-      line-height: 1.38;
+      line-height: 1.36;
     }
-
     @media (max-width: 680px) {
       .a4-sheet {
         padding: 1rem;
         font-size: 0.86rem;
-        gap: 0.9rem;
+        gap: 0.85rem;
       }
     }
-
-    /* Sheet Header */
     .op-header {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
       gap: 12px;
-      padding-bottom: 3mm;
+      padding-bottom: 2.8mm;
       border-bottom: 2.5px solid #073d2d;
     }
-
     .op-brand-kicker {
-      font-size: 7.4pt;
+      font-size: 7.3pt;
       font-weight: 700;
       color: #0b5d44;
       margin-bottom: 2px;
     }
-
     .op-title {
       margin: 0;
       font-family: var(--font-display);
-      font-size: 17pt;
+      font-size: 16.5pt;
       line-height: 1.12;
-      color: #0f1f1b;
+      color: #0d1f1a;
     }
-
     .op-ar-sub {
       margin: 2px 0 0;
-      font-size: 9.5pt;
+      font-size: 9.3pt;
       font-weight: 600;
       color: #0b5d44;
     }
-
     .op-id-box {
       text-align: end;
       font-size: 7.8pt;
-      color: #2e433c;
+      color: #283f38;
       min-width: 155px;
-      border-inline-start: 1px solid #d5dfdb;
+      border-inline-start: 1px solid #d3ded9;
       padding-inline-start: 10px;
     }
-
     .op-id-box strong {
       display: block;
       font-size: 8.6pt;
-      color: #0f1f1b;
+      color: #0d1f1a;
     }
-
-    /* Section Headings inside A4 */
     .op-sec-title {
-      margin: 0 0 2mm;
-      font-size: 8.2pt;
+      margin: 0 0 1.8mm;
+      font-size: 8.1pt;
       font-weight: 700;
       color: #073d2d;
-      border-bottom: 1px solid #d5dfdb;
-      padding-bottom: 1mm;
+      border-bottom: 1px solid #d3ded9;
+      padding-bottom: 0.9mm;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 6px;
     }
-
-    /* KPI Strip (Les Chiffres) */
     .op-kpi-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 2.5mm;
+      gap: 2.4mm;
     }
-
+    .op-key-summary {
+      margin-top: 1.6mm;
+      font-size: 7.6pt;
+      color: #283f38;
+      background: #f4f7f5;
+      border-radius: 3px;
+      padding: 1.2mm 2.4mm;
+      border: 1px solid #d3ded9;
+      display: none;
+    }
+    .op-key-summary.is-visible {
+      display: block;
+    }
     @media (max-width: 680px) {
       .op-kpi-grid {
         grid-template-columns: repeat(2, 1fr);
@@ -139,150 +129,127 @@
       .op-id-box {
         text-align: start;
         border-inline-start: 0;
-        border-top: 1px solid #d5dfdb;
+        border-top: 1px solid #d3ded9;
         padding-inline-start: 0;
         padding-top: 0.5rem;
       }
     }
-
     .op-kpi {
       background: #f4f7f5;
       border: 1px solid #cfdcd7;
       border-top: 2.5px solid #0b5d44;
       border-radius: 3px;
-      padding: 2.2mm 2.8mm;
+      padding: 2mm 2.6mm;
     }
-
     .op-kpi-lbl {
-      font-size: 6.7pt;
+      font-size: 6.6pt;
       font-weight: 700;
-      color: #4b6159;
+      color: #496059;
     }
-
     .op-kpi-val {
-      font-size: 9.2pt;
+      font-size: 9pt;
       font-weight: 700;
-      color: #0f1f1b;
+      color: #0d1f1a;
       margin-top: 1px;
       word-break: break-word;
     }
-
-    /* Two-column layouts */
     .op-two-col {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 3.5mm;
+      gap: 3.2mm;
     }
-
     .op-three-col {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 2.8mm;
+      gap: 2.6mm;
     }
-
     @media (max-width: 680px) {
       .op-two-col,
       .op-three-col {
         grid-template-columns: 1fr;
       }
     }
-
     .op-box {
       border: 1px solid #cfdcd7;
       border-radius: 3px;
-      padding: 2.6mm 3mm;
+      padding: 2.4mm 2.8mm;
       background: #ffffff;
     }
-
     .op-box-tint {
       background: #e9f2ee;
       border-color: #b3d5c8;
     }
-
     .op-box-cobalt {
       background: #edf3f9;
-      border-color: #b9cee2;
+      border-color: #b5cce1;
     }
-
     .op-box h3 {
-      margin: 0 0 1.4mm;
-      font-size: 8.3pt;
+      margin: 0 0 1.2mm;
+      font-size: 8.2pt;
       color: #073d2d;
     }
-
     .op-box-cobalt h3 {
-      color: #1e4e79;
+      color: #1b4d78;
     }
-
     .op-list {
       margin: 0;
-      padding-inline-start: 3.8mm;
-      font-size: 7.9pt;
+      padding-inline-start: 3.6mm;
+      font-size: 7.8pt;
       color: #1d302a;
     }
-
     .op-list li + li {
-      margin-top: 0.9mm;
+      margin-top: 0.8mm;
     }
-
-    /* Moncef Technical Pillar */
     .op-moncef-bar {
       background: #f2f6fa;
-      border: 1px solid #b9cee2;
-      border-inline-start: 3.5px solid #1e4e79;
+      border: 1px solid #b5cce1;
+      border-inline-start: 3.5px solid #1b4d78;
       border-radius: 3px;
-      padding: 2.6mm 3.4mm;
+      padding: 2.4mm 3.2mm;
     }
-
     .op-spec-chips {
       display: flex;
       flex-wrap: wrap;
-      gap: 1.8mm;
-      margin-top: 1.6mm;
+      gap: 1.6mm;
+      margin-top: 1.5mm;
     }
-
     .op-spec-chip {
-      font-size: 7.1pt;
+      font-size: 7pt;
       font-weight: 700;
-      padding: 0.6mm 2mm;
+      padding: 0.55mm 1.9mm;
       border-radius: 2px;
       background: #ffffff;
-      border: 1px solid #b9cee2;
-      color: #133452;
+      border: 1px solid #b5cce1;
+      color: #133654;
     }
-
-    /* Footer / Next Step */
     .op-footer {
       margin-top: auto;
       border-top: 2px solid #073d2d;
-      padding-top: 2.2mm;
+      padding-top: 2mm;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      font-size: 7.6pt;
-      color: #2e433c;
+      font-size: 7.5pt;
+      color: #283f38;
     }
-
     @media (max-width: 680px) {
       .op-footer {
         flex-direction: column;
         align-items: flex-start;
       }
     }
-
     .op-sheet-note {
-      font-size: 6.8pt;
-      color: #5b6f68;
+      font-size: 6.7pt;
+      color: #546962;
       text-align: center;
     }
 
-    /* Print Styles — Exact Single Page A4 */
+    /* Exact Single Page A4 Print Rules (P1-04: width: auto in @media print) */
     @page {
       size: A4;
       margin: 12mm;
     }
-
     @media print {
       html, body {
         width: auto;
@@ -305,7 +272,7 @@
       .a4-sheet {
         width: 100% !important;
         max-width: none !important;
-        min-height: 270mm;
+        min-height: 268mm;
         max-height: 272mm;
         border: 0 !important;
         border-radius: 0 !important;
@@ -318,7 +285,7 @@
         page-break-after: avoid;
       }
       .placeholder-chip {
-        background: #fdf4e3 !important;
+        background: #fdf4e2 !important;
         border: 1px dashed #c58416 !important;
         color: #6b4506 !important;
       }
@@ -333,59 +300,37 @@
   <div class="zellige-strip no-print" aria-hidden="true"></div>
   <header class="masthead no-print">
     <div class="masthead-inner">
-      <div class="brand-row">
-        <a href="./index.html" class="brand">
-          <span class="brand-mark" aria-hidden="true">A</span>
-          <span class="brand-text">
-            <span class="brand-title">Atlas Coops &amp; Moncef Desk</span>
-            <span class="brand-sub">Outil 4 · Collab One-Pager PDF (A4)</span>
-          </span>
-        </a>
-        <span class="status-pill-top"><span class="status-dot" aria-hidden="true"></span>Format exact A4 · 1 page</span>
-      </div>
-      <nav class="nav-links" aria-label="Navigation principale">
-        <a href="./index.html" class="nav-link">Company Hub</a>
-        <a href="./pitch-builder.html" class="nav-link"><span class="nav-num">1</span> Pitch Builder</a>
-        <a href="./qa-simulator.html" class="nav-link"><span class="nav-num">2</span> Q&amp;A Simulator</a>
-        <a href="./moncef-demo.html" class="nav-link"><span class="nav-num">3</span> Moncef Démo</a>
-        <a href="./collab-onepager.html" class="nav-link is-active" aria-current="page"><span class="nav-num">4</span> One-Pager PDF</a>
+      <a href="./index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">A</span>
+        <span class="brand-text">
+          <span class="brand-title">Fiche PDF (1 Page)</span>
+          <span class="brand-sub">Format exact A4</span>
+        </span>
+      </a>
+      <nav class="desktop-nav" aria-label="Navigation principale">
+        <a href="./index.html" class="nav-link">Accueil</a>
+        <a href="./pitch-builder.html" class="nav-link">Pitch</a>
+        <a href="./qa-simulator.html" class="nav-link">Q&amp;A</a>
+        <a href="./moncef-demo.html" class="nav-link">Démo</a>
+        <a href="./collab-onepager.html" class="nav-link is-active" aria-current="page">PDF</a>
       </nav>
+      <div class="header-actions">
+        <button type="button" class="top-pill-btn" data-open-edit-drawer>✏️ Infos</button>
+        <button type="button" class="top-pill-btn is-send" data-open-send-drawer>⚡ Envoyer</button>
+      </div>
     </div>
   </header>
 
   <main class="main-wrap">
-    <div class="page-head no-print">
-      <div class="page-head-copy">
-        <div class="page-kicker">
-          <span class="badge badge-atlas">Outil 4 · Export PDF A4</span>
-          <span class="badge num" id="op-sync-badge">0 / 14 complétés</span>
-        </div>
-        <h1 class="page-title">Note de Partenariat Institutionnel (1 Page A4)</h1>
-        <p class="page-desc">
-          Auto-synchronisée avec vos champs d’identité et « Les Chiffres » (<code class="mono">atlas_coops_profile_v1</code>). Cliquez sur <strong>Exporter en PDF</strong> puis choisissez « Enregistrer au format PDF » sans en-têtes ni pieds de page du navigateur.
-        </p>
-      </div>
-      <div class="page-actions">
-        <button type="button" class="btn" id="btn-toggle-edit">Modifier mes champs</button>
-        <button type="button" class="btn btn-primary" id="btn-print-pdf">Exporter en PDF (A4)</button>
-      </div>
+    <!-- 1-Tap PDF Export + 1-Tap Quick Edit -->
+    <div class="pdf-top-actions no-print">
+      <button type="button" class="btn btn-primary btn-lg" id="btn-print-pdf">📄 Télécharger / Imprimer PDF (1 Tap)</button>
+      <button type="button" class="btn btn-lg" data-open-edit-drawer>✏️ Modifier mes infos</button>
     </div>
-
-    <div class="panel-notice no-print" id="op-missing-alert" style="margin-bottom:0.9rem; display:none;"></div>
-
-    <!-- Collapsible Inline Sync Editor -->
-    <section class="panel inline-edit-panel no-print" id="op-edit-panel" aria-label="Éditeur rapide synchronisé">
-      <div style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem; margin-bottom:0.75rem;">
-        <strong>Édition rapide (synchronisée avec le Hub et le Pitch Builder)</strong>
-        <button type="button" class="btn btn-sm" id="btn-close-edit">Fermer</button>
-      </div>
-      <div class="grid-4" id="op-edit-grid"></div>
-    </section>
 
     <!-- Exact 1-Page A4 Sheet -->
     <div class="a4-viewport">
       <article class="a4-sheet" id="a4-sheet" aria-label="Aperçu A4 de la note de partenariat">
-        <!-- Header -->
         <header class="op-header">
           <div>
             <div class="op-brand-kicker">NOTE DE PARTENARIAT INSTITUTIONNEL · <bdi dir="auto" id="op-target-inst">[Nom de l’institution cible]</bdi></div>
@@ -400,37 +345,24 @@
           </div>
         </header>
 
-        <!-- Section 1: Les Chiffres & Ancrage (Synced Live) -->
         <section>
           <h3 class="op-sec-title">
             <span>1. Ancrage &amp; Les Chiffres (données éditables vérifiables)</span>
-            <span style="font-weight:600; color:#526760; font-size:7pt;">Source : saisie client directe</span>
+            <span style="font-weight:600; color:#496059; font-size:6.9pt;">Source : saisie client directe</span>
           </h3>
           <div class="op-kpi-grid">
-            <div class="op-kpi">
-              <div class="op-kpi-lbl">Expérience terrain</div>
-              <div class="op-kpi-val" id="op-stat-years">[À saisir]</div>
-            </div>
-            <div class="op-kpi">
-              <div class="op-kpi-lbl">Projets / actions livrés</div>
-              <div class="op-kpi-val" id="op-stat-projects">[À saisir]</div>
-            </div>
-            <div class="op-kpi">
-              <div class="op-kpi-lbl">Coopératives / structures</div>
-              <div class="op-kpi-val" id="op-stat-coops">[À saisir]</div>
-            </div>
-            <div class="op-kpi">
-              <div class="op-kpi-lbl">Gain réactivité WhatsApp</div>
-              <div class="op-kpi-val" id="op-stat-gain">[À saisir]</div>
-            </div>
+            <div class="op-kpi"><div class="op-kpi-lbl">Expérience terrain</div><div class="op-kpi-val" id="op-stat-years">[À saisir]</div></div>
+            <div class="op-kpi"><div class="op-kpi-lbl">Projets / actions livrés</div><div class="op-kpi-val" id="op-stat-projects">[À saisir]</div></div>
+            <div class="op-kpi"><div class="op-kpi-lbl">Coopératives / structures</div><div class="op-kpi-val" id="op-stat-coops">[À saisir]</div></div>
+            <div class="op-kpi"><div class="op-kpi-lbl">Gain réactivité WhatsApp</div><div class="op-kpi-val" id="op-stat-gain">[À saisir]</div></div>
           </div>
+          <div class="op-key-summary" id="op-key-summary"><strong>Synthèse chiffres clés :</strong> <span id="op-key-summary-val"></span></div>
         </section>
 
-        <!-- Section 2: Échange Gagnant-Gagnant -->
         <section>
           <h3 class="op-sec-title">
             <span>2. Échange Gagnant-Gagnant — Zéro budget public requis</span>
-            <span class="ar" dir="rtl" lang="ar" style="font-weight:600; font-size:7.6pt;">شراكة بدون ميزانية عمومية</span>
+            <span class="ar" dir="rtl" lang="ar" style="font-weight:600; font-size:7.5pt;">شراكة بدون ميزانية عمومية</span>
           </h3>
           <div class="op-two-col">
             <div class="op-box op-box-tint">
@@ -454,32 +386,30 @@
           </div>
         </section>
 
-        <!-- Section 3: Feuille de route 30 / 90 / 180 jours -->
         <section>
           <h3 class="op-sec-title">
             <span>3. Feuille de route Pilote — <span class="num">30 / 90 / 180</span> jours</span>
-            <span style="font-weight:600; color:#526760; font-size:7pt;">Validation progressive par paliers</span>
+            <span style="font-weight:600; color:#496059; font-size:6.9pt;">Validation progressive par paliers</span>
           </h3>
           <div class="op-three-col">
             <div class="op-box">
               <h3>Paliers <span class="num">J+30</span> · Pilote <span class="num">14j</span></h3>
-              <p style="margin:0; font-size:7.8pt; color:#1d302a;" id="op-goal-30">[À saisir]</p>
-              <p style="margin:1.2mm 0 0; font-size:7pt; color:#526760;">Clonage démo 3 min, installation WhatsApp &amp; mesure terrain.</p>
+              <p style="margin:0; font-size:7.7pt; color:#1d302a;" id="op-goal-30">[À saisir]</p>
+              <p style="margin:1.1mm 0 0; font-size:6.9pt; color:#496059;">Clonage démo 3 min, installation WhatsApp &amp; mesure terrain.</p>
             </div>
             <div class="op-box">
               <h3>Paliers <span class="num">J+90</span> · Validation</h3>
-              <p style="margin:0; font-size:7.8pt; color:#1d302a;" id="op-goal-90">[À saisir]</p>
-              <p style="margin:1.2mm 0 0; font-size:7pt; color:#526760;">Atelier pratique co-organisé &amp; rapport d’impact co-brandé.</p>
+              <p style="margin:0; font-size:7.7pt; color:#1d302a;" id="op-goal-90">[À saisir]</p>
+              <p style="margin:1.1mm 0 0; font-size:6.9pt; color:#496059;">Atelier pratique co-organisé &amp; rapport d’impact co-brandé.</p>
             </div>
             <div class="op-box">
               <h3>Paliers <span class="num">J+180</span> · Déploiement</h3>
-              <p style="margin:0; font-size:7.8pt; color:#1d302a;" id="op-goal-180">[À saisir]</p>
-              <p style="margin:1.2mm 0 0; font-size:7pt; color:#526760;">Extension régionale multi-filières &amp; ouverture B2B / export.</p>
+              <p style="margin:0; font-size:7.7pt; color:#1d302a;" id="op-goal-180">[À saisir]</p>
+              <p style="margin:1.1mm 0 0; font-size:6.9pt; color:#496059;">Extension régionale multi-filières &amp; ouverture B2B / export.</p>
             </div>
           </div>
         </section>
 
-        <!-- Section 4: 3 Portes Graduées (Loi 09-08 / CNDP) -->
         <section>
           <h3 class="op-sec-title">
             <span>4. Protocole d’accès respectueux des données — 3 Portes (Loi <span class="num">09-08</span> / CNDP)</span>
@@ -487,26 +417,25 @@
           <div class="op-three-col">
             <div class="op-box op-box-tint">
               <h3>Porte A · Annuaire public</h3>
-              <p style="margin:0; font-size:7.7pt; color:#1d302a;">Mise à disposition des seules coordonnées professionnelles déjà publiées (nom, filière, ville, WhatsApp pro).</p>
+              <p style="margin:0; font-size:7.6pt; color:#1d302a;">Mise à disposition des seules coordonnées professionnelles déjà publiées (nom, filière, ville, WhatsApp pro).</p>
             </div>
             <div class="op-box op-box-cobalt">
               <h3>Porte B · Envoi co-signé</h3>
-              <p style="margin:0; font-size:7.7pt; color:#133452;">L’institution diffuse notre invitation officielle ; les coopératives intéressées s’inscrivent volontairement en 1 clic.</p>
+              <p style="margin:0; font-size:7.6pt; color:#133654;">L’institution diffuse notre invitation officielle ; les coopératives intéressées s’inscrivent volontairement en 1 clic.</p>
             </div>
             <div class="op-box">
               <h3>Porte C · Atelier pilote (<span class="num">2h</span>)</h3>
-              <p style="margin:0; font-size:7.7pt; color:#1d302a;">Co-organisation d’une session pratique dans vos locaux avec démo live Moncef sur les vrais produits des membres.</p>
+              <p style="margin:0; font-size:7.6pt; color:#1d302a;">Co-organisation d’une session pratique dans vos locaux avec démo live Moncef sur les vrais produits des membres.</p>
             </div>
           </div>
         </section>
 
-        <!-- Section 5: Pilier Technologique Moncef (Verified Specs) -->
         <section class="op-moncef-bar">
-          <h3 class="op-sec-title" style="border-bottom-color:#b9cee2; color:#1e4e79;">
+          <h3 class="op-sec-title" style="border-bottom-color:#b5cce1; color:#1b4d78;">
             <span>5. Pilier Technologique — Moncef (<bdi dir="rtl" class="ar">منصف</bdi>) WhatsApp AI</span>
-            <span style="font-size:6.9pt; font-weight:600;">Production vérifiée · Jazolino Do Brazil (Casablanca)</span>
+            <span style="font-size:6.8pt; font-weight:600;">Production vérifiée · Jazolino Do Brazil (Casablanca)</span>
           </h3>
-          <p style="margin:0; font-size:7.8pt; color:#133452;">
+          <p style="margin:0; font-size:7.7pt; color:#133654;">
             Plateforme éprouvée de commerce conversationnel WhatsApp 24/7 adaptée aux coopératives marocaines (Argan, Miel, Safran, Amlou, Couscous, Artisanat) : compréhension <strong>Darija (arabe &amp; Arabizi), Français et Anglais</strong> (texte &amp; vocaux), <strong>persona sur mesure par coopérative</strong> (prompt jusqu’à <span class="num">1 200</span> car.), mémoire client long terme, et <strong>Dashboard Support équipe avec Reprise Humaine en 1 clic (Bot Mute)</strong>.
           </p>
           <div class="op-spec-chips">
@@ -519,7 +448,6 @@
           </div>
         </section>
 
-        <!-- Section 6: Contacts & Signature -->
         <footer class="op-footer">
           <div>
             <strong style="color:#073d2d; display:block; margin-bottom:1px;">Prochaine étape recommandée</strong>
@@ -527,7 +455,7 @@
           </div>
           <div style="text-align:end;">
             <div><strong>Contact :</strong> <span id="op-foot-phone">[Téléphone / WhatsApp pro]</span> · <span id="op-foot-email">[Email pro]</span></div>
-            <div class="muted" style="font-size:6.9pt;">Atlas Coops &amp; Moncef Desk · Document généré à coût zéro (<span class="num">0 DH</span>)</div>
+            <div class="muted" style="font-size:6.8pt;">Atlas Coops &amp; Moncef Desk · Document généré à coût zéro (<span class="num">0 DH</span>)</div>
           </div>
         </footer>
 
@@ -540,8 +468,8 @@
 
   <footer class="site-footer no-print">
     <div class="site-footer-inner">
-      <span>Outil 4 · Collab One-Pager PDF — <a href="./index.html">Retour au Company Hub</a></span>
-      <span id="op-updated-label" class="muted">Synchronisation locale active</span>
+      <span><a href="./index.html">‹ Retour à l’Accueil</a></span>
+      <span id="op-updated-label" class="muted">Sync locale active</span>
     </div>
   </footer>
 
@@ -562,7 +490,10 @@
         setField('op-id-name', p.identityName, '[Votre Nom / Structure]');
         setField('op-id-role', p.identityRole, '[Votre rôle / titre]');
         setField('op-id-city', p.cityCcIs, '[Ville / CCIS cible]');
-        document.getElementById('op-id-date').textContent = new Date().toLocaleDateString('fr-FR', { dateStyle: 'medium' });
+
+        const dateEl = document.getElementById('op-id-date');
+        const todayStr = new Date().toLocaleDateString('fr-FR', { dateStyle: 'medium' });
+        dateEl.textContent = S.isPlaceholder(p.meetingDate) ? todayStr : ('RDV : ' + p.meetingDate);
 
         setField('op-stat-years', p.yearsExperience, '[À saisir]');
         setField('op-stat-projects', p.projectsDelivered, '[À saisir]');
@@ -575,66 +506,26 @@
         setField('op-foot-phone', p.contactPhone, '[Téléphone / WhatsApp pro]');
         setField('op-foot-email', p.contactEmail, '[Email pro]');
 
-        const stats = S.getCompletionStats(p);
-        document.getElementById('op-sync-badge').textContent = stats.filled + ' / ' + stats.total + ' complétés';
-        document.getElementById('op-updated-label').textContent = S.formatUpdatedAt(p.updatedAt);
-
-        const alertEl = document.getElementById('op-missing-alert');
-        if (stats.remaining > 0) {
-          alertEl.style.display = 'block';
-          alertEl.innerHTML = '<strong>Avant d’exporter le PDF :</strong> <span class="num">' + stats.remaining + '</span> champ(s) sont encore en <span class="placeholder-chip">[À saisir]</span>. Cliquez sur « Modifier mes champs » pour personnaliser cette fiche A4.';
+        const keyWrap = document.getElementById('op-key-summary');
+        const keyVal = document.getElementById('op-key-summary-val');
+        if (!S.isPlaceholder(p.keyNumbers)) {
+          keyWrap.classList.add('is-visible');
+          keyVal.innerHTML = S.fmtValueHtml(p.keyNumbers, '[À saisir]');
         } else {
-          alertEl.style.display = 'none';
+          keyWrap.classList.remove('is-visible');
+          keyVal.textContent = '';
         }
-      }
 
-      function renderInlineEditor() {
-        const p = S.getProfile();
-        const grid = document.getElementById('op-edit-grid');
-        grid.innerHTML = S.PROFILE_FIELDS_META.map(function (f) {
-          const val = p[f.key] || '';
-          const isPh = S.isPlaceholder(val);
-          return (
-            '<div class="field">' +
-              '<label for="ope-' + f.key + '">' + S.esc(f.label) + '</label>' +
-              '<input type="text" id="ope-' + f.key + '" data-key="' + f.key + '" ' +
-                'value="' + S.esc(isPh ? '' : val) + '" placeholder="' + S.esc(f.placeholder) + '" />' +
-            '</div>'
-          );
-        }).join('');
-        grid.querySelectorAll('input[data-key]').forEach(function (inp) {
-          inp.addEventListener('input', function () {
-            const key = inp.getAttribute('data-key');
-            const patch = {};
-            patch[key] = inp.value.trim() === '' ? S.DEFAULT_PROFILE[key] : inp.value.trim();
-            S.saveProfile(patch);
-          });
-        });
+        document.getElementById('op-updated-label').textContent = S.formatUpdatedAt(p.updatedAt);
       }
-
-      const editPanel = document.getElementById('op-edit-panel');
-      document.getElementById('btn-toggle-edit').addEventListener('click', function () {
-        editPanel.classList.toggle('is-open');
-      });
-      document.getElementById('btn-close-edit').addEventListener('click', function () {
-        editPanel.classList.remove('is-open');
-      });
 
       document.getElementById('btn-print-pdf').addEventListener('click', function () {
         window.print();
       });
 
-      renderInlineEditor();
+      S.mountShell({ activeTab: 'pdf' });
       renderSheet(S.getProfile());
-      S.subscribe(function (profile) {
-        const active = document.activeElement;
-        document.querySelectorAll('#op-edit-grid input[data-key]').forEach(function (inp) {
-          if (inp === active) return;
-          const k = inp.getAttribute('data-key');
-          inp.value = S.isPlaceholder(profile[k]) ? '' : profile[k];
-        });
-        renderSheet(profile);
-      });
+      S.subscribe(renderSheet);
     })();
   </script>
 </body>

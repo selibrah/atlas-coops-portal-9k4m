@@ -3,119 +3,150 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Pitch Builder &amp; Script — Atlas Coops &amp; Moncef Desk</title>
-  <meta name="description" content="Script oral interactif en 5 actes (3 min / 7 min, Français & Darija) avec chrono en direct et synchronisation des chiffres." />
+  <title>Mon Pitch (3 min) — Atlas Coops &amp; Moncef Desk</title>
+  <meta name="description" content="Cartes de lecture Pitch live en 5 actes (3 min / 7 min, FR & Darija) avec chrono et édition rapide en 1 clic." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Newsreader:opsz,wght@6..72,600;6..72,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./assets/shared.css" />
   <style>
-    .pitch-layout {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 1.1rem;
-    }
-    @media (min-width: 960px) {
-      .pitch-layout {
-        grid-template-columns: 320px minmax(0, 1fr);
-        align-items: start;
-      }
-    }
-    .side-editor {
-      position: static;
-    }
-    @media (min-width: 960px) {
-      .side-editor {
-        position: sticky;
-        top: 78px;
-        max-height: calc(100vh - 96px);
-        overflow-y: auto;
-      }
-    }
-    .toolbar-panel {
+    .cue-controls {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-md);
+      padding: 0.7rem;
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      margin-bottom: 1rem;
+      flex-direction: column;
+      gap: 0.6rem;
+      margin-bottom: 0.85rem;
     }
-    .timer-box {
+    .cue-row {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 0.5rem;
-      background: var(--paper);
-      border: 1px solid var(--rule-strong);
-      border-radius: var(--radius-sm);
-      padding: 0.45rem 0.65rem;
+      justify-content: space-between;
+    }
+    .cue-row .segmented {
+      flex: 1 1 auto;
+      display: flex;
+    }
+    .cue-row .segmented button {
+      flex: 1 1 0;
+      padding: 0 0.55rem;
+    }
+    .timer-strip {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex: 1 1 100%;
+    }
+    @media (min-width: 720px) {
+      .timer-strip {
+        flex: 0 0 auto;
+      }
+      .cue-row .segmented {
+        flex: 0 0 auto;
+      }
+      .cue-row .segmented button {
+        flex: 0 0 auto;
+        padding: 0 0.9rem;
+      }
     }
     .timer-display {
       font-family: var(--font-mono);
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       font-weight: 700;
       min-width: 68px;
+      text-align: center;
+      padding: 0.35rem 0.5rem;
+      border-radius: 10px;
+      background: var(--paper-tint);
+      border: 1px solid var(--rule);
       color: var(--ink);
     }
     .timer-display.is-warning {
       color: var(--ochre);
+      background: var(--ochre-soft);
+      border-color: var(--ochre-border);
     }
     .timer-display.is-over {
       color: var(--danger);
+      background: var(--danger-soft);
+      border-color: var(--danger-border);
+    }
+    .missing-banner {
+      display: none;
+      width: 100%;
+      text-align: start;
+      border: 1.5px solid var(--ochre-border);
+      background: var(--ochre-soft);
+      color: #5b3a05;
+      border-radius: 12px;
+      padding: 0.65rem 0.85rem;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-bottom: 0.85rem;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      min-height: 48px;
+    }
+    .missing-banner.is-visible {
+      display: flex;
     }
     .act-card {
       background: var(--surface);
       border: 1px solid var(--rule);
       border-inline-start: 4px solid var(--atlas);
-      border-radius: var(--radius-md);
-      padding: 1rem 1.1rem;
+      border-radius: 16px;
+      padding: 1rem 1.05rem;
     }
     .act-card + .act-card {
       margin-top: 0.85rem;
     }
     .act-header {
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
-      gap: 0.5rem;
-      padding-bottom: 0.55rem;
+      gap: 0.55rem;
+      padding-bottom: 0.6rem;
       margin-bottom: 0.7rem;
       border-bottom: 1px solid var(--rule);
     }
     .act-title-wrap {
       display: flex;
-      align-items: center;
-      gap: 0.55rem;
+      align-items: flex-start;
+      gap: 0.6rem;
     }
     .act-step-badge {
       display: inline-grid;
       place-items: center;
-      width: 26px;
-      height: 26px;
-      border-radius: 6px;
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
       background: var(--atlas-deep);
       color: #ffffff;
       font-family: var(--font-mono);
-      font-size: 0.8rem;
+      font-size: 0.88rem;
       font-weight: 700;
       flex-shrink: 0;
     }
     .act-title {
       margin: 0;
       font-family: var(--font-display);
-      font-size: 1.12rem;
+      font-size: 1.18rem;
+      line-height: 1.2;
       color: var(--ink);
     }
     .act-body {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 0.8rem;
+      gap: 0.75rem;
     }
-    .act-body.is-both {
-      grid-template-columns: 1fr;
-    }
-    @media (min-width: 720px) {
+    @media (min-width: 760px) {
       .act-body.is-both {
         grid-template-columns: 1fr 1fr;
       }
@@ -123,26 +154,26 @@
     .script-block {
       background: var(--paper);
       border: 1px solid var(--rule);
-      border-radius: var(--radius-sm);
-      padding: 0.8rem 0.9rem;
-      font-size: var(--script-size, 0.96rem);
+      border-radius: 12px;
+      padding: 0.85rem 0.95rem;
+      font-size: var(--script-size, 1rem);
       line-height: 1.62;
       color: var(--ink);
     }
     .script-block.is-ar {
-      background: #f9fbfa;
+      background: #f6faf8;
       border-inline-start: 3px solid var(--cobalt);
-      line-height: 1.78;
+      line-height: 1.8;
     }
     .script-lang-tag {
       display: inline-block;
-      font-size: 0.72rem;
+      font-size: 0.74rem;
       font-weight: 700;
       color: var(--ink-muted);
       margin-bottom: 0.35rem;
     }
     .script-block p {
-      margin: 0 0 0.5rem;
+      margin: 0 0 0.55rem;
     }
     .script-block p:last-child {
       margin-bottom: 0;
@@ -161,14 +192,14 @@
     .door-box {
       border: 1px solid var(--atlas-border);
       background: var(--atlas-soft);
-      border-radius: var(--radius-sm);
-      padding: 0.6rem 0.7rem;
-      font-size: 0.82rem;
+      border-radius: 10px;
+      padding: 0.65rem 0.75rem;
+      font-size: 0.86rem;
     }
     .door-box strong {
       display: block;
       color: var(--atlas-deep);
-      margin-bottom: 0.2rem;
+      margin-bottom: 0.18rem;
     }
   </style>
 </head>
@@ -176,100 +207,67 @@
   <div class="zellige-strip no-print" aria-hidden="true"></div>
   <header class="masthead no-print">
     <div class="masthead-inner">
-      <div class="brand-row">
-        <a href="./index.html" class="brand">
-          <span class="brand-mark" aria-hidden="true">A</span>
-          <span class="brand-text">
-            <span class="brand-title">Atlas Coops &amp; Moncef Desk</span>
-            <span class="brand-sub">Outil 1 · Pitch Builder &amp; Script</span>
-          </span>
-        </a>
-        <span class="status-pill-top"><span class="status-dot" aria-hidden="true"></span>Sync live</span>
-      </div>
-      <nav class="nav-links" aria-label="Navigation principale">
-        <a href="./index.html" class="nav-link">Company Hub</a>
-        <a href="./pitch-builder.html" class="nav-link is-active" aria-current="page"><span class="nav-num">1</span> Pitch Builder</a>
-        <a href="./qa-simulator.html" class="nav-link"><span class="nav-num">2</span> Q&amp;A Simulator</a>
-        <a href="./moncef-demo.html" class="nav-link"><span class="nav-num">3</span> Moncef Démo</a>
-        <a href="./collab-onepager.html" class="nav-link"><span class="nav-num">4</span> One-Pager PDF</a>
+      <a href="./index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">A</span>
+        <span class="brand-text">
+          <span class="brand-title">Mon Pitch</span>
+          <span class="brand-sub">5 actes · Mode Réunion</span>
+        </span>
+      </a>
+      <nav class="desktop-nav" aria-label="Navigation principale">
+        <a href="./index.html" class="nav-link">Accueil</a>
+        <a href="./pitch-builder.html" class="nav-link is-active" aria-current="page">Pitch</a>
+        <a href="./qa-simulator.html" class="nav-link">Q&amp;A</a>
+        <a href="./moncef-demo.html" class="nav-link">Démo</a>
+        <a href="./collab-onepager.html" class="nav-link">PDF</a>
       </nav>
+      <div class="header-actions">
+        <button type="button" class="top-pill-btn" data-open-edit-drawer>✏️ Infos</button>
+        <button type="button" class="top-pill-btn is-send" data-open-send-drawer>⚡ Envoyer</button>
+      </div>
     </div>
   </header>
 
   <main class="main-wrap">
-    <div class="page-head">
-      <div class="page-head-copy">
-        <div class="page-kicker">
-          <span class="badge badge-atlas">Outil 1 · 5 Actes</span>
-          <span class="badge" id="pitch-duration-summary"><span class="num">3 min</span> · Format Express</span>
+    <!-- Opens IMMEDIATELY on Live Meeting Cue-Card Controls + 5 Acts -->
+    <section class="cue-controls" aria-label="Contrôles de lecture du pitch">
+      <div class="cue-row">
+        <div class="segmented" role="group" aria-label="Langue du script">
+          <button type="button" class="is-active" data-lang="both">FR + الدارجة</button>
+          <button type="button" data-lang="fr">FR</button>
+          <button type="button" data-lang="ar">الدارجة</button>
         </div>
-        <h1 class="page-title">Pitch Builder &amp; Script oral</h1>
-        <p class="page-desc">
-          Un discours institutionnel structuré pour les Chambres de Commerce (<bdi dir="rtl" class="ar">الغرف التجارية</bdi>),
-          ODCO, CRI et INDH. Modifiez vos chiffres à gauche : le script et le One-Pager se mettent à jour instantanément.
-        </p>
+        <div class="segmented" role="group" aria-label="Durée du pitch">
+          <button type="button" class="is-active" data-duration="3">3 min</button>
+          <button type="button" data-duration="7">7 min</button>
+        </div>
       </div>
-      <div class="page-actions">
-        <button type="button" class="btn btn-primary" id="btn-copy-script">Copier le script</button>
-        <a href="./collab-onepager.html" class="btn">Voir One-Pager PDF</a>
+
+      <div class="cue-row">
+        <div class="timer-strip">
+          <span class="timer-display num" id="timer-display">03:00</span>
+          <button type="button" class="btn btn-primary" id="btn-timer-toggle" style="flex:1;">▶ Chrono</button>
+          <button type="button" class="btn" id="btn-timer-reset" aria-label="Réinitialiser le chrono">↺</button>
+        </div>
+        <div style="display:flex; gap:0.45rem; flex:1 1 auto; justify-content:flex-end;">
+          <button type="button" class="btn" id="btn-size-toggle" aria-label="Agrandir le texte">A+</button>
+          <button type="button" class="btn" id="btn-copy-script">📋 Copier</button>
+          <button type="button" class="btn btn-cobalt" data-open-edit-drawer>✏️ Modifier mes chiffres</button>
+        </div>
       </div>
-    </div>
+    </section>
 
-    <div class="pitch-layout">
-      <!-- Live Editable Profile & Les Chiffres Sidebar -->
-      <aside class="panel side-editor stack-sm" aria-label="Identité et Les Chiffres">
-        <div style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem;">
-          <strong style="font-size:0.94rem;">Identité &amp; Les Chiffres</strong>
-          <span class="badge badge-ochre num" id="pitch-completion-badge">0 / 14</span>
-        </div>
-        <p class="muted" style="margin:0; font-size:0.76rem;">
-          Synchronisé via <code class="mono">atlas_coops_profile_v1</code>. Laissez vide pour garder <span class="placeholder-chip">[À saisir]</span>.
-        </p>
-        <div id="pitch-profile-fields" class="stack-sm"></div>
-        <button type="button" class="btn btn-sm" id="btn-reset-pitch-profile" style="margin-top:0.35rem;">Réinitialiser</button>
-      </aside>
+    <button type="button" class="missing-banner" id="missing-fields-alert" data-open-edit-drawer>
+      <span id="missing-fields-text">Complétez vos infos en 30 sec</span>
+      <span class="badge badge-ochre">Modifier ›</span>
+    </button>
 
-      <!-- Script & Controls -->
-      <section aria-label="Script en 5 actes">
-        <div class="panel toolbar-panel">
-          <div style="display:flex; flex-wrap:wrap; gap:0.6rem; align-items:center;">
-            <div class="segmented" role="group" aria-label="Durée du pitch">
-              <button type="button" class="is-active" data-duration="3">3 min Express</button>
-              <button type="button" data-duration="7">7 min Réunion</button>
-            </div>
-            <div class="segmented" role="group" aria-label="Langue du script">
-              <button type="button" class="is-active" data-lang="both">FR + Darija</button>
-              <button type="button" data-lang="fr">Français</button>
-              <button type="button" data-lang="ar">الدارجة</button>
-            </div>
-            <div class="segmented" role="group" aria-label="Taille de lecture">
-              <button type="button" class="is-active" data-size="0.95rem">A</button>
-              <button type="button" data-size="1.08rem">A+</button>
-              <button type="button" data-size="1.22rem">A++</button>
-            </div>
-          </div>
-
-          <div class="timer-box" aria-label="Minuteur de prise de parole">
-            <div class="segmented" role="group" aria-label="Mode chronomètre">
-              <button type="button" class="is-active" data-timer-mode="countdown">Décompte</button>
-              <button type="button" data-timer-mode="stopwatch">Chrono</button>
-            </div>
-            <span class="timer-display num" id="timer-display" aria-live="off">03:00</span>
-            <button type="button" class="btn btn-sm btn-primary" id="btn-timer-toggle">Démarrer</button>
-            <button type="button" class="btn btn-sm" id="btn-timer-reset">Reset</button>
-          </div>
-        </div>
-
-        <div class="panel-notice" id="missing-fields-alert" style="margin-bottom:0.9rem; display:none;"></div>
-
-        <div id="acts-container"></div>
-      </section>
-    </div>
+    <section id="acts-container" aria-label="Cartes Pitch en 5 actes"></section>
   </main>
 
   <footer class="site-footer no-print">
     <div class="site-footer-inner">
-      <span>Outil 1 · Pitch Builder — <a href="./qa-simulator.html">Étape suivante : Q&amp;A Simulator</a></span>
+      <span><a href="./qa-simulator.html">Étape suivante : Réponses CCIS (Q&amp;A) ›</a></span>
       <span id="pitch-sync-status" class="muted">Sync locale active</span>
     </div>
   </footer>
@@ -283,44 +281,16 @@
       const state = {
         duration: '3',
         lang: 'both',
-        timerMode: 'countdown',
+        largeText: false,
         running: false,
         elapsedSec: 0,
         intervalId: null
       };
 
-      const SIDE_FIELDS = [
-        'identityName', 'identityRole', 'cityCcIs', 'targetInstitution',
-        'yearsExperience', 'projectsDelivered', 'coopsAccompanied', 'whatsappResponseGain',
-        'pilotCohortTarget', 'goal30Days', 'goal90Days', 'goal180Days'
+      const CHECK_KEYS = [
+        'identityName', 'cityCcIs', 'keyNumbers',
+        'yearsExperience', 'projectsDelivered', 'coopsAccompanied', 'whatsappResponseGain'
       ];
-
-      function buildProfileSidebar() {
-        const container = document.getElementById('pitch-profile-fields');
-        const profile = S.getProfile();
-        container.innerHTML = SIDE_FIELDS.map(function (key) {
-          const meta = S.PROFILE_FIELDS_META.find(function (m) { return m.key === key; });
-          if (!meta) return '';
-          const val = profile[key] || '';
-          const isPh = S.isPlaceholder(val);
-          return (
-            '<div class="field">' +
-              '<label for="ps-' + key + '">' + S.esc(meta.label) + '</label>' +
-              '<input type="text" id="ps-' + key + '" data-key="' + key + '" ' +
-                'value="' + S.esc(isPh ? '' : val) + '" placeholder="' + S.esc(meta.placeholder) + '" />' +
-            '</div>'
-          );
-        }).join('');
-
-        container.querySelectorAll('input[data-key]').forEach(function (inp) {
-          inp.addEventListener('input', function () {
-            const key = inp.getAttribute('data-key');
-            const patch = {};
-            patch[key] = inp.value.trim() === '' ? S.DEFAULT_PROFILE[key] : inp.value.trim();
-            S.saveProfile(patch);
-          });
-        });
-      }
 
       function valHtml(p, key) {
         return S.fmtValueHtml(p[key], S.DEFAULT_PROFILE[key]);
@@ -331,106 +301,108 @@
       }
 
       function buildActs(p, isLong) {
+        const hasKeyNumbers = !S.isPlaceholder(p.keyNumbers);
+        const keyLineFr = hasKeyNumbers
+          ? '<p><strong>En résumé :</strong> ' + valHtml(p, 'keyNumbers') + '.</p>'
+          : '';
+        const keyLineAr = hasKeyNumbers
+          ? '<p><strong>باختصار:</strong> ' + valHtml(p, 'keyNumbers') + '.</p>'
+          : '';
+        const keyLineTxt = hasKeyNumbers ? ('Résumé : ' + valTxt(p, 'keyNumbers') + '.\n') : '';
+
         return [
           {
             step: 1,
-            time: isLong ? '0:00 – 1:00 (1 min)' : '0:00 – 0:30 (30 sec)',
-            title: 'Qui je suis — Ancrage & Légitimité',
-            titleAr: 'شكون أنا — التعريف والهدف',
+            time: isLong ? '0:00–1:00' : '0:00–0:30',
+            title: 'Qui je suis',
+            titleAr: 'شكون أنا',
             frHtml: isLong
               ? '<p>Bonjour Monsieur/Madame le Président, bonjour à toute l’équipe de ' + valHtml(p, 'targetInstitution') + '.</p>' +
-                '<p>Je suis ' + valHtml(p, 'identityName') + ', ' + valHtml(p, 'identityRole') + ', engagé(e) sur le terrain dans la zone ' + valHtml(p, 'cityCcIs') + '. Depuis ' + valHtml(p, 'yearsExperience') + ', mon travail consiste à aider les structures locales et les coopératives à transformer leur savoir-faire en ventes concrètes, simples à piloter.</p>' +
-                '<p>Aujourd’hui, je viens vous proposer une action immédiate et sans charge budgétaire pour vos coopératives membres.</p>'
-              : '<p>Bonjour, je suis ' + valHtml(p, 'identityName') + ', ' + valHtml(p, 'identityRole') + ', basé(e) autour de ' + valHtml(p, 'cityCcIs') + '. J’aide les coopératives et commerces locaux à mieux vendre sur WhatsApp sans application complexe.</p>',
+                '<p>Je suis ' + valHtml(p, 'identityName') + ', ' + valHtml(p, 'identityRole') + ', engagé(e) sur le terrain dans la zone ' + valHtml(p, 'cityCcIs') + '. Depuis ' + valHtml(p, 'yearsExperience') + ', j’aide les coopératives à transformer leur savoir-faire en ventes simples sur WhatsApp.</p>' +
+                '<p>Aujourd’hui, je viens vous proposer une action immédiate et sans charge budgétaire.</p>'
+              : '<p>Bonjour, je suis ' + valHtml(p, 'identityName') + ', ' + valHtml(p, 'identityRole') + ', autour de ' + valHtml(p, 'cityCcIs') + '. J’aide les coopératives locales à mieux vendre sur WhatsApp sans application complexe.</p>',
             arHtml: isLong
               ? '<p>السلام عليكم سيدي الرئيس، السادة والسيدات أعضاء ' + valHtml(p, 'targetInstitution') + '.</p>' +
-                '<p>معكم ' + valHtml(p, 'identityName') + '، ' + valHtml(p, 'identityRole') + '، خدام فالميدان فـ ' + valHtml(p, 'cityCcIs') + ' هادي ' + valHtml(p, 'yearsExperience') + '. الهدف ديالي هو نعاون التعاونيات المغربية باش يحوّلو المنتوجات ديالهم لمبيعات مستمرة بلا تعقيد تقني.</p>' +
-                '<p>اليوم جيت نقترح عليكم مبادرة عملية وبزيرو درهم من ميزانية المؤسسة.</p>'
+                '<p>معكم ' + valHtml(p, 'identityName') + '، ' + valHtml(p, 'identityRole') + '، خدام فالميدان فـ ' + valHtml(p, 'cityCcIs') + ' هادي ' + valHtml(p, 'yearsExperience') + '. الهدف ديالي نعاون التعاونيات يحوّلو منتوجاتهم لمبيعات بلا تعقيد تقني وبزيرو درهم من ميزانية المؤسسة.</p>'
               : '<p>السلام عليكم، معكم ' + valHtml(p, 'identityName') + '، ' + valHtml(p, 'identityRole') + ' فـ ' + valHtml(p, 'cityCcIs') + '. كنعاون التعاونيات يبيعو بسهولة عبر واتساب بلا لوجيسيال معقد.</p>',
             frTxt: isLong
-              ? 'Bonjour Monsieur/Madame le Président, bonjour à toute l’équipe de ' + valTxt(p, 'targetInstitution') + '.\nJe suis ' + valTxt(p, 'identityName') + ', ' + valTxt(p, 'identityRole') + ', engagé(e) sur le terrain dans la zone ' + valTxt(p, 'cityCcIs') + '. Depuis ' + valTxt(p, 'yearsExperience') + ', mon travail consiste à aider les structures locales et les coopératives à transformer leur savoir-faire en ventes concrètes.\nAujourd’hui, je viens vous proposer une action immédiate et sans charge budgétaire.'
-              : 'Bonjour, je suis ' + valTxt(p, 'identityName') + ', ' + valTxt(p, 'identityRole') + ', autour de ' + valTxt(p, 'cityCcIs') + '. J’aide les coopératives et commerces locaux à mieux vendre sur WhatsApp sans application complexe.',
-            arTxt: isLong
-              ? 'السلام عليكم سيدي الرئيس، السادة أعضاء ' + valTxt(p, 'targetInstitution') + '.\nمعكم ' + valTxt(p, 'identityName') + '، ' + valTxt(p, 'identityRole') + ' فـ ' + valTxt(p, 'cityCcIs') + ' هادي ' + valTxt(p, 'yearsExperience') + '. الهدف نعاون التعاونيات يبيعو بلا تعقيد تقني وبزيرو درهم من ميزانية المؤسسة.'
-              : 'السلام عليكم، معكم ' + valTxt(p, 'identityName') + '، ' + valTxt(p, 'identityRole') + ' فـ ' + valTxt(p, 'cityCcIs') + '. كنعاون التعاونيات يبيعو عبر واتساب.'
+              ? 'Bonjour à toute l’équipe de ' + valTxt(p, 'targetInstitution') + '.\nJe suis ' + valTxt(p, 'identityName') + ', ' + valTxt(p, 'identityRole') + ', basé(e) à ' + valTxt(p, 'cityCcIs') + ' depuis ' + valTxt(p, 'yearsExperience') + '. J’aide les coopératives à vendre simplement sur WhatsApp, sans charge budgétaire pour l’institution.'
+              : 'Bonjour, je suis ' + valTxt(p, 'identityName') + ', ' + valTxt(p, 'identityRole') + ', autour de ' + valTxt(p, 'cityCcIs') + '. J’aide les coopératives à mieux vendre sur WhatsApp.',
+            arTxt: 'السلام عليكم، معكم ' + valTxt(p, 'identityName') + '، ' + valTxt(p, 'identityRole') + ' فـ ' + valTxt(p, 'cityCcIs') + '. كنعاون التعاونيات يبيعو عبر واتساب.'
           },
           {
             step: 2,
-            time: isLong ? '1:00 – 2:15 (1m15)' : '0:30 – 1:05 (35 sec)',
+            time: isLong ? '1:00–2:15' : '0:30–1:05',
             title: 'Réalisations & Les Chiffres',
             titleAr: 'الإنجازات والأرقام الحقيقية',
             frHtml: isLong
-              ? '<p>Pour parler concrètement : à ce jour, notre bilan vérifiable comprend ' + valHtml(p, 'projectsDelivered') + ' projets/actions livrés et ' + valHtml(p, 'coopsAccompanied') + ' coopératives ou commerces accompagnés.</p>' +
-                '<p>Sur le volet réactivité WhatsApp, le gain constaté est de ' + valHtml(p, 'whatsappResponseGain') + '. Surtout, nous ne présentons pas une idée théorique : notre moteur technologique <strong>Moncef (منصف)</strong> tourne déjà en production réelle au Maroc (déployé pour Jazolino Do Brazil à Casablanca sur serveur Pocket Samsung S20 FE en ~65–85 MB RAM).</p>'
-              : '<p>Concrètement : ' + valHtml(p, 'projectsDelivered') + ' réalisations, ' + valHtml(p, 'coopsAccompanied') + ' structures accompagnées, et un gain mesuré de ' + valHtml(p, 'whatsappResponseGain') + '. Notre outil <strong>Moncef</strong> tourne déjà en production réelle (Jazolino Do Brazil, Casablanca).</p>',
+              ? keyLineFr +
+                '<p>À ce jour, notre bilan vérifiable comprend ' + valHtml(p, 'projectsDelivered') + ' projets/actions livrés et ' + valHtml(p, 'coopsAccompanied') + ' coopératives ou commerces accompagnés.</p>' +
+                '<p>Gain constaté sur WhatsApp : ' + valHtml(p, 'whatsappResponseGain') + '. Notre moteur <strong>Moncef (منصف)</strong> tourne déjà en production réelle au Maroc (Jazolino Do Brazil, Casablanca, serveur Pocket Samsung S20 FE ~65–85 MB RAM).</p>'
+              : keyLineFr +
+                '<p>Concrètement : ' + valHtml(p, 'projectsDelivered') + ' réalisations, ' + valHtml(p, 'coopsAccompanied') + ' structures accompagnées, gain de ' + valHtml(p, 'whatsappResponseGain') + '. <strong>Moncef</strong> tourne déjà en production réelle (Jazolino Do Brazil, Casablanca).</p>',
             arHtml: isLong
-              ? '<p>باش نهضرو بالأرقام الحقيقية: أنجزنا ' + valHtml(p, 'projectsDelivered') + ' مشروع/عمل ميداني وواكبنا ' + valHtml(p, 'coopsAccompanied') + ' تعاونية/محل، بربح ملموس فالوقت والتجاوب ديال ' + valHtml(p, 'whatsappResponseGain') + '.</p>' +
-                '<p>والأهم هو أن نظام الذكاء الاصطناعي <strong>منصف (Moncef)</strong> ماشي غير فكرة على الورق: راه خدام فعلاً فالواقع فالمغرب (Jazolino Do Brazil، كازا) على سيرفر Pocket خفيف بزاف (65–85 MB RAM).</p>'
-              : '<p>بالأرقام: ' + valHtml(p, 'projectsDelivered') + ' إنجازات، ' + valHtml(p, 'coopsAccompanied') + ' تعاونيات/محلات، وربح فالتجاوب ديال ' + valHtml(p, 'whatsappResponseGain') + '. والنظام <strong>منصف</strong> خدام فعلاً فالميدان فكازا.</p>',
-            frTxt: isLong
-              ? 'Notre bilan vérifiable comprend ' + valTxt(p, 'projectsDelivered') + ' projets livrés et ' + valTxt(p, 'coopsAccompanied') + ' coopératives/commerces accompagnés, avec un gain de ' + valTxt(p, 'whatsappResponseGain') + '. Notre moteur Moncef tourne déjà en production réelle au Maroc (Jazolino Do Brazil, Casablanca, Samsung S20 FE ~65–85 MB RAM).'
-              : 'Concrètement : ' + valTxt(p, 'projectsDelivered') + ' réalisations, ' + valTxt(p, 'coopsAccompanied') + ' structures, gain de ' + valTxt(p, 'whatsappResponseGain') + '. Moncef tourne déjà en production réelle à Casablanca.',
-            arTxt: 'بالأرقام: ' + valTxt(p, 'projectsDelivered') + ' إنجازات، ' + valTxt(p, 'coopsAccompanied') + ' تعاونيات/محلات، ربح ' + valTxt(p, 'whatsappResponseGain') + '. نظام منصف خدام فعلاً فالمغرب (Jazolino Do Brazil).'
+              ? keyLineAr +
+                '<p>بالأرقام الحقيقية: أنجزنا ' + valHtml(p, 'projectsDelivered') + ' مشروع/عمل وواكبنا ' + valHtml(p, 'coopsAccompanied') + ' تعاونية/محل، بربح فالوقت والتجاوب ديال ' + valHtml(p, 'whatsappResponseGain') + '.</p>' +
+                '<p>نظام <strong>منصف (Moncef)</strong> خدام فعلاً فالمغرب (Jazolino Do Brazil، كازا) على سيرفر Pocket خفيف (65–85 MB RAM).</p>'
+              : keyLineAr +
+                '<p>بالأرقام: ' + valHtml(p, 'projectsDelivered') + ' إنجازات، ' + valHtml(p, 'coopsAccompanied') + ' تعاونيات/محلات، وربح ' + valHtml(p, 'whatsappResponseGain') + '. نظام <strong>منصف</strong> خدام فعلاً فكازا.</p>',
+            frTxt: keyLineTxt + 'Concrètement : ' + valTxt(p, 'projectsDelivered') + ' réalisations, ' + valTxt(p, 'coopsAccompanied') + ' structures, gain de ' + valTxt(p, 'whatsappResponseGain') + '. Moncef tourne déjà en production à Casablanca (Jazolino Do Brazil, Samsung S20 FE ~65–85 MB RAM).',
+            arTxt: keyLineTxt + 'بالأرقام: ' + valTxt(p, 'projectsDelivered') + ' إنجازات، ' + valTxt(p, 'coopsAccompanied') + ' تعاونيات، ربح ' + valTxt(p, 'whatsappResponseGain') + '. منصف خدام فعلاً فالمغرب.'
           },
           {
             step: 3,
-            time: isLong ? '2:15 – 3:45 (1m30)' : '1:05 – 1:45 (40 sec)',
-            title: 'Services Actuels & Solution Moncef (منصف)',
-            titleAr: 'الخدمات الحالية — نظام منصف عبر واتساب',
+            time: isLong ? '2:15–3:45' : '1:05–1:45',
+            title: 'Solution Moncef (منصف)',
+            titleAr: 'الخدمات الحالية عبر واتساب',
             frHtml: isLong
-              ? '<p>Aujourd’hui, nous apportons aux coopératives trois leviers immédiatement activables :</p>' +
-                '<p><strong>1. Zéro application à apprendre :</strong> tout se passe sur WhatsApp. Moncef répond 24h/24 en <strong>Darija (arabe &amp; latin), Français et Anglais</strong>, par texte et par notes vocales (~4–7s via Pocket AI Gemini 4 Hydrogen).</p>' +
-                '<p><strong>2. Persona &amp; règles verrouillées :</strong> chaque coopérative (argan, miel, safran, couscous, artisanat) garde son ton propre, son catalogue et ses tarifs déterministes (Layer-0 anti-erreur). La mise à jour du stock se fait par photo ou vocal.</p>' +
-                '<p><strong>3. Contrôle humain total :</strong> un tableau de bord en direct permet à la présidente d’inspecter les discussions et d’activer la <strong>Reprise Humaine en 1 clic</strong> dès qu’une commande B2B arrive. En <strong>3 minutes</strong>, nous clonons 5 produits d’une coopérative pour la voir tourner en direct.</p>'
-              : '<p>Nous équipons les coopératives directement sur <strong>WhatsApp</strong> via <strong>Moncef</strong> : réponses 24/7 en Darija/FR/EN (texte &amp; vocal), tarifs verrouillés sans hallucination, persona propre à chaque coopérative, reprise humaine en 1 clic et démo live clonée en <strong>3 minutes</strong>.</p>',
+              ? '<p><strong>1. Zéro appli à apprendre :</strong> tout se passe sur WhatsApp, 24h/24 en <strong>Darija (arabe &amp; Arabizi), FR et EN</strong>, texte &amp; vocaux (~4–7s via Pocket AI Gemini 4 Hydrogen).</p>' +
+                '<p><strong>2. Tarifs verrouillés :</strong> persona sur mesure par coopérative et couche Layer-0 déterministe anti-erreur prix/horaires.</p>' +
+                '<p><strong>3. Reprise humaine en 1 clic :</strong> la présidente garde le contrôle total et nous clonons 5 produits en <strong>3 minutes</strong>.</p>'
+              : '<p>Tout passe sur <strong>WhatsApp</strong> via <strong>Moncef</strong> : réponses 24/7 en Darija/FR/EN (texte &amp; vocal), tarifs verrouillés sans erreur, reprise humaine en 1 clic, et démo clonée en <strong>3 minutes</strong>.</p>',
             arHtml: isLong
-              ? '<p>اليوم كنوفرو للتعاونيات 3 خدمات ساهلين ومباشرين:</p>' +
-                '<p><strong>1. بلا تطبيق جديد:</strong> كلشي خدام فواتساب. منصف كيجاوب 24/24 بالدارجة والفرنسية والإنجليزية، بالكتابة وحتى الفوكالات (4–7 ثواني بـ Pocket AI).</p>' +
-                '<p><strong>2. شخصية خاصة وأثمنة مقفولة:</strong> كل تعاونية (أركان، عسل، زعفران، كسكس) عندها أسلوبها والكاطالوغ ديالها. الأثمنة مضبوطة باش البوت ما يغلطش.</p>' +
-                '<p><strong>3. تحكم بشري فـ كليكة وحدة:</strong> كاين داشبورد كتقدر فيه الرئيسة توقف البوت وتاخد الهضرة إلا جا طلب جملة كبير. وفـ <strong>3 دقائق</strong> نقدر نركبو 5 منتجات ديال تعاونية باش تشوفوها خدامة قدامكم.</p>'
-              : '<p>كنركبو <strong>منصف</strong> مباشرة فواتساب: كيجاوب 24/24 بالدارجة/FR/EN (نص وفوكال)، أثمنة مقفولة، شخصية لكل تعاونية، توقيف البوت فكليكة وحدة، وديمو خدامة فـ <strong>3 دقائق</strong>.</p>',
-            frTxt: isLong
-              ? 'Nos services : (1) WhatsApp uniquement, Darija/FR/EN texte et vocaux (~4–7s via Pocket AI Gemini 4 Hydrogen). (2) Persona par coopérative et règles tarifaires déterministes (Layer-0). (3) Dashboard équipe avec reprise humaine en 1 clic. Démo de 5 produits clonée en 3 minutes.'
-              : 'Moncef sur WhatsApp : Darija/FR/EN (texte et vocaux), tarifs verrouillés, persona sur mesure, reprise humaine en 1 clic, démo live en 3 minutes.',
-            arTxt: 'منصف فواتساب: دارجة/فرنسية/إنجليزية (كتابة وفوكال)، أثمنة مقفولة، شخصية خاصة، تحكم بشري بكليكة، وديمو ديال 5 منتجات فـ 3 دقائق.'
+              ? '<p><strong>1. بلا تطبيق جديد:</strong> كلشي فواتساب 24/24 بالدارجة والفرنسية والإنجليزية (كتابة وفوكالات 4–7 ثواني).</p>' +
+                '<p><strong>2. أثمنة مقفولة:</strong> شخصية خاصة لكل تعاونية وحماية Layer-0 باش ما يغلطش.</p>' +
+                '<p><strong>3. تحكم بشري فكليكة وحدة:</strong> الرئيسة توقف البوت وقتما بغات، ونركبو 5 منتجات فـ <strong>3 دقائق</strong>.</p>'
+              : '<p><strong>منصف</strong> مباشرة فواتساب: دارجة/FR/EN (نص وفوكال)، أثمنة مقفولة، تحكم بشري فكليكة وحدة، وديمو فـ <strong>3 دقائق</strong>.</p>',
+            frTxt: 'Moncef sur WhatsApp : Darija/FR/EN (texte et vocaux ~4–7s Pocket AI Gemini 4 Hydrogen), tarifs verrouillés (Layer-0), persona sur mesure, reprise humaine en 1 clic, démo de 5 produits en 3 min.',
+            arTxt: 'منصف فواتساب: دارجة/FR/EN نص وفوكال، أثمنة مقفولة، تحكم بشري بكليكة، وديمو 5 منتجات فـ 3 دقائق.'
           },
           {
             step: 4,
-            time: isLong ? '3:45 – 5:15 (1m30)' : '1:45 – 2:20 (35 sec)',
-            title: 'Projet Futur — Étapes & Objectifs 30 / 90 / 180 jours',
-            titleAr: 'المشروع المستقبلي — أهداف 30 / 90 / 180 يوم',
-            frHtml: '<p>Notre déploiement avec ' + valHtml(p, 'targetInstitution') + ' suit un calendrier prudent et mesurable, avec une cohorte pilote de ' + valHtml(p, 'pilotCohortTarget') + ' :</p>' +
-              '<p><strong>• Jours 1–30 (Pilote 14 jours sans risque) :</strong> ' + valHtml(p, 'goal30Days') + ' — installation clé-en-main et démonstrations live.</p>' +
-              '<p><strong>• Jours 31–90 (Validation &amp; Rapport d’Impact) :</strong> ' + valHtml(p, 'goal90Days') + ' — premier bilan chiffré co-brandé et atelier pratique.</p>' +
-              '<p><strong>• Jours 91–180 (Passage à l’échelle) :</strong> ' + valHtml(p, 'goal180Days') + ' — extension régionale et ouverture B2B / export.</p>',
-            arHtml: '<p>الخطة ديالنا مع ' + valHtml(p, 'targetInstitution') + ' غادية بالتدريج وبمؤشرات واضحة مع فوج تجريبي ديال ' + valHtml(p, 'pilotCohortTarget') + ':</p>' +
-              '<p><strong>• 30 يوم اللولى (تجربة 14 يوم بلا مخاطرة):</strong> ' + valHtml(p, 'goal30Days') + '</p>' +
-              '<p><strong>• 90 يوم (التقييم والتقرير المشترك):</strong> ' + valHtml(p, 'goal90Days') + '</p>' +
-              '<p><strong>• 180 يوم (التوسيع الجهوي والتصدير):</strong> ' + valHtml(p, 'goal180Days') + '</p>',
-            frTxt: 'Calendrier (cohorte ' + valTxt(p, 'pilotCohortTarget') + ') :\n- 30 jours (pilote 14 jours sans risque) : ' + valTxt(p, 'goal30Days') + '\n- 90 jours : ' + valTxt(p, 'goal90Days') + '\n- 180 jours : ' + valTxt(p, 'goal180Days'),
-            arTxt: 'أهداف المشروع (' + valTxt(p, 'pilotCohortTarget') + ') : 30 يوم: ' + valTxt(p, 'goal30Days') + ' | 90 يوم: ' + valTxt(p, 'goal90Days') + ' | 180 يوم: ' + valTxt(p, 'goal180Days')
+            time: isLong ? '3:45–5:15' : '1:45–2:20',
+            title: 'Plan 30 / 90 / 180 jours',
+            titleAr: 'أهداف المشروع',
+            frHtml: '<p>Cohorte pilote : ' + valHtml(p, 'pilotCohortTarget') + '</p>' +
+              '<p><strong>• J+30 (Pilote 14j sans risque) :</strong> ' + valHtml(p, 'goal30Days') + '</p>' +
+              '<p><strong>• J+90 (Rapport co-brandé) :</strong> ' + valHtml(p, 'goal90Days') + '</p>' +
+              '<p><strong>• J+180 (Extension) :</strong> ' + valHtml(p, 'goal180Days') + '</p>',
+            arHtml: '<p>الفوج التجريبي: ' + valHtml(p, 'pilotCohortTarget') + '</p>' +
+              '<p><strong>• 30 يوم (تجربة 14 يوم بلا مخاطرة):</strong> ' + valHtml(p, 'goal30Days') + '</p>' +
+              '<p><strong>• 90 يوم (تقرير مشترك):</strong> ' + valHtml(p, 'goal90Days') + '</p>' +
+              '<p><strong>• 180 يوم (توسيع جهوي):</strong> ' + valHtml(p, 'goal180Days') + '</p>',
+            frTxt: 'Plan (cohorte ' + valTxt(p, 'pilotCohortTarget') + ') :\n- 30j : ' + valTxt(p, 'goal30Days') + '\n- 90j : ' + valTxt(p, 'goal90Days') + '\n- 180j : ' + valTxt(p, 'goal180Days'),
+            arTxt: '30 يوم: ' + valTxt(p, 'goal30Days') + ' | 90 يوم: ' + valTxt(p, 'goal90Days') + ' | 180 يوم: ' + valTxt(p, 'goal180Days')
           },
           {
             step: 5,
-            time: isLong ? '5:15 – 7:00 (1m45)' : '2:20 – 3:00 (40 sec)',
-            title: 'Collab Hook Win-Win & 3 Portes (Loi 09-08)',
-            titleAr: 'عرض الشراكة رابح-رابح و3 خيارات آمنة (قانون 09-08)',
-            frHtml: '<p>Nous ne demandons <strong>0 DH de budget</strong> à votre institution. Ce que ' + valHtml(p, 'targetInstitution') + ' gagne : un programme pilote gratuit pour ses membres, aucune charge technique et un <strong>rapport d’impact digital co-brandé</strong> valorisable auprès de la tutelle.</p>' +
-              '<p>En échange, pour respecter strictement la <strong>Loi 09-08 (CNDP)</strong>, je vous laisse choisir la porte la plus confortable pour connecter les coopératives volontaires :</p>' +
+            time: isLong ? '5:15–7:00' : '2:20–3:00',
+            title: 'Collab Win-Win & 3 Portes (Loi 09-08)',
+            titleAr: 'شراكة رابح-رابح و3 خيارات آمنة',
+            frHtml: '<p><strong>0 DH de budget</strong> demandé à ' + valHtml(p, 'targetInstitution') + '. En échange du parrainage moral, vous recevez un pilote gratuit et un <strong>rapport d’impact co-brandé</strong>.</p>' +
               '<div class="doors-mini">' +
-                '<div class="door-box"><strong>Porte A · Annuaire public</strong>Accès aux contacts professionnels déjà publics (filière, ville, WhatsApp pro).</div>' +
-                '<div class="door-box"><strong>Porte B · Envoi co-signé</strong>Vous diffusez l’invitation officielle ; les coopératives volontaires s’inscrivent en 1 clic.</div>' +
-                '<div class="door-box"><strong>Porte C · Atelier pilote 2h</strong>Session pratique dans vos locaux avec démo live Moncef sur leurs vrais produits.</div>' +
+                '<div class="door-box"><strong>Porte A · Annuaire public</strong>Contacts pros déjà publics uniquement.</div>' +
+                '<div class="door-box"><strong>Porte B · Envoi co-signé</strong>Vous diffusez l’invitation ; inscription volontaire.</div>' +
+                '<div class="door-box"><strong>Porte C · Atelier 2h</strong>Session live sur leurs vrais produits.</div>' +
               '</div>' +
-              '<p style="margin-top:0.55rem;"><em>Question de clôture :</em> « Quelle porte vous paraît la plus simple pour lancer la première cohorte dès ce mois-ci ? »</p>',
-            arHtml: '<p>ما كنطلبو حتى درهم من ميزانية ' + valHtml(p, 'targetInstitution') + '. المؤسسة كتربح برنامج تجريبي مجاني للتعاونيات ديالها، بلا أي عبء تقني، وتقرير أثر رقمي مشترك.</p>' +
-              '<p>وإحتراماً تاماً لـ <strong>القانون 09-08 (CNDP)</strong>، نتوما كتختارو الباب اللي يريحكم:</p>' +
-              '<p><strong>الباب أ:</strong> المعطيات المهنية العمومية المنشورة أصلاً.<br />' +
-              '<strong>الباب ب:</strong> المؤسسة كتصيفط دعوة رسمية والتعاونيات اللي مهتمة كتسجل بوحدها.<br />' +
-              '<strong>الباب ج:</strong> ورشة تطبيقية ديال ساعتين فمقركم مع ديمو حية ديال منصف.</p>' +
-              '<p><em>سؤال الختم:</em> « أشمن خيار كيبان ليكم أسهل باش نبداو هاد الشهر؟ »</p>',
-            frTxt: 'Zéro budget demandé. Vous gagnez un pilote gratuit pour vos membres et un rapport d’impact co-brandé.\nConformité Loi 09-08 — 3 Portes :\n- Porte A : contacts professionnels déjà publics\n- Porte B : invitation co-signée envoyée par votre institution\n- Porte C : atelier pilote de 2h dans vos locaux\nClôture : « Quelle porte vous paraît la plus simple pour démarrer ce mois-ci ? »',
-            arTxt: 'زيرو درهم من الميزانية. المؤسسة كتربح تجربة مجانية وتقرير أثر مشترك. احترام قانون 09-08: الباب أ (معطيات عمومية)، الباب ب (دعوة رسمية من المؤسسة)، الباب ج (ورشة تطبيقية). « أشمن خيار أسهل ليكم باش نبداو هاد الشهر؟ »'
+              '<p style="margin-top:0.65rem;"><em>Clôture :</em> « Quelle porte vous paraît la plus simple pour démarrer ce mois-ci ? »</p>',
+            arHtml: '<p><strong>زيرو درهم</strong> من ميزانية ' + valHtml(p, 'targetInstitution') + '. المؤسسة كتربح تجربة مجانية وتقرير أثر رقمي مشترك، مع احترام <strong>القانون 09-08 (CNDP)</strong>:</p>' +
+              '<p><strong>الباب أ:</strong> المعطيات المهنية العمومية.<br />' +
+              '<strong>الباب ب:</strong> دعوة رسمية من المؤسسة والتعاونيات تسجل بوحدها.<br />' +
+              '<strong>الباب ج:</strong> ورشة تطبيقية ديال ساعتين مع ديمو حية.</p>' +
+              '<p><em>سؤال الختم:</em> « أشمن خيار أسهل ليكم باش نبداو هاد الشهر؟ »</p>',
+            frTxt: '0 DH de budget. Rapport d’impact co-brandé.\nConformité Loi 09-08 (CNDP) :\n- Porte A : annuaire public\n- Porte B : invitation co-signée\n- Porte C : atelier pilote 2h\n« Quelle porte vous paraît la plus simple ? »',
+            arTxt: 'زيرو درهم. قانون 09-08: الباب أ (معطيات عمومية)، الباب ب (دعوة رسمية)، الباب ج (ورشة 2 ساعات). « أشمن خيار أسهل؟ »'
           }
         ];
       }
@@ -441,21 +413,17 @@
         const acts = buildActs(p, isLong);
         const container = document.getElementById('acts-container');
 
-        const missing = SIDE_FIELDS.filter(function (k) { return S.isPlaceholder(p[k]); }).length;
+        const ess = S.getEssentialStats(p);
         const alertEl = document.getElementById('missing-fields-alert');
-        if (missing > 0) {
-          alertEl.style.display = 'block';
-          alertEl.innerHTML = '<strong>Rappel avant présentation :</strong> <span class="num">' + missing + '</span> champ(s) sont encore affichés en <span class="placeholder-chip">[À saisir]</span>. Complétez-les dans le panneau gauche (ou sur le Hub) pour personnaliser votre discours.';
+        if (ess.remaining > 0) {
+          alertEl.classList.add('is-visible');
+          document.getElementById('missing-fields-text').textContent =
+            ess.remaining + ' info(s) essentielle(s) à saisir pour personnaliser ce pitch';
         } else {
-          alertEl.style.display = 'none';
+          alertEl.classList.remove('is-visible');
         }
 
-        const stats = S.getCompletionStats(p);
-        document.getElementById('pitch-completion-badge').textContent = stats.filled + ' / ' + stats.total;
         document.getElementById('pitch-sync-status').textContent = S.formatUpdatedAt(p.updatedAt);
-        document.getElementById('pitch-duration-summary').innerHTML = isLong
-          ? '<span class="num">7 min</span> · Réunion officielle'
-          : '<span class="num">3 min</span> · Format Express';
 
         container.innerHTML = acts.map(function (a) {
           const showFr = state.lang === 'fr' || state.lang === 'both';
@@ -475,7 +443,7 @@
               '</div>' +
               '<div class="' + bodyCls + '">' +
                 (showFr ? '<div class="script-block"><span class="script-lang-tag">Français</span>' + a.frHtml + '</div>' : '') +
-                (showAr ? '<div class="script-block is-ar ar" dir="rtl" lang="ar"><span class="script-lang-tag">الدارجة المغربية</span>' + a.arHtml + '</div>' : '') +
+                (showAr ? '<div class="script-block is-ar ar" dir="rtl" lang="ar"><span class="script-lang-tag">الدارجة</span>' + a.arHtml + '</div>' : '') +
               '</div>' +
             '</article>'
           );
@@ -486,17 +454,11 @@
         const p = S.getProfile();
         const isLong = state.duration === '7';
         const acts = buildActs(p, isLong);
-        const lines = ['PITCH INSTITUTIONNEL (' + (isLong ? '7 min' : '3 min') + ') — ' + S.fmtValuePlain(p.identityName), ''];
+        const lines = ['PITCH (' + (isLong ? '7 min' : '3 min') + ') — ' + S.fmtValuePlain(p.identityName), ''];
         acts.forEach(function (a) {
-          lines.push('=== ACTE ' + a.step + ' : ' + a.title + ' [' + a.time + '] ===');
-          if (state.lang === 'fr' || state.lang === 'both') {
-            lines.push('[FR]');
-            lines.push(a.frTxt);
-          }
-          if (state.lang === 'ar' || state.lang === 'both') {
-            lines.push('[Darija]');
-            lines.push(a.arTxt);
-          }
+          lines.push('=== ' + a.step + '. ' + a.title + ' [' + a.time + '] ===');
+          if (state.lang === 'fr' || state.lang === 'both') lines.push(a.frTxt);
+          if (state.lang === 'ar' || state.lang === 'both') lines.push(a.arTxt);
           lines.push('');
         });
         return lines.join('\n');
@@ -509,25 +471,16 @@
       function formatMMSS(sec) {
         const neg = sec < 0;
         const abs = Math.abs(Math.floor(sec));
-        const m = String(Math.floor(abs / 60)).padStart(2, '0');
-        const s = String(abs % 60).padStart(2, '0');
-        return (neg ? '-' : '') + m + ':' + s;
+        return (neg ? '-' : '') + String(Math.floor(abs / 60)).padStart(2, '0') + ':' + String(abs % 60).padStart(2, '0');
       }
 
       function updateTimerUI() {
         const el = document.getElementById('timer-display');
-        const limit = targetSeconds();
-        const shown = state.timerMode === 'countdown' ? (limit - state.elapsedSec) : state.elapsedSec;
+        const shown = targetSeconds() - state.elapsedSec;
         el.textContent = formatMMSS(shown);
-        el.classList.remove('is-warning', 'is-over');
-        if (state.timerMode === 'countdown') {
-          if (shown < 0) el.classList.add('is-over');
-          else if (shown <= 30) el.classList.add('is-warning');
-        } else {
-          if (state.elapsedSec > limit) el.classList.add('is-over');
-          else if (state.elapsedSec >= limit - 30) el.classList.add('is-warning');
-        }
-        document.getElementById('btn-timer-toggle').textContent = state.running ? 'Pause' : 'Démarrer';
+        el.classList.toggle('is-warning', shown >= 0 && shown <= 30);
+        el.classList.toggle('is-over', shown < 0);
+        document.getElementById('btn-timer-toggle').textContent = state.running ? '⏸ Pause' : '▶ Chrono';
       }
 
       function stopTimer() {
@@ -579,48 +532,21 @@
         });
       });
 
-      document.querySelectorAll('[data-size]').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          document.querySelectorAll('[data-size]').forEach(function (b) { b.classList.remove('is-active'); });
-          btn.classList.add('is-active');
-          document.documentElement.style.setProperty('--script-size', btn.getAttribute('data-size'));
-        });
-      });
-
-      document.querySelectorAll('[data-timer-mode]').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          document.querySelectorAll('[data-timer-mode]').forEach(function (b) { b.classList.remove('is-active'); });
-          btn.classList.add('is-active');
-          state.timerMode = btn.getAttribute('data-timer-mode');
-          updateTimerUI();
-        });
+      document.getElementById('btn-size-toggle').addEventListener('click', function (e) {
+        state.largeText = !state.largeText;
+        document.documentElement.style.setProperty('--script-size', state.largeText ? '1.16rem' : '1rem');
+        e.currentTarget.textContent = state.largeText ? 'A−' : 'A+';
       });
 
       document.getElementById('btn-copy-script').addEventListener('click', function () {
-        S.copyText(buildPlainScript(), 'Script complet copié');
+        S.copyText(buildPlainScript(), 'Script copié ✓');
       });
 
-      document.getElementById('btn-reset-pitch-profile').addEventListener('click', function () {
-        if (!window.confirm('Réinitialiser tous les champs d’identité et chiffres vers [À saisir] ?')) return;
-        S.resetProfile();
-        buildProfileSidebar();
-        renderActs();
-        S.showToast('Champs réinitialisés');
-      });
-
-      buildProfileSidebar();
+      void CHECK_KEYS;
+      S.mountShell({ activeTab: 'pitch' });
       renderActs();
       updateTimerUI();
-
-      S.subscribe(function (profile) {
-        const active = document.activeElement;
-        document.querySelectorAll('#pitch-profile-fields input[data-key]').forEach(function (inp) {
-          if (inp === active) return;
-          const k = inp.getAttribute('data-key');
-          inp.value = S.isPlaceholder(profile[k]) ? '' : profile[k];
-        });
-        renderActs();
-      });
+      S.subscribe(renderActs);
     })();
   </script>
 </body>

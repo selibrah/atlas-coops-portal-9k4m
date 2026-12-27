@@ -1,7 +1,8 @@
 /* ==========================================================================
-   Atlas Coops & Moncef Desk — Unified Client Store (localStorage Sync)
-   Storage key: atlas_coops_profile_v1 (identity + les chiffres synced live)
+   Atlas Coops & Moncef Desk — Unified Client Store & One-Tap Shell (v2.0)
+   Storage keys: atlas_coops_profile_v1, atlas_coops_tickets_v1, atlas_coops_qa_v1
    ZERO fabricated client metrics: every client field defaults to placeholder.
+   Default deskEmail pre-wired to selibrah13@gmail.com for 1-Tap Email Send.
    ========================================================================== */
 
 (function () {
@@ -10,6 +11,7 @@
 	const PROFILE_KEY = "atlas_coops_profile_v1";
 	const TICKETS_KEY = "atlas_coops_tickets_v1";
 	const QA_STATE_KEY = "atlas_coops_qa_v1";
+	const DEFAULT_DESK_EMAIL = "selibrah13@gmail.com";
 
 	const PLACEHOLDER_TOKENS = new Set([
 		"[Votre Nom / Structure]",
@@ -29,6 +31,9 @@
 		targetInstitution: "[Nom de l’institution cible]",
 		contactPhone: "[Téléphone / WhatsApp pro]",
 		contactEmail: "[Email pro]",
+		// Essential quick-demo fields (shown first in 1-Tap Quick-Edit Drawer)
+		keyNumbers: "[À saisir]",
+		meetingDate: "[À saisir]",
 		// "Les Chiffres" — strictly editable, zero invented stats
 		yearsExperience: "[À saisir]",
 		projectsDelivered: "[À saisir]",
@@ -39,7 +44,7 @@
 		goal90Days: "[À saisir]",
 		goal180Days: "[À saisir]",
 		currentServicesSummary: "[À saisir]",
-		deskEmail: "",
+		deskEmail: DEFAULT_DESK_EMAIL,
 		deskWhatsApp: "",
 		updatedAt: null,
 	});
@@ -112,6 +117,39 @@
 		},
 	]);
 
+	// 4 Essential Fields shown first in Quick-Edit Drawer ("Mes Infos — 30 sec")
+	const ESSENTIAL_FIELDS_META = Object.freeze([
+		{
+			key: "identityName",
+			label: "Votre Nom / Structure",
+			placeholder: "Ex. Coopérative / Projet",
+			group: "essential",
+			hint: "Affiché sur le Pitch & le PDF",
+		},
+		{
+			key: "cityCcIs",
+			label: "Ville / Chambre cible",
+			placeholder: "Ex. Agadir · CCIS Souss-Massa",
+			group: "essential",
+			hint: "Ex. CCIS, ODCO, CRI ou ville",
+		},
+		{
+			key: "keyNumbers",
+			label: "Vos Chiffres clés",
+			placeholder: "Ex. 3 ans, 12 projets, 8 coops (réels uniquement)",
+			group: "essential",
+			hint: "Résumé factuel prêt pour le RDV",
+		},
+		{
+			key: "meetingDate",
+			label: "Date du RDV",
+			placeholder: "Ex. Mardi 14h30",
+			group: "essential",
+			hint: "Utilisé dans les messages & PDF",
+		},
+	]);
+
+	// Secondary fields tucked cleanly under collapsed "+ Plus de champs"
 	const PROFILE_FIELDS_META = Object.freeze([
 		{
 			key: "identityName",
@@ -213,8 +251,48 @@
 		},
 	]);
 
+	const SECONDARY_FIELDS_META = PROFILE_FIELDS_META.filter(function (f) {
+		return f.key !== "identityName" && f.key !== "cityCcIs";
+	});
+
+	const NAV_TABS = Object.freeze([
+		{ id: "home", label: "Accueil", icon: "🏠", href: "./index.html" },
+		{ id: "pitch", label: "Pitch", icon: "🎤", href: "./pitch-builder.html" },
+		{ id: "qa", label: "Q&A", icon: "💬", href: "./qa-simulator.html" },
+		{ id: "demo", label: "Démo", icon: "🤖", href: "./moncef-demo.html" },
+		{ id: "pdf", label: "PDF", icon: "📄", href: "./collab-onepager.html" },
+	]);
+
+	const SEND_PRESETS = Object.freeze({
+		chiffres: {
+			label: "📊 Mes chiffres",
+			title: "Mise à jour de mes chiffres",
+			urgency: "normale",
+			agent: "pitch-architect",
+		},
+		rdv: {
+			label: "📅 Nouveau RDV",
+			title: "Nouveau rendez-vous institutionnel",
+			urgency: "haute",
+			agent: "institutions-strategist",
+		},
+		modif: {
+			label: "✏️ Demande de modif",
+			title: "Demande de modification",
+			urgency: "normale",
+			agent: "portal-comms",
+		},
+	});
+
 	const subscribers = new Set();
 	let toastTimer = null;
+	let savedBadgeTimer = null;
+	let shellMounted = false;
+	let activeDrawer = null;
+	let stagedFiles = [];
+	let currentPresetKey = "chiffres";
+	let sendMessageUserEdited = false;
+	let lastTriggerEl = null;
 
 	function safeReadJson(key, fallback) {
 		try {
@@ -236,9 +314,21 @@
 		}
 	}
 
+	function sanitizeEmailAddress(raw) {
+		// P1-01: RFC 6068 mailto path — keep '@' strictly unencoded
+		const cleaned = String(raw || "")
+			.trim()
+			.replace(/[^a-zA-Z0-9._+\-@,]/g, "");
+		return cleaned || DEFAULT_DESK_EMAIL;
+	}
+
 	function getProfile() {
 		const saved = safeReadJson(PROFILE_KEY, {});
-		return Object.assign({}, DEFAULT_PROFILE, saved);
+		const merged = Object.assign({}, DEFAULT_PROFILE, saved);
+		if (!merged.deskEmail || !String(merged.deskEmail).trim()) {
+			merged.deskEmail = DEFAULT_DESK_EMAIL;
+		}
+		return merged;
 	}
 
 	function saveProfile(partial) {
@@ -247,13 +337,19 @@
 			schemaVersion: "1.0.0",
 			updatedAt: new Date().toISOString(),
 		});
+		if (!next.deskEmail || !String(next.deskEmail).trim()) {
+			next.deskEmail = DEFAULT_DESK_EMAIL;
+		}
 		safeWriteJson(PROFILE_KEY, next);
 		notify(next);
 		return next;
 	}
 
 	function resetProfile() {
-		const fresh = Object.assign({}, DEFAULT_PROFILE, { updatedAt: null });
+		const fresh = Object.assign({}, DEFAULT_PROFILE, {
+			deskEmail: DEFAULT_DESK_EMAIL,
+			updatedAt: null,
+		});
 		try {
 			window.localStorage.removeItem(PROFILE_KEY);
 		} catch (_err) {
@@ -311,6 +407,18 @@
 		};
 	}
 
+	function getEssentialStats(profile) {
+		const p = profile || getProfile();
+		const filled = ESSENTIAL_FIELDS_META.filter(function (f) {
+			return !isPlaceholder(p[f.key]);
+		}).length;
+		return {
+			filled: filled,
+			total: ESSENTIAL_FIELDS_META.length,
+			remaining: ESSENTIAL_FIELDS_META.length - filled,
+		};
+	}
+
 	function esc(str) {
 		return String(str === null || str === undefined ? "" : str)
 			.replace(/&/g, "&amp;")
@@ -341,7 +449,10 @@
 
 	function getTickets() {
 		const data = safeReadJson(TICKETS_KEY, []);
-		return Array.isArray(data) ? data : [];
+		if (!Array.isArray(data)) return [];
+		return data.filter(function (t) {
+			return t && typeof t === "object" && !Array.isArray(t);
+		});
 	}
 
 	function saveTickets(list) {
@@ -368,7 +479,7 @@
 
 	function getQaProgress() {
 		const data = safeReadJson(QA_STATE_KEY, {});
-		return data && typeof data === "object" ? data : {};
+		return data && typeof data === "object" && !Array.isArray(data) ? data : {};
 	}
 
 	function saveQaProgress(progress) {
@@ -391,11 +502,11 @@
 		if (toastTimer) clearTimeout(toastTimer);
 		toastTimer = setTimeout(function () {
 			el.classList.remove("is-open");
-		}, 2600);
+		}, 2400);
 	}
 
 	function copyText(text, successMsg) {
-		const okMsg = successMsg || "Copié dans le presse-papiers";
+		const okMsg = successMsg || "Copié ✓";
 		if (navigator.clipboard && window.isSecureContext) {
 			navigator.clipboard
 				.writeText(text)
@@ -452,28 +563,733 @@
 	}
 
 	function formatUpdatedAt(iso) {
-		if (!iso) return "Modèle par défaut (aucune modification locale)";
+		if (!iso) return "En attente de vos infos";
 		try {
 			const d = new Date(iso);
 			return (
-				"Synchronisé · " +
+				"Enregistré ✓ · " +
 				d.toLocaleTimeString("fr-FR", {
 					hour: "2-digit",
 					minute: "2-digit",
-					second: "2-digit",
 				})
 			);
 		} catch (_err) {
-			return "Synchronisé localement";
+			return "Enregistré ✓";
 		}
+	}
+
+	function buildMailtoUrl(toRaw, subjectRaw, bodyRaw) {
+		const to = sanitizeEmailAddress(toRaw);
+		const subject = encodeURIComponent(subjectRaw || "[Atlas Coops]");
+		const body = encodeURIComponent(bodyRaw || "");
+		return "mailto:" + to + "?subject=" + subject + "&body=" + body;
+	}
+
+	function buildWhatsAppUrl(phoneRaw, textRaw) {
+		const phone = String(phoneRaw || "").replace(/[^0-9]/g, "");
+		const text = encodeURIComponent(textRaw || "");
+		return phone
+			? "https://wa.me/" + phone + "?text=" + text
+			: "https://wa.me/?text=" + text;
+	}
+
+	function buildPresetMessage(presetKey, profile) {
+		const p = profile || getProfile();
+		const name = fmtValuePlain(p.identityName, "[Votre Nom / Structure]");
+		const city = fmtValuePlain(p.cityCcIs, "[Ville / CCIS cible]");
+		const keyNums = fmtValuePlain(p.keyNumbers, "[À saisir]");
+		const rdv = fmtValuePlain(p.meetingDate, "[À saisir]");
+
+		if (presetKey === "rdv") {
+			return [
+				"Salam, nouveau RDV à préparer :",
+				"Structure : " + name,
+				"Ville / Chambre : " + city,
+				"Date du RDV : " + rdv,
+				"Besoin : adapter le Pitch et la démo Moncef pour ce rendez-vous.",
+			].join("\n");
+		}
+		if (presetKey === "modif") {
+			return [
+				"Salam, petite modification demandée sur mon portail :",
+				"Structure : " + name,
+				"Ville / Chambre : " + city,
+				"Ce qu’il faut changer : ",
+			].join("\n");
+		}
+		return [
+			"Salam, voici mes chiffres réels pour mettre à jour mon Pitch & PDF :",
+			"Structure : " + name,
+			"Ville / Chambre : " + city,
+			"Chiffres clés : " + keyNums,
+			"Date du RDV : " + rdv,
+		].join("\n");
+	}
+
+	function flashSavedBadge() {
+		const badge = document.getElementById("atlas-edit-saved-badge");
+		if (!badge) return;
+		badge.textContent = "Enregistré ✓";
+		badge.classList.add("is-saved");
+		if (savedBadgeTimer) clearTimeout(savedBadgeTimer);
+		savedBadgeTimer = setTimeout(function () {
+			badge.classList.remove("is-saved");
+		}, 1800);
+	}
+
+	function syncDrawerFields(profile) {
+		const active = document.activeElement;
+		document
+			.querySelectorAll("[data-drawer-profile-key]")
+			.forEach(function (inp) {
+				if (inp === active) return;
+				const k = inp.getAttribute("data-drawer-profile-key");
+				const val = profile[k] || "";
+				inp.value = isPlaceholder(val) ? "" : val;
+			});
+
+		const emailInp = document.getElementById("atlas-send-desk-email");
+		if (emailInp && active !== emailInp) {
+			emailInp.value = sanitizeEmailAddress(profile.deskEmail);
+		}
+		const waInp = document.getElementById("atlas-send-desk-wa");
+		if (waInp && active !== waInp) {
+			waInp.value = profile.deskWhatsApp || "";
+		}
+		const destLabel = document.getElementById("atlas-send-dest-label");
+		if (destLabel) {
+			destLabel.textContent = sanitizeEmailAddress(profile.deskEmail);
+		}
+		const savedBadge = document.getElementById("atlas-edit-saved-badge");
+		if (savedBadge) {
+			savedBadge.textContent = profile.updatedAt
+				? "Enregistré ✓"
+				: "Auto-save actif";
+		}
+	}
+
+	function renderDrawerFileChips() {
+		const wrap = document.getElementById("atlas-send-file-chips");
+		if (!wrap) return;
+		if (stagedFiles.length === 0) {
+			wrap.innerHTML = "";
+			return;
+		}
+		wrap.innerHTML = stagedFiles
+			.map(function (f, idx) {
+				return (
+					'<span class="file-chip">' +
+					'<bdi dir="auto">' +
+					esc(f.name) +
+					"</bdi>" +
+					'<span class="num">(' +
+					esc(formatBytes(f.size)) +
+					")</span>" +
+					'<button type="button" data-atlas-remove-file="' +
+					idx +
+					'" aria-label="Retirer ' +
+					esc(f.name) +
+					'">×</button>' +
+					"</span>"
+				);
+			})
+			.join("");
+		wrap
+			.querySelectorAll("button[data-atlas-remove-file]")
+			.forEach(function (btn) {
+				btn.addEventListener("click", function () {
+					stagedFiles.splice(
+						Number(btn.getAttribute("data-atlas-remove-file")),
+						1,
+					);
+					renderDrawerFileChips();
+				});
+			});
+	}
+
+	function renderDrawerHistory() {
+		const listEl = document.getElementById("atlas-send-history-list");
+		const countEl = document.getElementById("atlas-send-history-count");
+		if (!listEl || !countEl) return;
+		const list = getTickets();
+		countEl.textContent = String(list.length);
+		if (list.length === 0) {
+			listEl.innerHTML =
+				'<div class="empty-state">Aucun envoi enregistré localement pour l’instant.</div>';
+			return;
+		}
+		listEl.innerHTML = list
+			.slice(0, 12)
+			.map(function (t) {
+				const dt = t.created_at
+					? new Date(t.created_at).toLocaleString("fr-FR", {
+							dateStyle: "short",
+							timeStyle: "short",
+						})
+					: "";
+				return (
+					'<article class="ticket-item">' +
+					'<div class="ticket-top">' +
+					'<div class="ticket-title"><bdi dir="auto">' +
+					esc(t.title || "Demande") +
+					"</bdi></div>" +
+					'<span class="badge badge-atlas">' +
+					esc(t.channel || "local") +
+					"</span>" +
+					"</div>" +
+					'<div class="ticket-meta"><span class="num">' +
+					esc(dt) +
+					"</span></div>" +
+					(t.notes
+						? '<p style="margin:0; font-size:0.8rem; color:var(--ink-soft);"><bdi dir="auto">' +
+							esc(String(t.notes).slice(0, 140)) +
+							(String(t.notes).length > 140 ? "…" : "") +
+							"</bdi></p>"
+						: "") +
+					'<div class="ticket-actions">' +
+					'<button type="button" class="btn btn-sm" data-atlas-copy-tk="' +
+					esc(t.id) +
+					'">Copier</button>' +
+					'<button type="button" class="btn btn-sm" data-atlas-dl-tk="' +
+					esc(t.id) +
+					'">JSON</button>' +
+					'<button type="button" class="btn btn-sm btn-ghost text-danger" data-atlas-del-tk="' +
+					esc(t.id) +
+					'">Supprimer</button>' +
+					"</div>" +
+					"</article>"
+				);
+			})
+			.join("");
+
+		listEl
+			.querySelectorAll("button[data-atlas-copy-tk]")
+			.forEach(function (btn) {
+				btn.addEventListener("click", function () {
+					const t = getTickets().find(function (x) {
+						return x.id === btn.getAttribute("data-atlas-copy-tk");
+					});
+					if (t) copyText(t.notes || t.title || "", "Message copié ✓");
+				});
+			});
+		listEl.querySelectorAll("button[data-atlas-dl-tk]").forEach(function (btn) {
+			btn.addEventListener("click", function () {
+				const t = getTickets().find(function (x) {
+					return x.id === btn.getAttribute("data-atlas-dl-tk");
+				});
+				if (t) downloadJson("atlas-ticket-" + t.id + ".json", t);
+			});
+		});
+		listEl
+			.querySelectorAll("button[data-atlas-del-tk]")
+			.forEach(function (btn) {
+				btn.addEventListener("click", function () {
+					removeTicket(btn.getAttribute("data-atlas-del-tk"));
+					renderDrawerHistory();
+					showToast("Demande supprimée");
+				});
+			});
+	}
+
+	function collectSendPayload(channel) {
+		const p = getProfile();
+		const preset = SEND_PRESETS[currentPresetKey] || SEND_PRESETS.chiffres;
+		const msgEl = document.getElementById("atlas-send-message");
+		const rawBody =
+			msgEl && msgEl.value.trim()
+				? msgEl.value.trim()
+				: buildPresetMessage(currentPresetKey, p);
+		const fileLines = stagedFiles.map(function (f) {
+			return "- " + f.name + " (" + formatBytes(f.size) + ")";
+		});
+		const fullBody =
+			fileLines.length > 0
+				? rawBody + "\n\nPièces jointes à joindre :\n" + fileLines.join("\n")
+				: rawBody;
+		const ticket = {
+			schema_version: "1.0.0",
+			id: "tkt_" + Date.now().toString(36),
+			created_at: new Date().toISOString(),
+			company: "atlas-coops-moncef",
+			channel: channel || "local",
+			title: preset.title,
+			target_agent: preset.agent,
+			urgency: preset.urgency,
+			notes: fullBody,
+			attachments_metadata: stagedFiles.slice(),
+			profile_snapshot: {
+				identityName: p.identityName,
+				cityCcIs: p.cityCcIs,
+				keyNumbers: p.keyNumbers,
+				meetingDate: p.meetingDate,
+				deskEmail: sanitizeEmailAddress(p.deskEmail),
+				completion: getCompletionStats(p),
+			},
+		};
+		return {
+			ticket: ticket,
+			subject:
+				"[Atlas Coops] " +
+				preset.title +
+				(isPlaceholder(p.identityName) ? "" : " — " + p.identityName),
+			body: fullBody,
+			profile: p,
+		};
+	}
+
+	function closeDrawers() {
+		activeDrawer = null;
+		const backdrop = document.getElementById("atlas-drawer-backdrop");
+		const editDrawer = document.getElementById("atlas-edit-drawer");
+		const sendDrawer = document.getElementById("atlas-send-drawer");
+		if (backdrop) backdrop.classList.remove("is-open");
+		if (editDrawer) editDrawer.classList.remove("is-open");
+		if (sendDrawer) sendDrawer.classList.remove("is-open");
+		document.body.classList.remove("drawer-open");
+		if (lastTriggerEl && typeof lastTriggerEl.focus === "function") {
+			lastTriggerEl.focus();
+			lastTriggerEl = null;
+		}
+	}
+
+	function openEditDrawer(triggerEl) {
+		mountShell();
+		if (activeDrawer === "edit") {
+			closeDrawers();
+			return;
+		}
+		lastTriggerEl = triggerEl || document.activeElement;
+		syncDrawerFields(getProfile());
+		activeDrawer = "edit";
+		document.getElementById("atlas-send-drawer").classList.remove("is-open");
+		document.getElementById("atlas-drawer-backdrop").classList.add("is-open");
+		document.getElementById("atlas-edit-drawer").classList.add("is-open");
+		document.body.classList.add("drawer-open");
+		const first = document.getElementById("atlas-qe-identityName");
+		if (first) {
+			setTimeout(function () {
+				first.focus();
+			}, 40);
+		}
+	}
+
+	function applySendPreset(presetKey) {
+		currentPresetKey = SEND_PRESETS[presetKey] ? presetKey : "chiffres";
+		document.querySelectorAll("[data-atlas-preset]").forEach(function (btn) {
+			btn.classList.toggle(
+				"is-active",
+				btn.getAttribute("data-atlas-preset") === currentPresetKey,
+			);
+		});
+		const msgEl = document.getElementById("atlas-send-message");
+		if (msgEl) {
+			msgEl.value = buildPresetMessage(currentPresetKey, getProfile());
+		}
+		sendMessageUserEdited = false;
+	}
+
+	function openSendDrawer(presetKey, triggerEl) {
+		mountShell();
+		if (activeDrawer === "send" && !presetKey) {
+			closeDrawers();
+			return;
+		}
+		lastTriggerEl = triggerEl || document.activeElement;
+		syncDrawerFields(getProfile());
+		renderDrawerHistory();
+		if (
+			presetKey ||
+			!sendMessageUserEdited ||
+			!document.getElementById("atlas-send-message").value.trim()
+		) {
+			applySendPreset(presetKey || currentPresetKey);
+		}
+		activeDrawer = "send";
+		document.getElementById("atlas-edit-drawer").classList.remove("is-open");
+		document.getElementById("atlas-drawer-backdrop").classList.add("is-open");
+		document.getElementById("atlas-send-drawer").classList.add("is-open");
+		document.body.classList.add("drawer-open");
+	}
+
+	function detectActiveTabId() {
+		const path = (window.location.pathname || "").toLowerCase();
+		if (path.includes("pitch-builder")) return "pitch";
+		if (path.includes("qa-simulator")) return "qa";
+		if (path.includes("moncef-demo")) return "demo";
+		if (path.includes("collab-onepager")) return "pdf";
+		return "home";
+	}
+
+	function mountShell(options) {
+		if (shellMounted) return;
+		shellMounted = true;
+		const activeTab = (options && options.activeTab) || detectActiveTabId();
+
+		// 1. Persistent Mobile Bottom Thumb Bar (5 crisp 1-tap tabs)
+		const nav = document.createElement("nav");
+		nav.id = "atlas-bottom-bar";
+		nav.className = "bottom-thumb-bar no-print";
+		nav.setAttribute("aria-label", "Navigation rapide mobile");
+		nav.innerHTML = NAV_TABS.map(function (tab) {
+			const isActive = tab.id === activeTab;
+			return (
+				'<a href="' +
+				tab.href +
+				'" class="thumb-tab' +
+				(isActive ? " is-active" : "") +
+				'"' +
+				(isActive ? ' aria-current="page"' : "") +
+				">" +
+				'<span class="thumb-tab-icon" aria-hidden="true">' +
+				tab.icon +
+				"</span>" +
+				'<span class="thumb-tab-label">' +
+				esc(tab.label) +
+				"</span>" +
+				"</a>"
+			);
+		}).join("");
+		document.body.appendChild(nav);
+
+		// 2. Backdrop
+		const backdrop = document.createElement("div");
+		backdrop.id = "atlas-drawer-backdrop";
+		backdrop.className = "drawer-backdrop no-print";
+		backdrop.addEventListener("click", closeDrawers);
+		document.body.appendChild(backdrop);
+
+		// 3. Shared 1-Tap Quick-Edit Drawer ("Mes Infos — 30 sec")
+		const essentialHtml = ESSENTIAL_FIELDS_META.map(function (f) {
+			return (
+				'<div class="field">' +
+				'<label for="atlas-qe-' +
+				esc(f.key) +
+				'">' +
+				esc(f.label) +
+				"</label>" +
+				'<input type="text" id="atlas-qe-' +
+				esc(f.key) +
+				'" data-drawer-profile-key="' +
+				esc(f.key) +
+				'" placeholder="' +
+				esc(f.placeholder) +
+				'" />' +
+				"</div>"
+			);
+		}).join("");
+
+		const secondaryHtml = SECONDARY_FIELDS_META.map(function (f) {
+			return (
+				'<div class="field">' +
+				'<label for="atlas-qe-' +
+				esc(f.key) +
+				'">' +
+				esc(f.label) +
+				"</label>" +
+				'<input type="text" id="atlas-qe-' +
+				esc(f.key) +
+				'" data-drawer-profile-key="' +
+				esc(f.key) +
+				'" placeholder="' +
+				esc(f.placeholder) +
+				'" />' +
+				"</div>"
+			);
+		}).join("");
+
+		const editDrawer = document.createElement("aside");
+		editDrawer.id = "atlas-edit-drawer";
+		editDrawer.className = "sheet-drawer no-print";
+		editDrawer.setAttribute("role", "dialog");
+		editDrawer.setAttribute("aria-modal", "true");
+		editDrawer.setAttribute("aria-labelledby", "atlas-edit-drawer-title");
+		editDrawer.innerHTML =
+			'<div class="sheet-handle" aria-hidden="true"></div>' +
+			'<div class="sheet-head">' +
+			"<div>" +
+			'<h2 id="atlas-edit-drawer-title" class="sheet-title">Mes Infos — 30 sec</h2>' +
+			'<div class="sheet-sub">Sync instantanée sur Pitch, Q&amp;A et PDF</div>' +
+			"</div>" +
+			'<div class="sheet-head-actions">' +
+			'<span id="atlas-edit-saved-badge" class="saved-badge">Auto-save actif</span>' +
+			'<button type="button" class="btn-icon-close" data-atlas-close-drawer aria-label="Fermer">✕</button>' +
+			"</div>" +
+			"</div>" +
+			'<div class="sheet-body stack-md">' +
+			'<div class="stack-sm">' +
+			essentialHtml +
+			"</div>" +
+			'<details class="clean-details">' +
+			"<summary>+ Plus de champs (rôle, objectifs 30/90/180j, contact)</summary>" +
+			'<div class="stack-sm" style="margin-top:0.85rem;">' +
+			secondaryHtml +
+			'<button type="button" class="btn btn-sm btn-ghost text-danger" id="atlas-drawer-reset-btn" style="align-self:flex-start; margin-top:0.25rem;">Réinitialiser tout vers [À saisir]</button>' +
+			"</div>" +
+			"</details>" +
+			"</div>" +
+			'<div class="sheet-foot">' +
+			'<button type="button" class="btn btn-primary btn-lg" style="flex:1;" data-atlas-close-drawer>C’est bon, retour</button>' +
+			'<button type="button" class="btn btn-cobalt btn-lg" id="atlas-edit-to-send">⚡ Envoyer</button>' +
+			"</div>";
+		document.body.appendChild(editDrawer);
+
+		// 4. Shared 1-Tap Send Drawer ("Envoyer en 1 clic")
+		const presetChipsHtml = Object.keys(SEND_PRESETS)
+			.map(function (k) {
+				const pr = SEND_PRESETS[k];
+				return (
+					'<button type="button" class="preset-chip' +
+					(k === currentPresetKey ? " is-active" : "") +
+					'" data-atlas-preset="' +
+					esc(k) +
+					'">' +
+					esc(pr.label) +
+					"</button>"
+				);
+			})
+			.join("");
+
+		const sendDrawer = document.createElement("aside");
+		sendDrawer.id = "atlas-send-drawer";
+		sendDrawer.className = "sheet-drawer no-print";
+		sendDrawer.setAttribute("role", "dialog");
+		sendDrawer.setAttribute("aria-modal", "true");
+		sendDrawer.setAttribute("aria-labelledby", "atlas-send-drawer-title");
+		sendDrawer.innerHTML =
+			'<div class="sheet-handle" aria-hidden="true"></div>' +
+			'<div class="sheet-head">' +
+			"<div>" +
+			'<h2 id="atlas-send-drawer-title" class="sheet-title">Envoyer en 1 clic</h2>' +
+			'<div class="sheet-sub">Email pré-rempli → <strong id="atlas-send-dest-label">' +
+			esc(DEFAULT_DESK_EMAIL) +
+			"</strong></div>" +
+			"</div>" +
+			'<button type="button" class="btn-icon-close" data-atlas-close-drawer aria-label="Fermer">✕</button>' +
+			"</div>" +
+			'<div class="sheet-body stack-md">' +
+			'<div class="preset-chip-row" role="group" aria-label="Modèles rapides">' +
+			presetChipsHtml +
+			"</div>" +
+			'<div class="field">' +
+			'<label for="atlas-send-message">Votre message (modifiable)</label>' +
+			'<textarea id="atlas-send-message" rows="5" placeholder="Écrivez ou choisissez un bouton ci-dessus…"></textarea>' +
+			"</div>" +
+			'<div class="giant-send-grid">' +
+			'<button type="button" class="btn btn-whatsapp btn-lg" id="atlas-btn-send-wa">🟢 Envoyer par WhatsApp</button>' +
+			'<button type="button" class="btn btn-primary btn-lg" id="atlas-btn-send-email">✉️ Envoyer par Email</button>' +
+			"</div>" +
+			'<button type="button" class="btn btn-lg" id="atlas-btn-copy-msg" style="width:100%;">📋 Copier le texte</button>' +
+			'<details class="clean-details">' +
+			"<summary>📎 Ajouter un fichier ou voir options</summary>" +
+			'<div class="stack-sm" style="margin-top:0.75rem;">' +
+			'<div class="field">' +
+			'<label for="atlas-send-files">Pièces jointes (à attacher dans Email/WhatsApp)</label>' +
+			'<input type="file" id="atlas-send-files" multiple />' +
+			'<div id="atlas-send-file-chips" class="file-chips"></div>' +
+			"</div>" +
+			'<div class="grid-2">' +
+			'<div class="field">' +
+			'<label for="atlas-send-desk-email">Email destinataire</label>' +
+			'<input type="email" id="atlas-send-desk-email" placeholder="selibrah13@gmail.com" />' +
+			"</div>" +
+			'<div class="field">' +
+			'<label for="atlas-send-desk-wa">WhatsApp destinataire (opt.)</label>' +
+			'<input type="tel" id="atlas-send-desk-wa" placeholder="Ex. 2126XXXXXXXX" />' +
+			"</div>" +
+			"</div>" +
+			'<button type="button" class="btn btn-sm" id="atlas-btn-export-json">Télécharger brouillon JSON</button>' +
+			"</div>" +
+			"</details>" +
+			'<details class="clean-details" id="atlas-send-history-details">' +
+			'<summary>Historique local (<span id="atlas-send-history-count">0</span>)</summary>' +
+			'<div class="stack-sm" style="margin-top:0.7rem;">' +
+			'<div id="atlas-send-history-list" class="stack-sm"></div>' +
+			'<button type="button" class="btn btn-sm btn-ghost text-danger" id="atlas-btn-clear-history" style="align-self:flex-start;">Vider l’historique</button>' +
+			"</div>" +
+			"</details>" +
+			"</div>";
+		document.body.appendChild(sendDrawer);
+
+		// Bind drawer close buttons & Escape key
+		document
+			.querySelectorAll("[data-atlas-close-drawer]")
+			.forEach(function (btn) {
+				btn.addEventListener("click", closeDrawers);
+			});
+		document.addEventListener("keydown", function (e) {
+			if (e.key === "Escape" && activeDrawer) {
+				closeDrawers();
+			}
+		});
+
+		// Bind quick-edit auto-save
+		editDrawer
+			.querySelectorAll("input[data-drawer-profile-key]")
+			.forEach(function (inp) {
+				inp.addEventListener("input", function () {
+					const k = inp.getAttribute("data-drawer-profile-key");
+					const val = inp.value.trim();
+					const patch = {};
+					patch[k] = val === "" ? DEFAULT_PROFILE[k] : val;
+					saveProfile(patch);
+					flashSavedBadge();
+				});
+			});
+
+		document
+			.getElementById("atlas-drawer-reset-btn")
+			.addEventListener("click", function () {
+				if (
+					!window.confirm(
+						"Réinitialiser vos infos et chiffres vers [À saisir] ?",
+					)
+				) {
+					return;
+				}
+				resetProfile();
+				syncDrawerFields(getProfile());
+				showToast("Infos réinitialisées");
+			});
+
+		document
+			.getElementById("atlas-edit-to-send")
+			.addEventListener("click", function () {
+				openSendDrawer("chiffres");
+			});
+
+		// Bind send drawer presets & manual edit tracking
+		sendDrawer.querySelectorAll("[data-atlas-preset]").forEach(function (btn) {
+			btn.addEventListener("click", function () {
+				applySendPreset(btn.getAttribute("data-atlas-preset"));
+			});
+		});
+
+		document
+			.getElementById("atlas-send-message")
+			.addEventListener("input", function () {
+				sendMessageUserEdited = true;
+			});
+
+		document
+			.getElementById("atlas-send-files")
+			.addEventListener("change", function (e) {
+				Array.from(e.target.files || []).forEach(function (f) {
+					stagedFiles.push({
+						name: f.name,
+						type: f.type || "application/octet-stream",
+						size: f.size,
+						lastModified: f.lastModified
+							? new Date(f.lastModified).toISOString()
+							: null,
+					});
+				});
+				e.target.value = "";
+				renderDrawerFileChips();
+			});
+
+		document
+			.getElementById("atlas-send-desk-email")
+			.addEventListener("input", function (e) {
+				saveProfile({ deskEmail: sanitizeEmailAddress(e.target.value) });
+			});
+
+		document
+			.getElementById("atlas-send-desk-wa")
+			.addEventListener("input", function (e) {
+				saveProfile({ deskWhatsApp: e.target.value.replace(/[^0-9+]/g, "") });
+			});
+
+		document
+			.getElementById("atlas-btn-send-wa")
+			.addEventListener("click", function () {
+				const payload = collectSendPayload("WhatsApp");
+				addTicket(payload.ticket);
+				renderDrawerHistory();
+				const url = buildWhatsAppUrl(
+					payload.profile.deskWhatsApp,
+					payload.body,
+				);
+				window.open(url, "_blank", "noopener,noreferrer");
+				showToast("WhatsApp ouvert — vérifiez & envoyez ✓");
+			});
+
+		document
+			.getElementById("atlas-btn-send-email")
+			.addEventListener("click", function () {
+				const payload = collectSendPayload("Email");
+				addTicket(payload.ticket);
+				renderDrawerHistory();
+				const url = buildMailtoUrl(
+					payload.profile.deskEmail,
+					payload.subject,
+					payload.body,
+				);
+				window.location.href = url;
+				showToast(
+					"Email prêt vers " + sanitizeEmailAddress(payload.profile.deskEmail),
+				);
+			});
+
+		document
+			.getElementById("atlas-btn-copy-msg")
+			.addEventListener("click", function () {
+				const payload = collectSendPayload("Copié");
+				copyText(payload.body, "Texte copié ✓");
+			});
+
+		document
+			.getElementById("atlas-btn-export-json")
+			.addEventListener("click", function () {
+				const payload = collectSendPayload("JSON");
+				downloadJson(
+					"atlas-ticket-" + payload.ticket.id + ".json",
+					payload.ticket,
+				);
+				showToast("Brouillon JSON téléchargé");
+			});
+
+		document
+			.getElementById("atlas-btn-clear-history")
+			.addEventListener("click", function () {
+				if (getTickets().length === 0) return;
+				if (!window.confirm("Vider tout l’historique local ?")) return;
+				clearTickets();
+				renderDrawerHistory();
+				showToast("Historique vidé");
+			});
+
+		// Bind global declarative trigger buttons across any page
+		document.addEventListener("click", function (e) {
+			const editBtn = e.target.closest("[data-open-edit-drawer]");
+			if (editBtn) {
+				e.preventDefault();
+				openEditDrawer(editBtn);
+				return;
+			}
+			const sendBtn = e.target.closest("[data-open-send-drawer]");
+			if (sendBtn) {
+				e.preventDefault();
+				openSendDrawer(
+					sendBtn.getAttribute("data-send-preset") || null,
+					sendBtn,
+				);
+			}
+		});
+
+		syncDrawerFields(getProfile());
+		renderDrawerHistory();
+		subscribe(syncDrawerFields);
 	}
 
 	window.AtlasStore = {
 		PROFILE_KEY: PROFILE_KEY,
 		TICKETS_KEY: TICKETS_KEY,
 		QA_STATE_KEY: QA_STATE_KEY,
+		DEFAULT_DESK_EMAIL: DEFAULT_DESK_EMAIL,
 		DEFAULT_PROFILE: DEFAULT_PROFILE,
 		AGENTS_MANIFEST: AGENTS_MANIFEST,
+		ESSENTIAL_FIELDS_META: ESSENTIAL_FIELDS_META,
+		SECONDARY_FIELDS_META: SECONDARY_FIELDS_META,
 		PROFILE_FIELDS_META: PROFILE_FIELDS_META,
 		getProfile: getProfile,
 		saveProfile: saveProfile,
@@ -481,9 +1297,13 @@
 		subscribe: subscribe,
 		isPlaceholder: isPlaceholder,
 		getCompletionStats: getCompletionStats,
+		getEssentialStats: getEssentialStats,
 		esc: esc,
 		fmtValueHtml: fmtValueHtml,
 		fmtValuePlain: fmtValuePlain,
+		sanitizeEmailAddress: sanitizeEmailAddress,
+		buildMailtoUrl: buildMailtoUrl,
+		buildWhatsAppUrl: buildWhatsAppUrl,
 		getTickets: getTickets,
 		addTicket: addTicket,
 		removeTicket: removeTicket,
@@ -495,5 +1315,9 @@
 		downloadJson: downloadJson,
 		formatBytes: formatBytes,
 		formatUpdatedAt: formatUpdatedAt,
+		mountShell: mountShell,
+		openEditDrawer: openEditDrawer,
+		openSendDrawer: openSendDrawer,
+		closeDrawers: closeDrawers,
 	};
 })();
