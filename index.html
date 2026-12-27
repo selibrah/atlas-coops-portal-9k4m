@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Atlas Coops &amp; Moncef Desk — Company Hub</title>
+  <meta name="description" content="Portail Client mobile-first et 4 outils interactifs pour préparer vos rendez-vous CCIS, ODCO, CRI et INDH avec Moncef (منصف) WhatsApp AI." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Newsreader:opsz,wght@6..72,600;6..72,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/shared.css" />
+  <style>
+    .hub-hero {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-top: 4px solid var(--atlas-deep);
+      border-radius: var(--radius-md);
+      padding: 1.2rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+    @media (min-width: 860px) {
+      .hub-hero {
+        padding: 1.5rem 1.7rem;
+        grid-template-columns: minmax(0, 1.45fr) minmax(260px, 0.9fr);
+        align-items: center;
+      }
+    }
+    .hub-hero h1 {
+      margin: 0.35rem 0 0.6rem;
+      font-family: var(--font-display);
+      font-size: clamp(1.65rem, 3.6vw, 2.5rem);
+      line-height: 1.13;
+      color: var(--ink);
+    }
+    .hub-hero p {
+      margin: 0 0 1rem;
+      color: var(--ink-soft);
+      font-size: 0.95rem;
+      max-width: 60ch;
+    }
+    .hub-meta-box {
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-sm);
+      padding: 0.95rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+    .sync-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-size: 0.8rem;
+    }
+    .progress-track {
+      height: 8px;
+      width: 100%;
+      background: var(--rule);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--atlas);
+      transition: width 0.25s ease;
+    }
+    .quick-editor-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.7rem;
+    }
+    @media (min-width: 620px) {
+      .quick-editor-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (min-width: 1024px) {
+      .quick-editor-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+    .editor-divider {
+      grid-column: 1 / -1;
+      border-top: 1px dashed var(--rule-strong);
+      padding-top: 0.6rem;
+      margin-top: 0.15rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--atlas-deep);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .send-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+    @media (min-width: 920px) {
+      .send-layout {
+        grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.9fr);
+        align-items: start;
+      }
+    }
+    .file-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.45rem;
+    }
+    .file-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.25rem 0.55rem;
+      border-radius: 4px;
+      background: var(--cobalt-soft);
+      border: 1px solid var(--cobalt-border);
+      color: var(--cobalt);
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .file-chip button {
+      border: 0;
+      background: transparent;
+      color: inherit;
+      cursor: pointer;
+      padding: 0;
+      font-weight: 700;
+      line-height: 1;
+    }
+    .ticket-item {
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-sm);
+      padding: 0.75rem;
+      background: var(--paper);
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+    .ticket-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+    .ticket-title {
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--ink);
+    }
+    .ticket-meta {
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+    }
+    .ticket-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-top: 0.15rem;
+    }
+    .desk-config-details summary {
+      cursor: pointer;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--cobalt);
+      padding-block: 0.25rem;
+    }
+    .empty-state {
+      border: 1px dashed var(--rule-strong);
+      border-radius: var(--radius-sm);
+      padding: 1.15rem;
+      text-align: center;
+      color: var(--ink-muted);
+      font-size: 0.85rem;
+      background: var(--paper);
+    }
+    .inline-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="zellige-strip no-print" aria-hidden="true"></div>
+  <header class="masthead no-print">
+    <div class="masthead-inner">
+      <div class="brand-row">
+        <a href="./index.html" class="brand">
+          <span class="brand-mark" aria-hidden="true">A</span>
+          <span class="brand-text">
+            <span class="brand-title">Atlas Coops &amp; Moncef Desk</span>
+            <span class="brand-sub"><bdi dir="auto">CCIS · الغرف التجارية · ODCO · INDH</bdi></span>
+          </span>
+        </a>
+        <span class="status-pill-top"><span class="status-dot" aria-hidden="true"></span>Hors-ligne · 0,00 DH</span>
+      </div>
+      <nav class="nav-links" aria-label="Navigation principale">
+        <a href="./index.html" class="nav-link is-active" aria-current="page">Company Hub</a>
+        <a href="./pitch-builder.html" class="nav-link"><span class="nav-num">1</span> Pitch Builder</a>
+        <a href="./qa-simulator.html" class="nav-link"><span class="nav-num">2</span> Q&amp;A Simulator</a>
+        <a href="./moncef-demo.html" class="nav-link"><span class="nav-num">3</span> Moncef Démo</a>
+        <a href="./collab-onepager.html" class="nav-link"><span class="nav-num">4</span> One-Pager PDF</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+    <!-- Hero -->
+    <section class="hub-hero" aria-label="Présentation du portail">
+      <div>
+        <div class="page-kicker">
+          <span class="badge badge-atlas">Portail Client · Slice #1</span>
+          <span class="badge ar" dir="rtl">منصف · ذكاء اصطناعي للتعاونيات</span>
+        </div>
+        <h1>Préparez vos rendez-vous institutionnels avec un dossier clair et zéro chiffre inventé</h1>
+        <p>
+          Ce bureau digital rassemble vos <strong>4 assistants spécialisés</strong> et <strong>4 outils interactifs</strong>
+          pour convaincre les Chambres de Commerce (<bdi dir="rtl" class="ar">الغرف التجارية / CCIS</bdi>),
+          l’ODCO, le CRI et l’INDH grâce à une proposition Gagnant-Gagnant appuyée sur <strong>Moncef</strong>.
+        </p>
+        <div class="inline-actions">
+          <a href="./pitch-builder.html" class="btn btn-primary">Préparer le Pitch</a>
+          <a href="./moncef-demo.html" class="btn btn-cobalt">Tester la Démo Moncef</a>
+          <a href="./collab-onepager.html" class="btn">Exporter One-Pager A4</a>
+        </div>
+      </div>
+
+      <aside class="hub-meta-box" aria-label="État du profil client">
+        <div class="sync-row">
+          <strong>Profil &amp; Les Chiffres</strong>
+          <span class="badge badge-ochre num" id="hub-completion-badge">0 / 14</span>
+        </div>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="hub-progress-fill"></div>
+        </div>
+        <p class="muted" style="margin:0; font-size:0.8rem;" id="hub-completion-text">
+          Toutes les valeurs client restent en <span class="placeholder-chip">[À saisir]</span> tant que vous ne les renseignez pas.
+        </p>
+        <div style="border-top:1px solid var(--rule); padding-top:0.55rem; display:flex; flex-direction:column; gap:0.25rem; font-size:0.8rem;">
+          <div><strong>Structure :</strong> <span id="hub-preview-name"><span class="placeholder-chip">[Votre Nom / Structure]</span></span></div>
+          <div><strong>Cible :</strong> <span id="hub-preview-city"><span class="placeholder-chip">[Ville / CCIS cible]</span></span></div>
+          <div class="muted" style="font-size:0.74rem;" id="hub-sync-time">Synchronisé via localStorage</div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- 4 Interactive Tools Navigation Cards -->
+    <section class="section-block" aria-labelledby="tools-heading">
+      <div class="section-head">
+        <h2 class="section-title" id="tools-heading">Les 4 outils interactifs</h2>
+        <p class="section-sub">Chaque outil fonctionne hors-ligne, sur mobile (<span class="num">375px</span>) comme sur ordinateur (<span class="num">1280px</span>).</p>
+      </div>
+      <div class="grid-4">
+        <a href="./pitch-builder.html" class="tool-card">
+          <div>
+            <div class="tool-card-top">
+              <span class="tool-index">OUTIL 01</span>
+              <span class="badge badge-atlas">FR + Darija</span>
+            </div>
+            <h3>Pitch Builder &amp; Script</h3>
+            <p>Script dynamique en 5 actes (<span class="num">3 min</span> / <span class="num">7 min</span>), chrono en direct et copie en 1 clic synchronisé avec vos chiffres.</p>
+          </div>
+          <span class="tool-cta">Ouvrir l’outil</span>
+        </a>
+
+        <a href="./qa-simulator.html" class="tool-card is-ochre">
+          <div>
+            <div class="tool-card-top">
+              <span class="tool-index">OUTIL 02</span>
+              <span class="badge badge-ochre">14 objections</span>
+            </div>
+            <h3>Q&amp;A Simulator</h3>
+            <p>Questions difficiles CCIS / ODCO / CRI / INDH (Loi <span class="num">09-08</span>, budget, 4G, Darija), filtres et mode Quiz avec score.</p>
+          </div>
+          <span class="tool-cta">Ouvrir l’outil</span>
+        </a>
+
+        <a href="./moncef-demo.html" class="tool-card is-cobalt">
+          <div>
+            <div class="tool-card-top">
+              <span class="tool-index">OUTIL 03</span>
+              <span class="badge badge-cobalt">Pocket S20 FE</span>
+            </div>
+            <h3>Moncef (منصف) Demo Card</h3>
+            <p>Simulateur WhatsApp IA (Argan, Miel, Safran, Amlou/Couscous), persona sur mesure et dashboard avec reprise humaine.</p>
+          </div>
+          <span class="tool-cta">Ouvrir l’outil</span>
+        </a>
+
+        <a href="./collab-onepager.html" class="tool-card">
+          <div>
+            <div class="tool-card-top">
+              <span class="tool-index">OUTIL 04</span>
+              <span class="badge">A4 PDF Print</span>
+            </div>
+            <h3>Collab One-Pager PDF</h3>
+            <p>Note de partenariat institutionnel exactement calibrée sur <span class="num">1 page A4</span>, synchronisée live et prête pour l’export PDF.</p>
+          </div>
+          <span class="tool-cta">Ouvrir l’outil</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Live Synced Les Chiffres Quick-Editor Bar -->
+    <section class="section-block" aria-labelledby="quick-editor-heading">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title" id="quick-editor-heading">Éditeur rapide — Identité &amp; Les Chiffres</h2>
+          <p class="section-sub">Toute modification est enregistrée dans <code class="mono">atlas_coops_profile_v1</code> et répercutée immédiatement dans le Pitch Builder et le One-Pager.</p>
+        </div>
+        <button type="button" class="btn btn-sm" id="btn-reset-profile">Réinitialiser aux champs vides</button>
+      </div>
+
+      <div class="panel">
+        <div class="panel-notice" style="margin-bottom:0.9rem;">
+          <strong>Règle d’intégrité :</strong> Aucun chiffre client n’est pré-rempli ni inventé. Remplacez uniquement les champs <span class="placeholder-chip">[À saisir]</span> par vos données réelles et vérifiables avant un rendez-vous.
+        </div>
+        <div class="quick-editor-grid" id="quick-editor-grid"></div>
+      </div>
+    </section>
+
+    <!-- 4 Dedicated Agents from agents/team_manifest.json -->
+    <section class="section-block" aria-labelledby="agents-heading">
+      <div class="section-head">
+        <h2 class="section-title" id="agents-heading">Votre équipe dédiée (4 agents)</h2>
+        <p class="section-sub">Synchronisée avec <code class="mono">agents/team_manifest.json</code></p>
+      </div>
+      <div class="grid-4" id="agents-grid"></div>
+    </section>
+
+    <!-- Send to Company Task / Brief Box -->
+    <section class="section-block" id="send-to-company" aria-labelledby="send-heading">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title" id="send-heading">Send to Company — Envoyer une tâche ou un brief</h2>
+          <p class="section-sub">Créez un ticket structuré, sauvegardez les métadonnées de vos fichiers, exportez en JSON ou préparez un envoi email / WhatsApp.</p>
+        </div>
+        <span class="badge badge-danger">Red Gate : aucun envoi automatique</span>
+      </div>
+
+      <div class="send-layout">
+        <form class="panel stack-md" id="ticket-form" novalidate>
+          <div class="grid-2">
+            <div class="field">
+              <label for="tk-title">Titre de la demande *</label>
+              <input type="text" id="tk-title" required placeholder="Ex. Préparer pitch pour la Chambre de Commerce de…" />
+            </div>
+            <div class="field">
+              <label for="tk-agent">Agent destinataire</label>
+              <select id="tk-agent">
+                <option value="pitch-architect">Pitch &amp; Q&amp;A Architect</option>
+                <option value="institutions-strategist">Public Institutions &amp; Coops Strategist</option>
+                <option value="moncef-specialist">Moncef Product Specialist</option>
+                <option value="portal-comms">Portal &amp; Comms Agent</option>
+                <option value="team-all">Toute l’équipe (triage global)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="tk-urgency">Priorité</label>
+              <select id="tk-urgency">
+                <option value="normale">Normale (24–48h)</option>
+                <option value="haute">Haute (même journée)</option>
+                <option value="urgente">Urgente — RDV imminent</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="tk-files">Pièces jointes (métadonnées locales)</label>
+              <input type="file" id="tk-files" multiple style="padding:0.38rem 0.5rem; font-size:0.82rem; border:1px solid var(--rule-strong); border-radius:var(--radius-sm); background:var(--paper);" />
+              <span class="field-hint">Aucun upload cloud payant : nom, type et taille sont ajoutés au ticket JSON. Joignez les fichiers à votre email/WhatsApp.</span>
+            </div>
+          </div>
+
+          <div id="tk-file-chips" class="file-chips" aria-live="polite"></div>
+
+          <div class="field">
+            <label for="tk-notes">Notes, contexte &amp; livrables attendus *</label>
+            <textarea id="tk-notes" required placeholder="Précisez la date du RDV, l’institution (CCIS, ODCO, CRI, INDH), les chiffres à intégrer, ou la coopérative à cloner en démo 3 min…"></textarea>
+          </div>
+
+          <details class="desk-config-details">
+            <summary>Configurer l’email ou le WhatsApp du Desk (optionnel)</summary>
+            <div class="grid-2" style="margin-top:0.5rem;">
+              <div class="field">
+                <label for="desk-email-input">Email du Desk (pré-remplit mailto:)</label>
+                <input type="email" id="desk-email-input" placeholder="Laissez vide pour choisir dans votre messagerie" />
+              </div>
+              <div class="field">
+                <label for="desk-wa-input">WhatsApp du Desk (format international)</label>
+                <input type="tel" id="desk-wa-input" placeholder="Ex. 2126XXXXXXXX (vide = sélecteur WhatsApp)" />
+              </div>
+            </div>
+          </details>
+
+          <div class="inline-actions" style="padding-top:0.25rem;">
+            <button type="submit" class="btn btn-primary">Enregistrer le ticket</button>
+            <button type="button" class="btn" id="btn-export-ticket">Exporter ticket JSON</button>
+            <button type="button" class="btn btn-cobalt" id="btn-handoff-email">Ouvrir Email (mailto:)</button>
+            <button type="button" class="btn btn-ochre" id="btn-handoff-wa">Ouvrir WhatsApp</button>
+          </div>
+          <p class="muted" style="margin:0; font-size:0.76rem;">
+            Sécurité : les boutons Email et WhatsApp ouvrent uniquement un brouillon pré-rempli dans votre application habituelle. Rien n’est envoyé sans votre validation explicite.
+          </p>
+        </form>
+
+        <aside class="panel stack-md" aria-labelledby="history-heading">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem;">
+            <h3 style="margin:0; font-family:var(--font-display); font-size:1.12rem;" id="history-heading">Historique des demandes</h3>
+            <button type="button" class="btn btn-sm btn-ghost text-danger" id="btn-clear-tickets">Tout effacer</button>
+          </div>
+          <div id="tickets-list" class="stack-sm"></div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer no-print">
+    <div class="site-footer-inner">
+      <span>Atlas Coops &amp; Moncef Desk · Portail statique autonome (<span class="num">$0.00</span> / GitHub Pages ready)</span>
+      <span>Synchronisation locale : <code class="mono">atlas_coops_profile_v1</code></span>
+    </div>
+  </footer>
+
+  <script src="./assets/store.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      const S = window.AtlasStore;
+      let stagedFiles = [];
+
+      const quickGrid = document.getElementById('quick-editor-grid');
+      const agentsGrid = document.getElementById('agents-grid');
+      const ticketsList = document.getElementById('tickets-list');
+      const fileChips = document.getElementById('tk-file-chips');
+      const fileInput = document.getElementById('tk-files');
+
+      function renderQuickEditor() {
+        const profile = S.getProfile();
+        const groups = [
+          { id: 'identity', title: 'Identité & Institution cible' },
+          { id: 'chiffres', title: 'Les Chiffres & Objectifs (30 / 90 / 180 jours)' }
+        ];
+        const parts = [];
+        groups.forEach(function (grp) {
+          parts.push('<div class="editor-divider"><span>' + S.esc(grp.title) + '</span></div>');
+          S.PROFILE_FIELDS_META.filter(function (f) { return f.group === grp.id; }).forEach(function (field) {
+            const val = profile[field.key] || '';
+            const isPh = S.isPlaceholder(val);
+            parts.push(
+              '<div class="field">' +
+                '<label for="qe-' + S.esc(field.key) + '">' + S.esc(field.label) + '</label>' +
+                '<input type="text" id="qe-' + S.esc(field.key) + '" data-profile-key="' + S.esc(field.key) + '" ' +
+                  'value="' + S.esc(isPh ? '' : val) + '" ' +
+                  'placeholder="' + S.esc(field.placeholder) + '" />' +
+                '<span class="field-hint">' + S.esc(field.hint) + '</span>' +
+              '</div>'
+            );
+          });
+        });
+        quickGrid.innerHTML = parts.join('');
+
+        quickGrid.querySelectorAll('input[data-profile-key]').forEach(function (inp) {
+          inp.addEventListener('input', function () {
+            const key = inp.getAttribute('data-profile-key');
+            const raw = inp.value.trim();
+            const fallback = S.DEFAULT_PROFILE[key];
+            const patch = {};
+            patch[key] = raw === '' ? fallback : raw;
+            S.saveProfile(patch);
+          });
+        });
+
+        const deskEmailInput = document.getElementById('desk-email-input');
+        const deskWaInput = document.getElementById('desk-wa-input');
+        deskEmailInput.value = profile.deskEmail || '';
+        deskWaInput.value = profile.deskWhatsApp || '';
+      }
+
+      function syncSummary(profile) {
+        const stats = S.getCompletionStats(profile);
+        document.getElementById('hub-completion-badge').textContent = stats.filled + ' / ' + stats.total;
+        document.getElementById('hub-progress-fill').style.width = stats.pct + '%';
+        const txt = document.getElementById('hub-completion-text');
+        if (stats.remaining === 0) {
+          txt.textContent = 'Profil complet : prêt pour le Pitch Builder et l’export A4.';
+        } else {
+          txt.textContent = stats.remaining + ' champ(s) encore en [À saisir]. Remplacez-les par vos valeurs réelles.';
+        }
+        document.getElementById('hub-preview-name').innerHTML = S.fmtValueHtml(profile.identityName, '[Votre Nom / Structure]');
+        document.getElementById('hub-preview-city').innerHTML = S.fmtValueHtml(profile.cityCcIs, '[Ville / CCIS cible]');
+        document.getElementById('hub-sync-time').textContent = S.formatUpdatedAt(profile.updatedAt);
+
+        const active = document.activeElement;
+        quickGrid.querySelectorAll('input[data-profile-key]').forEach(function (inp) {
+          if (inp === active) return;
+          const key = inp.getAttribute('data-profile-key');
+          const val = profile[key] || '';
+          inp.value = S.isPlaceholder(val) ? '' : val;
+        });
+      }
+
+      function renderAgents() {
+        agentsGrid.innerHTML = S.AGENTS_MANIFEST.map(function (ag) {
+          const items = ag.deliverables.map(function (d) {
+            return '<li><bdi dir="auto">' + S.esc(d) + '</bdi></li>';
+          }).join('');
+          return (
+            '<article class="agent-card">' +
+              '<div class="agent-head">' +
+                '<div style="display:flex; align-items:center; justify-content:space-between; gap:0.4rem; flex-wrap:wrap;">' +
+                  '<span class="badge badge-atlas">' + S.esc(ag.badge) + '</span>' +
+                  '<span class="mono muted" style="font-size:0.7rem;">' + S.esc(ag.id) + '</span>' +
+                '</div>' +
+                '<h3 class="agent-title">' + S.esc(ag.name_fr) + '</h3>' +
+                '<div class="agent-ar ar" dir="rtl" lang="ar">' + S.esc(ag.name_ar) + '</div>' +
+              '</div>' +
+              '<p style="margin:0; font-size:0.82rem; color:var(--ink-muted);">' + S.esc(ag.focus) + '</p>' +
+              '<ul class="agent-list">' + items + '</ul>' +
+              '<div style="margin-top:auto; padding-top:0.5rem;">' +
+                '<a href="' + S.esc(ag.toolHref) + '" class="btn btn-sm" style="width:100%;">' + S.esc(ag.toolLabel) + '</a>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join('');
+      }
+
+      function renderFileChips() {
+        if (stagedFiles.length === 0) {
+          fileChips.innerHTML = '';
+          return;
+        }
+        fileChips.innerHTML = stagedFiles.map(function (f, idx) {
+          return (
+            '<span class="file-chip">' +
+              '<bdi dir="auto">' + S.esc(f.name) + '</bdi>' +
+              '<span class="num">(' + S.esc(S.formatBytes(f.size)) + ')</span>' +
+              '<button type="button" data-remove-file="' + idx + '" aria-label="Retirer ' + S.esc(f.name) + '">×</button>' +
+            '</span>'
+          );
+        }).join('');
+        fileChips.querySelectorAll('button[data-remove-file]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const idx = Number(btn.getAttribute('data-remove-file'));
+            stagedFiles.splice(idx, 1);
+            renderFileChips();
+          });
+        });
+      }
+
+      function collectTicketDraft() {
+        const title = document.getElementById('tk-title').value.trim();
+        const agent = document.getElementById('tk-agent').value;
+        const urgency = document.getElementById('tk-urgency').value;
+        const notes = document.getElementById('tk-notes').value.trim();
+        const profile = S.getProfile();
+        return {
+          schema_version: '1.0.0',
+          id: 'tkt_' + Date.now().toString(36),
+          created_at: new Date().toISOString(),
+          company: 'station-coops-moncef',
+          title: title || '[Demande sans titre]',
+          target_agent: agent,
+          urgency: urgency,
+          notes: notes,
+          attachments_metadata: stagedFiles.slice(),
+          profile_snapshot: {
+            identityName: profile.identityName,
+            cityCcIs: profile.cityCcIs,
+            targetInstitution: profile.targetInstitution,
+            completion: S.getCompletionStats(profile)
+          }
+        };
+      }
+
+      function formatHandoffBody(ticket) {
+        const lines = [
+          'Atlas Coops & Moncef Desk — Ticket ' + ticket.id,
+          'Titre : ' + ticket.title,
+          'Agent cible : ' + ticket.target_agent,
+          'Priorité : ' + ticket.urgency,
+          'Structure : ' + ticket.profile_snapshot.identityName,
+          'Ville / CCIS : ' + ticket.profile_snapshot.cityCcIs,
+          'Institution : ' + ticket.profile_snapshot.targetInstitution,
+          '',
+          'Notes :',
+          ticket.notes || '(aucune note)',
+          ''
+        ];
+        if (ticket.attachments_metadata.length > 0) {
+          lines.push('Pièces jointes à attacher (métadonnées) :');
+          ticket.attachments_metadata.forEach(function (f) {
+            lines.push('- ' + f.name + ' (' + (f.type || 'fichier') + ', ' + S.formatBytes(f.size) + ')');
+          });
+        }
+        return lines.join('\n');
+      }
+
+      function renderTickets() {
+        const list = S.getTickets();
+        if (list.length === 0) {
+          ticketsList.innerHTML = '<div class="empty-state">Aucun ticket enregistré localement. Remplissez le formulaire pour créer votre premier brief.</div>';
+          return;
+        }
+        ticketsList.innerHTML = list.map(function (t) {
+          const badgeCls = t.urgency === 'urgente' ? 'badge-danger' : (t.urgency === 'haute' ? 'badge-ochre' : 'badge-atlas');
+          const dt = t.created_at ? new Date(t.created_at).toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' }) : '';
+          const attCount = Array.isArray(t.attachments_metadata) ? t.attachments_metadata.length : 0;
+          return (
+            '<article class="ticket-item">' +
+              '<div class="ticket-top">' +
+                '<div class="ticket-title"><bdi dir="auto">' + S.esc(t.title) + '</bdi></div>' +
+                '<span class="badge ' + badgeCls + '">' + S.esc(t.urgency) + '</span>' +
+              '</div>' +
+              '<div class="ticket-meta">' +
+                '<span class="mono">' + S.esc(t.id) + '</span> · ' + S.esc(t.target_agent) +
+                (dt ? ' · <span class="num">' + S.esc(dt) + '</span>' : '') +
+                (attCount ? ' · <span class="num">' + attCount + '</span> fichier(s)' : '') +
+              '</div>' +
+              (t.notes ? '<p style="margin:0; font-size:0.8rem; color:var(--ink-soft);"><bdi dir="auto">' + S.esc(t.notes.slice(0, 180)) + (t.notes.length > 180 ? '…' : '') + '</bdi></p>' : '') +
+              '<div class="ticket-actions">' +
+                '<button type="button" class="btn btn-sm" data-dl-ticket="' + S.esc(t.id) + '">JSON</button>' +
+                '<button type="button" class="btn btn-sm" data-copy-ticket="' + S.esc(t.id) + '">Copier texte</button>' +
+                '<button type="button" class="btn btn-sm btn-ghost text-danger" data-del-ticket="' + S.esc(t.id) + '">Supprimer</button>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join('');
+
+        ticketsList.querySelectorAll('button[data-dl-ticket]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const t = S.getTickets().find(function (x) { return x.id === btn.getAttribute('data-dl-ticket'); });
+            if (t) S.downloadJson('atlas-ticket-' + t.id + '.json', t);
+          });
+        });
+        ticketsList.querySelectorAll('button[data-copy-ticket]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const t = S.getTickets().find(function (x) { return x.id === btn.getAttribute('data-copy-ticket'); });
+            if (t) S.copyText(formatHandoffBody(t), 'Brief copié');
+          });
+        });
+        ticketsList.querySelectorAll('button[data-del-ticket]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            S.removeTicket(btn.getAttribute('data-del-ticket'));
+            renderTickets();
+            S.showToast('Ticket supprimé');
+          });
+        });
+      }
+
+      document.getElementById('btn-reset-profile').addEventListener('click', function () {
+        if (!window.confirm('Réinitialiser tous les champs d’identité et « Les Chiffres » vers [À saisir] ?')) return;
+        S.resetProfile();
+        renderQuickEditor();
+        syncSummary(S.getProfile());
+        S.showToast('Profil réinitialisé aux placeholders');
+      });
+
+      fileInput.addEventListener('change', function () {
+        const files = Array.from(fileInput.files || []);
+        files.forEach(function (f) {
+          stagedFiles.push({
+            name: f.name,
+            type: f.type || 'application/octet-stream',
+            size: f.size,
+            lastModified: f.lastModified ? new Date(f.lastModified).toISOString() : null
+          });
+        });
+        fileInput.value = '';
+        renderFileChips();
+      });
+
+      document.getElementById('desk-email-input').addEventListener('input', function (e) {
+        S.saveProfile({ deskEmail: e.target.value.trim() });
+      });
+
+      document.getElementById('desk-wa-input').addEventListener('input', function (e) {
+        S.saveProfile({ deskWhatsApp: e.target.value.replace(/[^0-9+]/g, '') });
+      });
+
+      document.getElementById('ticket-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const titleEl = document.getElementById('tk-title');
+        const notesEl = document.getElementById('tk-notes');
+        if (!titleEl.value.trim() || !notesEl.value.trim()) {
+          S.showToast('Renseignez au moins le titre et les notes.');
+          (!titleEl.value.trim() ? titleEl : notesEl).focus();
+          return;
+        }
+        const ticket = collectTicketDraft();
+        S.addTicket(ticket);
+        titleEl.value = '';
+        notesEl.value = '';
+        stagedFiles = [];
+        renderFileChips();
+        renderTickets();
+        S.showToast('Ticket enregistré : ' + ticket.id);
+      });
+
+      document.getElementById('btn-export-ticket').addEventListener('click', function () {
+        const ticket = collectTicketDraft();
+        S.downloadJson('atlas-ticket-' + ticket.id + '.json', ticket);
+        S.showToast('Fichier JSON téléchargé');
+      });
+
+      document.getElementById('btn-handoff-email').addEventListener('click', function () {
+        const profile = S.getProfile();
+        const ticket = collectTicketDraft();
+        const to = (profile.deskEmail || '').trim().replace(/[^a-zA-Z0-9._+\-@,]/g, '');
+        const subject = encodeURIComponent('[Atlas Coops] ' + ticket.title + ' (' + ticket.urgency + ')');
+        const body = encodeURIComponent(formatHandoffBody(ticket));
+        window.location.href = 'mailto:' + to + '?subject=' + subject + '&body=' + body;
+        S.showToast('Brouillon email ouvert pour vérification');
+      });
+
+      document.getElementById('btn-handoff-wa').addEventListener('click', function () {
+        const profile = S.getProfile();
+        const ticket = collectTicketDraft();
+        const phone = (profile.deskWhatsApp || '').replace(/[^0-9]/g, '');
+        const text = encodeURIComponent(formatHandoffBody(ticket));
+        const url = phone ? ('https://wa.me/' + phone + '?text=' + text) : ('https://wa.me/?text=' + text);
+        window.open(url, '_blank', 'noopener,noreferrer');
+        S.showToast('Brouillon WhatsApp préparé');
+      });
+
+      document.getElementById('btn-clear-tickets').addEventListener('click', function () {
+        if (S.getTickets().length === 0) return;
+        if (!window.confirm('Supprimer tout l’historique local des tickets ?')) return;
+        S.clearTickets();
+        renderTickets();
+        S.showToast('Historique vidé');
+      });
+
+      renderQuickEditor();
+      renderAgents();
+      renderTickets();
+      syncSummary(S.getProfile());
+      S.subscribe(syncSummary);
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Q&amp;A Simulator — Atlas Coops &amp; Moncef Desk</title>
+  <meta name="description" content="14 objections institutionnelles (CCIS, ODCO, CRI, INDH) avec réponses Français & Darija, conseils de coaching et mode Quiz avec score de préparation." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Newsreader:opsz,wght@6..72,600;6..72,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/shared.css" />
+  <style>
+    .qa-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-bottom: 1.1rem;
+    }
+    .qa-filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .cat-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+    .cat-pill {
+      border: 1px solid var(--rule-strong);
+      background: var(--surface);
+      color: var(--ink-soft);
+      border-radius: 999px;
+      padding: 0.28rem 0.7rem;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .cat-pill.is-active {
+      background: var(--atlas-deep);
+      border-color: var(--atlas-deep);
+      color: #ffffff;
+    }
+    .readiness-strip {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.65rem;
+      margin-bottom: 1rem;
+    }
+    @media (min-width: 720px) {
+      .readiness-strip {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+    .stat-tile {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-sm);
+      padding: 0.65rem 0.85rem;
+    }
+    .stat-label {
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+    .stat-val {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.2;
+      margin-top: 0.1rem;
+    }
+    .qa-card {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.1rem;
+    }
+    .qa-card + .qa-card {
+      margin-top: 0.85rem;
+    }
+    .qa-card.grade-mastered {
+      border-inline-start: 4px solid var(--atlas);
+    }
+    .qa-card.grade-review {
+      border-inline-start: 4px solid var(--ochre-bright);
+    }
+    .qa-card.grade-hard {
+      border-inline-start: 4px solid var(--danger);
+    }
+    .qa-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.45rem;
+      margin-bottom: 0.5rem;
+    }
+    .qa-question-fr {
+      margin: 0 0 0.25rem;
+      font-family: var(--font-display);
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+    .qa-question-ar {
+      margin: 0 0 0.65rem;
+      font-size: 0.96rem;
+      color: var(--atlas-deep);
+      font-weight: 600;
+    }
+    .qa-answers {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.65rem;
+    }
+    @media (min-width: 760px) {
+      .qa-answers.is-both {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    .answer-box {
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-sm);
+      padding: 0.75rem 0.85rem;
+      font-size: 0.88rem;
+      line-height: 1.58;
+    }
+    .answer-box.is-ar {
+      border-inline-start: 3px solid var(--cobalt);
+      line-height: 1.72;
+    }
+    .coach-box {
+      margin-top: 0.65rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.5rem;
+    }
+    @media (min-width: 680px) {
+      .coach-box {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    .coach-tip {
+      font-size: 0.8rem;
+      padding: 0.55rem 0.75rem;
+      border-radius: var(--radius-sm);
+      background: var(--cobalt-soft);
+      border: 1px solid var(--cobalt-border);
+      color: #133452;
+    }
+    .coach-avoid {
+      font-size: 0.8rem;
+      padding: 0.55rem 0.75rem;
+      border-radius: var(--radius-sm);
+      background: var(--ochre-soft);
+      border: 1px solid var(--ochre-border);
+      color: #5b3b06;
+    }
+    .quiz-card {
+      background: var(--surface);
+      border: 1px solid var(--atlas-border);
+      border-top: 4px solid var(--cobalt);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+    }
+    .quiz-timer {
+      font-family: var(--font-mono);
+      font-size: 1.15rem;
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border-radius: 4px;
+      background: var(--paper-tint);
+      border: 1px solid var(--rule-strong);
+    }
+    .quiz-timer.is-low {
+      color: var(--danger);
+      background: var(--danger-soft);
+      border-color: var(--danger-border);
+    }
+    .grade-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.8rem;
+      align-items: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="zellige-strip no-print" aria-hidden="true"></div>
+  <header class="masthead no-print">
+    <div class="masthead-inner">
+      <div class="brand-row">
+        <a href="./index.html" class="brand">
+          <span class="brand-mark" aria-hidden="true">A</span>
+          <span class="brand-text">
+            <span class="brand-title">Atlas Coops &amp; Moncef Desk</span>
+            <span class="brand-sub">Outil 2 · Q&amp;A Simulator</span>
+          </span>
+        </a>
+        <span class="status-pill-top"><span class="status-dot" aria-hidden="true"></span>14 objections prêtes</span>
+      </div>
+      <nav class="nav-links" aria-label="Navigation principale">
+        <a href="./index.html" class="nav-link">Company Hub</a>
+        <a href="./pitch-builder.html" class="nav-link"><span class="nav-num">1</span> Pitch Builder</a>
+        <a href="./qa-simulator.html" class="nav-link is-active" aria-current="page"><span class="nav-num">2</span> Q&amp;A Simulator</a>
+        <a href="./moncef-demo.html" class="nav-link"><span class="nav-num">3</span> Moncef Démo</a>
+        <a href="./collab-onepager.html" class="nav-link"><span class="nav-num">4</span> One-Pager PDF</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+    <div class="page-head">
+      <div class="page-head-copy">
+        <div class="page-kicker">
+          <span class="badge badge-ochre">Outil 2 · CCIS · ODCO · CRI · INDH</span>
+          <span class="badge num">14 questions</span>
+        </div>
+        <h1 class="page-title">Simulateur Q&amp;A &amp; Objections</h1>
+        <p class="page-desc">
+          Entraînez-vous sur les questions les plus exigeantes des institutions marocaines (Loi <span class="num">09-08</span>, budget zéro, 4G rurale, Darija vocale, neutralité, SLA).
+        </p>
+      </div>
+      <div class="page-actions">
+        <button type="button" class="btn btn-cobalt" id="btn-toggle-quiz">Lancer Mode Quiz</button>
+        <button type="button" class="btn" id="btn-reset-scores">Reset score</button>
+      </div>
+    </div>
+
+    <!-- Readiness Score Strip -->
+    <section class="readiness-strip" aria-label="Score de préparation">
+      <div class="stat-tile">
+        <div class="stat-label">Score de préparation</div>
+        <div class="stat-val num" id="score-pct">0%</div>
+      </div>
+      <div class="stat-tile">
+        <div class="stat-label">Maîtrisées</div>
+        <div class="stat-val num text-atlas" id="score-mastered">0 / 14</div>
+      </div>
+      <div class="stat-tile">
+        <div class="stat-label">À revoir</div>
+        <div class="stat-val num" style="color:var(--ochre);" id="score-review">0</div>
+      </div>
+      <div class="stat-tile">
+        <div class="stat-label">Difficiles</div>
+        <div class="stat-val num text-danger" id="score-hard">0</div>
+      </div>
+    </section>
+
+    <!-- Quiz View -->
+    <section id="quiz-section" style="display:none; margin-bottom:1.25rem;" aria-label="Mode Quiz interactif">
+      <div class="quiz-card stack-md">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.6rem;">
+          <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
+            <span class="badge badge-cobalt" id="quiz-progress-badge">Question 1 / 14</span>
+            <span class="badge" id="quiz-cat-badge">Catégorie</span>
+          </div>
+          <div style="display:flex; align-items:center; gap:0.45rem;">
+            <span class="quiz-timer num" id="quiz-timer">00:45</span>
+            <button type="button" class="btn btn-sm" id="btn-quiz-timer-start">Chrono 45s</button>
+            <button type="button" class="btn btn-sm" id="btn-quiz-shuffle">Mélanger</button>
+            <button type="button" class="btn btn-sm btn-ghost" id="btn-quiz-exit">Quitter Quiz</button>
+          </div>
+        </div>
+
+        <div>
+          <h2 class="qa-question-fr" id="quiz-q-fr" style="font-size:1.3rem;"></h2>
+          <p class="qa-question-ar ar-heading" dir="rtl" lang="ar" id="quiz-q-ar"></p>
+        </div>
+
+        <div id="quiz-hidden-prompt" class="panel-soft" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.6rem;">
+          <span class="muted" style="font-size:0.86rem;">Formulez votre réponse à voix haute avant d’afficher le modèle.</span>
+          <button type="button" class="btn btn-primary" id="btn-quiz-reveal">Révéler la réponse &amp; le coaching</button>
+        </div>
+
+        <div id="quiz-revealed" style="display:none;">
+          <div class="qa-answers is-both" id="quiz-answers-box"></div>
+          <div class="coach-box" id="quiz-coach-box"></div>
+          <div class="grade-row">
+            <span class="muted" style="font-size:0.82rem; font-weight:700;">Auto-évaluation :</span>
+            <button type="button" class="btn btn-sm btn-primary" data-quiz-grade="mastered">Maîtrisé</button>
+            <button type="button" class="btn btn-sm btn-ochre" data-quiz-grade="review">À revoir</button>
+            <button type="button" class="btn btn-sm btn-danger" data-quiz-grade="hard">Difficile</button>
+            <button type="button" class="btn btn-sm" id="btn-quiz-next" style="margin-inline-start:auto;">Question suivante</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Directory / Study Controls -->
+    <section class="panel qa-controls" id="directory-controls">
+      <div class="qa-filter-row">
+        <div style="flex:1 1 260px; max-width:440px;">
+          <label for="qa-search" class="sr-only">Rechercher une objection</label>
+          <input type="search" id="qa-search" placeholder="Rechercher (ex. Loi 09-08, 4G, budget, SLA, الدارجة)…" />
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center;">
+          <div class="segmented" role="group" aria-label="Langue des réponses">
+            <button type="button" class="is-active" data-qa-lang="both">FR + Darija</button>
+            <button type="button" data-qa-lang="fr">Français</button>
+            <button type="button" data-qa-lang="ar">الدارجة</button>
+          </div>
+          <span class="badge num" id="qa-count-badge">14 / 14</span>
+        </div>
+      </div>
+      <div class="cat-pills" id="cat-pills" role="group" aria-label="Filtrer par catégorie"></div>
+    </section>
+
+    <section id="qa-list" aria-label="Liste des 14 objections"></section>
+  </main>
+
+  <footer class="site-footer no-print">
+    <div class="site-footer-inner">
+      <span>Outil 2 · Q&amp;A Simulator — <a href="./moncef-demo.html">Étape suivante : Démo Moncef</a></span>
+      <span class="muted">Scores sauvegardés localement (<code class="mono">atlas_coops_qa_v1</code>)</span>
+    </div>
+  </footer>
+
+  <script src="./assets/store.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      const S = window.AtlasStore;
+
+      const OBJECTIONS = [
+        {
+          id: 'qa-01',
+          cat: 'Loi 09-08 & CNDP',
+          qFr: 'Nous ne pouvons pas vous remettre librement la base de données des coopératives (Loi 09-08 / CNDP).',
+          qAr: 'ما نقدروش نعطيوك قاعدة بيانات التعاونيات بشكل مباشر بسبب القانون 09-08 ديال حماية المعطيات.',
+          aFr: 'Parfaitement normal, et nous respectons strictement la Loi 09-08. C’est pourquoi nous proposons 3 portes graduées : (A) travailler uniquement avec les coordonnées professionnelles déjà publiques ; (B) vous diffusez notre invitation officielle co-signée et les coopératives volontaires s’inscrivent en 1 clic ; (C) nous co-animons un atelier pilote de 2h dans vos locaux avec des coopératives invitées par vos soins.',
+          aAr: 'عندكم الحق 100% أستاذ، وحنا كنحترمو القانون 09-08. داكشي علاش كنقترحو 3 خيارات آمنة: (أ) نخدمو غير بالمعطيات المهنية العمومية، (ب) الغرفة هي اللي تصيفط الدعوة الرسمية واللي مهتمة تسجل بوحدها، أو (ج) نديرو ورشة ديال ساعتين فمقركم مع تعاونيات كتختاروهم نتوما.',
+          tip: 'Vise à vérifier votre maturité juridique et votre respect de la CNDP.',
+          avoid: 'Ne jamais insister pour obtenir un export Excel brut si l’institution hésite.'
+        },
+        {
+          id: 'qa-02',
+          cat: 'Budget & Coût',
+          qFr: 'Notre budget annuel est déjà voté. Combien demandez-vous à l’institution ?',
+          qAr: 'الميزانية ديال هاد العام أصلاً مصادق عليها. شحال كتطلبو من المؤسسة؟',
+          aFr: 'Zéro dirham de budget public. Nous ne sollicitons ni subvention ni appel d’offres pour le pilote. Notre modèle offre l’installation clé-en-main et un pilote gratuit de 14 jours pour une première cohorte volontaire. L’institution apporte son parrainage moral et récupère un rapport d’impact digital co-brandé.',
+          aAr: 'زيرو درهم من ميزانية المؤسسة! ما جايينش نطلبو دعم ولا صفقة عمومية. كنوفرو التركيب وتجربة 14 يوم فابور لفوج تجريبي، والمؤسسة كتعطينا غير المواكبة والتشبيك وكتاخد تقرير أثر رسمي مشترك.',
+          tip: 'Élimine la friction d’engagement financier / marché public.',
+          avoid: 'Éviter de parler de subvention ou de prestation facturée à la Chambre dès le 1er RDV.'
+        },
+        {
+          id: 'qa-03',
+          cat: 'Terrain & 4G',
+          qFr: 'Que se passe-t-il en cas de coupure d’électricité ou de Wi-Fi dans une coopérative rurale ?',
+          qAr: 'وإلى تقطع الضو أو الويفي فشي منطقة قروية، واش غادي يحبس النظام؟',
+          aFr: 'Notre architecture « Pocket Server » (éprouvée sur Samsung Galaxy S20 FE sous Termux ARM64, ~65–85 MB RAM) intègre nativement une batterie servant d’onduleur (UPS), la bascule automatique vers carte SIM 4G et un tunnel cloudflared. En cas de coupure électrique ou Wi-Fi locale, le service continue de tourner sans serveur cloud coûteux.',
+          aAr: 'صممنا نظام Pocket Server خفيف بزاف (أقل من 85 MB RAM، مجرب على Samsung S20 FE): فيه باتري مدمج كيخدم بحال UPS، وكيبدل تلقائياً لـ 4G إلا تقطع الويفي، يعني حتى فالعالم القروي كيبقى خدام.',
+          tip: 'Évalue la résilience réelle hors bureaux connectés de Casablanca/Rabat.',
+          avoid: 'Ne pas promettre « zéro panne réseau si l’opérateur 4G lui-même coupe tout » — rester factuel.'
+        },
+        {
+          id: 'qa-04',
+          cat: 'Adoption & WhatsApp',
+          qFr: 'Nos coopératives n’arrivent pas à utiliser des applications e-commerce ou des ERP complexes.',
+          qAr: 'التعاونيات ديالنا ما كيقدروش يتعلمو ليزاربليكاسيون المعقدين ولا مواقع التجارة الإلكترونية.',
+          aFr: 'C’est précisément pour cela qu’il n’y a aucune nouvelle application à installer ni à apprendre pour vendre. Tout passe par WhatsApp, que les coopératives utilisent déjà tous les jours. Même la mise à jour du stock peut se faire en envoyant une simple photo de produit ou une note vocale.',
+          aAr: 'هادشي بالضبط علاش ما فرضنا حتى أبليكاسيون جديدة! كلشي كيدوز فـ WhatsApp اللي خدامين بيه أصلاً كل نهار. وحتى تحديث الستوك كيدوز غير بتصويرة ديال المنتوج ولا فوكال.',
+          tip: 'L’institution redoute un projet digital abandonné après 2 semaines.',
+          avoid: 'Ne pas employer de jargon technique (CRM, webhook, API) devant les présidents de coopératives.'
+        },
+        {
+          id: 'qa-05',
+          cat: 'Darija & Vocaux',
+          qFr: 'Est-ce que l’IA comprend vraiment la Darija marocaine et les notes vocales avec accent régional ?',
+          qAr: 'واش الذكاء الاصطناعي كيفهم بصح الدارجة المغربية والفوكالات ديال المناطق؟',
+          aFr: 'Oui : notre moteur Pocket AI (Gemini 4 Hydrogen, ~4–7s) traite directement la Darija en alphabet arabe et latin (Arabizi), le Français et l’Anglais — en texte comme en vocaux WhatsApp. Il s’adapte automatiquement à la langue du client et garde sa préférence en mémoire. Et en cas de doute ou de commande complexe, il déclenche l’escalade humaine.',
+          aAr: 'إيه، محرك Pocket AI (Gemini 4 Hydrogen) كيفهم الدارجة بالعربية ولا بالفرونصي (Arabizi)، والفرنسية والإنجليزية — كتابة وفوكالات. وكيعقل على لغة كل زبون. وإلى كان شي طلب معقد كيحوّلو مباشرة لمسؤولة التعاونية.',
+          tip: 'Test de crédibilité linguistique marocaine.',
+          avoid: 'Ne jamais prétendre une précision de 100 % sur tous les bruits de fond — souligner le filet de sécurité humain.'
+        },
+        {
+          id: 'qa-06',
+          cat: 'Gouvernance Pilote',
+          qFr: 'Comment gouverne-t-on le pilote ? Qui choisit les coopératives et comment arrêter si ça ne marche pas ?',
+          qAr: 'كيفاش كتسيّرو التجربة؟ شكون كيختار التعاونيات وكيفاش نوقفو إلا ما صدقاتش؟',
+          aFr: 'La gouvernance est simple et réversible : votre institution désigne ou valide la cohorte pilote volontaire et un point focal de suivi. Nous déployons en 14 jours sans engagement contractuel long. À J+30, nous présentons un bilan factuel : si l’impact ne vous convainc pas, le pilote s’arrête proprement sans aucun frais ni blocage.',
+          aAr: 'التسيير ساهل وقابل للإلغاء فأي وقت: المؤسسة كتختار التعاونيات المتطوعة ومنسق للتواصل. كنديرو تجربة 14 يوم بلا التزام طويل، وفاليوم 30 كنحطو الحصيلة بالأرقام: إلا ما بانش أثر حقيقي كنوقفو بلا حتى مصاريف.',
+          tip: 'Réduit la peur du risque administratif et réputationnel.',
+          avoid: 'Ne jamais demander d’engagement exclusif sur 12 mois dès la phase pilote.'
+        },
+        {
+          id: 'qa-07',
+          cat: 'ROI & Reporting',
+          qFr: 'Quels indicateurs concrets notre direction pourra-t-elle présenter dans son rapport annuel ou à la tutelle ?',
+          qAr: 'شنو هي المؤشرات الملموسة اللي تقدر الإدارة ديالنا تحطها فالتقرير السنوي؟',
+          aFr: 'À l’issue des paliers 30 et 90 jours, vous recevez un rapport d’impact digital co-brandé contenant uniquement des mesures réelles : nombre de coopératives équipées, volume de conversations traitées par langue (Darija/FR/EN), temps moyen de réponse, nombre de commandes capturées et escalades humaines résolues.',
+          aAr: 'كل 30 و90 يوم كتاخدو تقرير أثر رقمي مشترك فيه أرقام حقيقية وموثقة: عدد التعاونيات المجهزة، عدد الرسائل المجاب عليها بالدارجة/FR/EN، سرعة الجواب، عدد الطلبات، وعدد التدخلات البشرية.',
+          tip: 'Donne au décideur des preuves valorisables en interne.',
+          avoid: 'Ne jamais avancer de chiffres ROI fictifs avant la fin du pilote.'
+        },
+        {
+          id: 'qa-08',
+          cat: 'Neutralité & Exclusivité',
+          qFr: 'Nous sommes un organisme public : nous ne pouvons pas faire de favoritisme ni signer d’exclusivité.',
+          qAr: 'حنا مؤسسة عمومية: ما نقدروش نعطيو حصرية ولا نبانو بحال إلا كنفضلو شي مشروع على آخر.',
+          aFr: 'Aucune exclusivité n’est demandée. L’appel à volontaires reste ouvert à toutes les coopératives éligibles de la filière ou du territoire, et le programme est conçu comme un pilote d’expérimentation ouvert à l’évaluation. Votre institution conserve toute liberté de collaborer avec d’autres initiatives.',
+          aAr: 'ما كنطلبو حتى حصرية! الدعوة كتبقى مفتوحة لجميع التعاونيات اللي بغات تتطوع، وبإطار تجريبي واضح ومفتوح للتقييم. والمؤسسة ديالكم كتبقى حرة تتعامل مع أي مبادرة أخرى.',
+          tip: 'Protège le principe d’égalité de traitement du service public.',
+          avoid: 'Ne pas présenter la partenariat comme un monopole ou un label exclusif.'
+        },
+        {
+          id: 'qa-09',
+          cat: 'Passage à l’échelle',
+          qFr: 'Passer de quelques coopératives à 50 ou 100+ filières différentes (argan, tapis, miel, épices) va-t-il tout casser ?',
+          qAr: 'واش إلا دزنا من شوية تعاونيات لـ 50 ولا 100 فـ قطاعات مختلفة غادي يتحمل النظام؟',
+          aFr: 'L’architecture Moncef est nativement multi-persona et isolée par boutique : chaque coopérative dispose de sa propre base SQLite légère, de son catalogue, de ses horaires, de ses zones de livraison et de son persona dédié (`bot-persona.ts`). Dupliquer une démo de 5 produits prend 3 minutes via notre outil `clone_demo.mjs`, et le déploiement se fait par vagues progressives.',
+          aAr: 'نظام منصف مبني أصلاً باش كل تعاونية تكون مستقلة بوحدها: قاعدة بيانات خفيفة خاصة، كاطالوغ خاص، أوقات وتوصيل وشخصية خاصة. وبفضل أداة clone_demo.mjs كنوجدو ديمو ديال 5 منتجات فـ 3 دقائق، وكنكبّرو بالتدريج.',
+          tip: 'Vérifie que vous ne vendez pas un bricolage manuel impossible à répliquer.',
+          avoid: 'Ne pas dire « on peut en installer 500 demain matin » — défendre le déploiement par cohortes.'
+        },
+        {
+          id: 'qa-10',
+          cat: 'Support & SLA',
+          qFr: 'Qui gère le support et que se passe-t-il si le bot ne répond plus un week-end ?',
+          qAr: 'شكون غادي يتكلف بالدعم التقني وإلى وقع شي مشكل فويكاند شنو كيطرا؟',
+          aFr: 'La Chambre n’assure aucun support technique : notre équipe pilote la surveillance. Le système inclut des sauvegardes quotidiennes automatisées (`jazolino.db`, session WhatsApp) et le Dashboard Support permet de reprendre instantanément la main en 1 clic (Bot Mute) pour qu’aucun client ne reste bloqué pendant une intervention.',
+          aAr: 'الغرفة ما عندها حتى عبء تقني: فريقنا كيتبع الصيانة والمراقبة. النظام كيدير نسخ احتياطية أوتوماتيكية كل نهار، والداشبورد كيخلي المسؤولة تاخد الهضرة فـ كليكة وحدة (Bot Mute) باش حتى كليان ما يتعطل.',
+          tip: 'Mesure la maturité opérationnelle post-lancement.',
+          avoid: 'Éviter de promettre un SLA contractuel 24/7 « 15 minutes » sans équipe dédiée rémunérée.'
+        },
+        {
+          id: 'qa-11',
+          cat: 'Preuve Produit',
+          qFr: 'Votre solution Moncef tourne-t-elle vraiment en production ou est-ce juste une maquette ?',
+          qAr: 'واش هاد «منصف» خدام بصح فالواقع ولا غير ماكيت على الورق؟',
+          aFr: 'Moncef est déjà déployé et testé en conditions réelles pour Jazolino Do Brazil à Casablanca (Rue Al Araar · `@jazolino_do_brazil`) : moteur Node 22 + Baileys v7 + SQLite WAL sur Samsung S20 FE avec sauvegardes quotidiennes actives. Donnez-nous 5 produits d’une de vos coopératives et nous clonons sa démo live en 3 minutes.',
+          aAr: 'لا ماشي ماكيت! منصف خدام فعلاً فالميدان مع Jazolino Do Brazil فكازا على هاتف Samsung S20 FE بنسخ احتياطية يومية. عطينا 5 منتجات ديال شي تعاونية من عندكم ونوجدو ليكم ديمو ديالها فـ 3 دقائق.',
+          tip: 'Distingue un opérateur exécutant d’un simple porteur d’idée.',
+          avoid: 'Ne pas inventer de faux clients ou faux volumes de ventes — citer la vraie référence vérifiée.'
+        },
+        {
+          id: 'qa-12',
+          cat: 'Sécurité & Prix IA',
+          qFr: 'Et si l’intelligence artificielle invente un prix faux ou répond n’importe quoi à un client ?',
+          qAr: 'وإلى الذكاء الاصطناعي اخترع شي ثمن غالط ولا جاوب شي كليان بطريقة ما زويناش؟',
+          aFr: 'Trois verrous empêchent les hallucinations : (1) la couche Layer-0 déterministe (0 token) verrouille horaires, frais de livraison, prix et statuts de commande hors de l’IA ; (2) le persona et les limites de chaque coopérative sont pré-validés ; (3) le Dashboard équipe inspecte en temps réel et bascule en mode humain en 1 clic sur toute demande sensible ou B2B.',
+          aAr: 'عندنا 3 حواجز أمان: (1) طبقة Layer-0 كتقفل الأثمنة والتوصيل والأوقات بعيداً على تخمين الذكاء الاصطناعي، (2) كل تعاونية كتصادق على الأسلوب ديالها، (3) الداشبورد كيخليك توقف البوت فـ كليكة وحدة لأي طلب حساس.',
+          tip: 'Rassure sur l’image de marque des coopératives et de l’institution.',
+          avoid: 'Ne jamais dire « l’IA ne fait jamais d’erreur » — montrer l’architecture qui la borne.'
+        },
+        {
+          id: 'qa-13',
+          cat: 'Budget & Coût',
+          qFr: 'Que se passe-t-il après les 14 jours gratuits ? Comment protéger les petites coopératives d’un tarif trop lourd ?',
+          qAr: 'من بعد 14 يوم المجانية، كيفاش نحميو التعاونيات الصغار من اشتراكات غالية؟',
+          aFr: 'Aucune obligation cachée ni reconduction forcée : à la fin du pilote de 14 jours, la coopérative décide librement d’arrêter ou de continuer. L’infrastructure ultra-légère (Pocket S20 FE + Pocket AI) maintient les coûts techniques au minimum afin de proposer ensuite une formule adaptée à la capacité réelle des petites structures.',
+          aAr: 'ما كاين حتى التزام مخبي ولا تجديد إجباري: من بعد 14 يوم، التعاونية كتختار بحرية توقف أو تكمل. وحيث السيرفر خفيف وتكلفتو منخفضة بزاف، كنقدرو نقترحو أثمنة مناسبة للتعاونيات الصغار.',
+          tip: 'L’ODCO et l’INDH veillent à la protection économique des coopératives.',
+          avoid: 'Ne pas fixer à l’oral un tarif définitif non validé — rester transparent sur la validation post-pilote.'
+        },
+        {
+          id: 'qa-14',
+          cat: 'Logistique & COD',
+          qFr: 'Qui gère la livraison et le paiement à la livraison (COD) une fois la commande prise sur WhatsApp ?',
+          qAr: 'منين يتأكد الطلب فواتساب، شكون كيتكلف بالتوصيل والخلاص عند الاستلام (COD)؟',
+          aFr: 'Moncef s’adapte au circuit logistique existant de la coopérative sans imposer de prestataire : calcul automatique des frais par zone, génération d’une fiche commande claire, vue mobile dédiée au livreur (rôle tokenisé dans `RolePortalView`) et suivi du cash encaissé dans le tableau de bord dirigeant protégé par PIN 4 chiffres.',
+          aAr: 'منصف ما كيفرضش تبديل شركة التوصيل: كيحسب ثمن التوصيل حسب المدينة، كيوجد بطاقة الطلب، وكيعطي رابط مبسط للموزع مع متابعة المداخيل بالدرهم فلوحة محمية بكود PIN ديال 4 أرقام.',
+          tip: 'Montre que le parcours ne s’arrête pas au simple chatbot mais va jusqu’au terrain.',
+          avoid: 'Ne pas promettre que vous fournissez une flotte nationale de livraison si ce n’est pas votre métier.'
+        }
+      ];
+
+      const CATEGORIES = ['Toutes'].concat(Array.from(new Set(OBJECTIONS.map(function (o) { return o.cat; }))));
+
+      const state = {
+        cat: 'Toutes',
+        search: '',
+        lang: 'both',
+        quizMode: false,
+        quizOrder: OBJECTIONS.map(function (o) { return o.id; }),
+        quizIdx: 0,
+        quizRevealed: false,
+        quizSecLeft: 45,
+        quizTimerId: null
+      };
+
+      function getProgress() {
+        return S.getQaProgress();
+      }
+
+      function setGrade(id, grade) {
+        const prog = getProgress();
+        prog[id] = grade;
+        S.saveQaProgress(prog);
+        updateScores();
+      }
+
+      function updateScores() {
+        const prog = getProgress();
+        let mastered = 0, review = 0, hard = 0;
+        OBJECTIONS.forEach(function (o) {
+          if (prog[o.id] === 'mastered') mastered += 1;
+          else if (prog[o.id] === 'review') review += 1;
+          else if (prog[o.id] === 'hard') hard += 1;
+        });
+        const pct = Math.round((mastered / OBJECTIONS.length) * 100);
+        document.getElementById('score-pct').textContent = pct + '%';
+        document.getElementById('score-mastered').textContent = mastered + ' / ' + OBJECTIONS.length;
+        document.getElementById('score-review').textContent = String(review);
+        document.getElementById('score-hard').textContent = String(hard);
+      }
+
+      function renderCats() {
+        const wrap = document.getElementById('cat-pills');
+        wrap.innerHTML = CATEGORIES.map(function (c) {
+          return '<button type="button" class="cat-pill' + (state.cat === c ? ' is-active' : '') + '" data-cat="' + S.esc(c) + '">' + S.esc(c) + '</button>';
+        }).join('');
+        wrap.querySelectorAll('button[data-cat]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.cat = btn.getAttribute('data-cat');
+            renderCats();
+            renderList();
+          });
+        });
+      }
+
+      function filteredItems() {
+        const q = state.search.trim().toLowerCase();
+        return OBJECTIONS.filter(function (o) {
+          if (state.cat !== 'Toutes' && o.cat !== state.cat) return false;
+          if (!q) return true;
+          const blob = (o.cat + ' ' + o.qFr + ' ' + o.qAr + ' ' + o.aFr + ' ' + o.aAr + ' ' + o.tip).toLowerCase();
+          return blob.includes(q);
+        });
+      }
+
+      function renderList() {
+        const prog = getProgress();
+        const items = filteredItems();
+        document.getElementById('qa-count-badge').textContent = items.length + ' / ' + OBJECTIONS.length;
+        const container = document.getElementById('qa-list');
+        if (items.length === 0) {
+          container.innerHTML = '<div class="panel" style="text-align:center; color:var(--ink-muted);">Aucune objection ne correspond à votre recherche.</div>';
+          return;
+        }
+        const showFr = state.lang === 'fr' || state.lang === 'both';
+        const showAr = state.lang === 'ar' || state.lang === 'both';
+
+        container.innerHTML = items.map(function (o) {
+          const rawGrade = prog[o.id] || '';
+          const grade = ['mastered', 'review', 'hard'].includes(rawGrade) ? rawGrade : '';
+          const gradeCls = grade ? (' grade-' + grade) : '';
+          const gradeBadge = grade === 'mastered'
+            ? '<span class="badge badge-atlas">Maîtrisé</span>'
+            : grade === 'review'
+              ? '<span class="badge badge-ochre">À revoir</span>'
+              : grade === 'hard'
+                ? '<span class="badge badge-danger">Difficile</span>'
+                : '<span class="badge">Non évalué</span>';
+          return (
+            '<article class="qa-card' + gradeCls + '">' +
+              '<div class="qa-head">' +
+                '<div style="display:flex; gap:0.4rem; flex-wrap:wrap; align-items:center;">' +
+                  '<span class="mono muted" style="font-size:0.74rem;">' + S.esc(o.id.toUpperCase()) + '</span>' +
+                  '<span class="badge badge-cobalt">' + S.esc(o.cat) + '</span>' +
+                '</div>' +
+                gradeBadge +
+              '</div>' +
+              '<h3 class="qa-question-fr">' + S.esc(o.qFr) + '</h3>' +
+              '<p class="qa-question-ar ar-heading" dir="rtl" lang="ar">' + S.esc(o.qAr) + '</p>' +
+              '<div class="qa-answers' + (showFr && showAr ? ' is-both' : '') + '">' +
+                (showFr ? '<div class="answer-box"><strong style="font-size:0.74rem; color:var(--ink-muted); display:block; margin-bottom:0.25rem;">Réponse FR</strong>' + S.esc(o.aFr) + '</div>' : '') +
+                (showAr ? '<div class="answer-box is-ar ar" dir="rtl" lang="ar"><strong style="font-size:0.74rem; color:var(--ink-muted); display:block; margin-bottom:0.25rem;">الجواب بالدارجة</strong>' + S.esc(o.aAr) + '</div>' : '') +
+              '</div>' +
+              '<div class="coach-box">' +
+                '<div class="coach-tip"><strong>Ce qu’ils vérifient :</strong> ' + S.esc(o.tip) + '</div>' +
+                '<div class="coach-avoid"><strong>Piège à éviter :</strong> ' + S.esc(o.avoid) + '</div>' +
+              '</div>' +
+              '<div class="grade-row">' +
+                '<span class="muted" style="font-size:0.76rem; font-weight:700;">Statut :</span>' +
+                '<button type="button" class="btn btn-sm' + (grade === 'mastered' ? ' btn-primary' : '') + '" data-grade-id="' + o.id + '" data-grade="mastered">Maîtrisé</button>' +
+                '<button type="button" class="btn btn-sm' + (grade === 'review' ? ' btn-ochre' : '') + '" data-grade-id="' + o.id + '" data-grade="review">À revoir</button>' +
+                '<button type="button" class="btn btn-sm' + (grade === 'hard' ? ' btn-danger' : '') + '" data-grade-id="' + o.id + '" data-grade="hard">Difficile</button>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join('');
+
+        container.querySelectorAll('button[data-grade-id]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            setGrade(btn.getAttribute('data-grade-id'), btn.getAttribute('data-grade'));
+            renderList();
+          });
+        });
+      }
+
+      function stopQuizTimer() {
+        if (state.quizTimerId) {
+          clearInterval(state.quizTimerId);
+          state.quizTimerId = null;
+        }
+      }
+
+      function updateQuizTimerDisplay() {
+        const el = document.getElementById('quiz-timer');
+        const mm = String(Math.floor(state.quizSecLeft / 60)).padStart(2, '0');
+        const ss = String(state.quizSecLeft % 60).padStart(2, '0');
+        el.textContent = mm + ':' + ss;
+        el.classList.toggle('is-low', state.quizSecLeft <= 10);
+      }
+
+      function renderQuizCard() {
+        stopQuizTimer();
+        state.quizSecLeft = 45;
+        updateQuizTimerDisplay();
+        const id = state.quizOrder[state.quizIdx % state.quizOrder.length];
+        const o = OBJECTIONS.find(function (x) { return x.id === id; }) || OBJECTIONS[0];
+        document.getElementById('quiz-progress-badge').textContent = 'Question ' + ((state.quizIdx % state.quizOrder.length) + 1) + ' / ' + state.quizOrder.length;
+        document.getElementById('quiz-cat-badge').textContent = o.cat;
+        document.getElementById('quiz-q-fr').textContent = o.qFr;
+        document.getElementById('quiz-q-ar').textContent = o.qAr;
+
+        state.quizRevealed = false;
+        document.getElementById('quiz-hidden-prompt').style.display = 'flex';
+        document.getElementById('quiz-revealed').style.display = 'none';
+
+        document.getElementById('quiz-answers-box').innerHTML =
+          '<div class="answer-box"><strong style="font-size:0.74rem; color:var(--ink-muted); display:block; margin-bottom:0.25rem;">Réponse FR</strong>' + S.esc(o.aFr) + '</div>' +
+          '<div class="answer-box is-ar ar" dir="rtl" lang="ar"><strong style="font-size:0.74rem; color:var(--ink-muted); display:block; margin-bottom:0.25rem;">الجواب بالدارجة</strong>' + S.esc(o.aAr) + '</div>';
+        document.getElementById('quiz-coach-box').innerHTML =
+          '<div class="coach-tip"><strong>Ce qu’ils vérifient :</strong> ' + S.esc(o.tip) + '</div>' +
+          '<div class="coach-avoid"><strong>Piège à éviter :</strong> ' + S.esc(o.avoid) + '</div>';
+      }
+
+      function toggleQuizMode(force) {
+        state.quizMode = typeof force === 'boolean' ? force : !state.quizMode;
+        document.getElementById('quiz-section').style.display = state.quizMode ? 'block' : 'none';
+        document.getElementById('btn-toggle-quiz').textContent = state.quizMode ? 'Fermer Mode Quiz' : 'Lancer Mode Quiz';
+        if (state.quizMode) {
+          renderQuizCard();
+          document.getElementById('quiz-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } else {
+          stopQuizTimer();
+        }
+      }
+
+      document.getElementById('btn-toggle-quiz').addEventListener('click', function () { toggleQuizMode(); });
+      document.getElementById('btn-quiz-exit').addEventListener('click', function () { toggleQuizMode(false); });
+
+      document.getElementById('btn-quiz-reveal').addEventListener('click', function () {
+        state.quizRevealed = true;
+        stopQuizTimer();
+        document.getElementById('quiz-hidden-prompt').style.display = 'none';
+        document.getElementById('quiz-revealed').style.display = 'block';
+      });
+
+      document.getElementById('btn-quiz-next').addEventListener('click', function () {
+        state.quizIdx = (state.quizIdx + 1) % state.quizOrder.length;
+        renderQuizCard();
+      });
+
+      document.getElementById('btn-quiz-shuffle').addEventListener('click', function () {
+        for (let i = state.quizOrder.length - 1; i > 0; i -= 1) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = state.quizOrder[i];
+          state.quizOrder[i] = state.quizOrder[j];
+          state.quizOrder[j] = tmp;
+        }
+        state.quizIdx = 0;
+        renderQuizCard();
+        S.showToast('Ordre mélangé');
+      });
+
+      document.getElementById('btn-quiz-timer-start').addEventListener('click', function () {
+        if (state.quizTimerId) {
+          stopQuizTimer();
+          return;
+        }
+        state.quizTimerId = setInterval(function () {
+          if (state.quizSecLeft > 0) {
+            state.quizSecLeft -= 1;
+            updateQuizTimerDisplay();
+          } else {
+            stopQuizTimer();
+            S.showToast('Temps écoulé (45s) — révélez la réponse');
+          }
+        }, 1000);
+      });
+
+      document.querySelectorAll('[data-quiz-grade]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const id = state.quizOrder[state.quizIdx % state.quizOrder.length];
+          setGrade(id, btn.getAttribute('data-quiz-grade'));
+          renderList();
+          state.quizIdx = (state.quizIdx + 1) % state.quizOrder.length;
+          renderQuizCard();
+          S.showToast('Enregistré · question suivante');
+        });
+      });
+
+      document.getElementById('qa-search').addEventListener('input', function (e) {
+        state.search = e.target.value;
+        renderList();
+      });
+
+      document.querySelectorAll('[data-qa-lang]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('[data-qa-lang]').forEach(function (b) { b.classList.remove('is-active'); });
+          btn.classList.add('is-active');
+          state.lang = btn.getAttribute('data-qa-lang');
+          renderList();
+        });
+      });
+
+      document.getElementById('btn-reset-scores').addEventListener('click', function () {
+        if (!window.confirm('Effacer tous vos scores de préparation Q&A ?')) return;
+        S.saveQaProgress({});
+        updateScores();
+        renderList();
+        S.showToast('Scores réinitialisés');
+      });
+
+      updateScores();
+      renderCats();
+      renderList();
+    })();
+  </script>
+</body>
+</html>
