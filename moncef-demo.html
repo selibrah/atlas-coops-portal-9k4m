@@ -425,7 +425,7 @@
               <div class="wa-avatar" id="wa-avatar">A</div>
               <div style="min-width:0;">
                 <div class="wa-name" id="wa-coop-name">Argan Souss</div>
-                <div class="wa-sub" id="wa-bot-status">Moncef IA actif · Darija / FR / EN</div>
+                <div class="wa-sub" id="wa-bot-status">Assistant Moncef actif · Darija / FR / EN</div>
               </div>
             </div>
             <span class="badge" style="background:rgba(255,255,255,0.16); color:#fff; border-color:rgba(255,255,255,0.28); font-size:0.68rem;">DÉMO</span>
@@ -433,7 +433,7 @@
 
           <div class="wa-takeover-banner" id="wa-takeover-banner">
             <span>Reprise humaine active</span>
-            <button type="button" class="btn btn-sm" id="btn-banner-resume" style="min-height:32px; padding:0.15rem 0.55rem;">Réactiver IA</button>
+            <button type="button" class="btn btn-sm" id="btn-banner-resume" style="min-height:32px; padding:0.15rem 0.55rem;">Reprendre l’assistant</button>
           </div>
 
           <div class="wa-chat-log" id="wa-chat-log" aria-live="polite"></div>
@@ -477,12 +477,12 @@
         <div class="panel stack-sm">
           <div style="display:flex; align-items:center; justify-content:space-between; gap:0.4rem;">
             <strong style="font-size:0.95rem;">Ton &amp; Personnalité de l’Assistant</strong>
-            <span class="badge badge-atlas" id="active-persona-badge">Warm Moroccan Darija</span>
+            <span class="badge badge-atlas" id="active-persona-badge">Darija marocaine chaleureuse</span>
           </div>
           <div class="persona-grid" id="persona-tabs">
-            <button type="button" class="persona-btn" data-persona="classic">Classic Pro<span>Formel, structuré</span></button>
-            <button type="button" class="persona-btn is-active" data-persona="warm_darija">Warm Darija<span>Chaleureux, terroir</span></button>
-            <button type="button" class="persona-btn" data-persona="witty">Witty / Vif<span>Humain, mémorable</span></button>
+            <button type="button" class="persona-btn" data-persona="classic">Classique Pro<span>Formel, structuré</span></button>
+            <button type="button" class="persona-btn is-active" data-persona="warm_darija">Darija chaleureuse<span>Chaleureux, terroir</span></button>
+            <button type="button" class="persona-btn" data-persona="witty">Chaleureux &amp; Mémorable<span>Humain, mémorable</span></button>
             <button type="button" class="persona-btn" data-persona="custom">Ton sur mesure<span>Libre (1 200 car.)</span></button>
           </div>
           <div id="custom-prompt-wrap" style="display:none;" class="field">
@@ -509,8 +509,8 @@
             <strong style="font-size:1rem;">Contrôle Équipe &amp; Reprise Humaine</strong>
             <span class="badge badge-cobalt"><span class="sse-dot" aria-hidden="true"></span>En direct · <span class="num" id="dash-latency">~4.0s</span></span>
           </div>
-          <p class="muted" style="margin:0; font-size:0.84rem;" id="takeover-desc">Bot IA actif — basculez en mode humain en 1 clic.</p>
-          <button type="button" class="btn btn-ochre btn-lg" id="btn-human-takeover" style="width:100%;">✋ Prendre la main (Mute IA)</button>
+          <p class="muted" style="margin:0; font-size:0.84rem;" id="takeover-desc">Assistant actif — basculez en mode humain en 1 clic.</p>
+          <button type="button" class="btn btn-ochre btn-lg" id="btn-human-takeover" style="width:100%;">✋ Prendre la main (Mettre en pause)</button>
           <div style="font-size:0.78rem; font-family:var(--font-mono); background:#f1f5f9; border:1px solid var(--cobalt-border); border-radius:8px; padding:0.55rem 0.65rem; color:#133452;">
             Activité : <span id="dash-trace">En attente d’une interaction</span>
           </div>
@@ -667,10 +667,10 @@
       };
 
       const PERSONA_LABELS = {
-        classic: 'Classic Pro',
-        warm_darija: 'Warm Moroccan Darija',
-        witty: 'Witty / Memorable',
-        custom: 'Custom Prompt'
+        classic: 'Classique Pro',
+        warm_darija: 'Darija marocaine chaleureuse',
+        witty: 'Chaleureux & Mémorable',
+        custom: 'Ton sur mesure'
       };
 
       const state = {
@@ -760,7 +760,7 @@
             : state.persona === 'witty'
               ? 'Salam ! Excellent choix chez ' + sc.name + '. Best-seller : ' + sc.baseFacts.product + '. On prépare combien ?'
               : 'Ahlan wa sahlan! Marhba f ' + sc.name + '. ' + sc.baseFacts.product + ' kayn daba. ' + sc.baseFacts.delivery + '. Chhal bghiti?') + customNote,
-          trace: 'Ton personnalisé · ' + state.persona,
+          trace: 'Ton personnalisé · ' + (PERSONA_LABELS[state.persona] || state.persona),
           latency: '~4.0s'
         };
       }
@@ -814,18 +814,18 @@
         banner.classList.toggle('is-active', state.humanTakeover);
         btnQuickTake.classList.toggle('is-paused', state.humanTakeover);
         if (state.humanTakeover) {
-          btnQuickTake.textContent = '🤖 Réactiver IA';
-          btnTake.textContent = '🤖 Réactiver Moncef IA';
+          btnQuickTake.textContent = '🤖 Reprendre l’assistant';
+          btnTake.textContent = '🤖 Reprendre l’assistant';
           btnTake.className = 'btn btn-primary btn-lg';
-          desc.textContent = 'Mode humain actif : vos messages partent directement sans IA.';
-          botStatus.textContent = 'Humain actif (IA en pause)';
+          desc.textContent = 'Mode humain actif : vos messages partent directement en votre nom.';
+          botStatus.textContent = 'Humain actif (assistant en pause)';
           input.placeholder = 'Répondre en tant qu’équipe…';
         } else {
           btnQuickTake.textContent = '✋ Prendre la main';
-          btnTake.textContent = '✋ Prendre la main (Mute IA)';
+          btnTake.textContent = '✋ Prendre la main (Mettre en pause)';
           btnTake.className = 'btn btn-ochre btn-lg';
-          desc.textContent = 'Bot IA actif — basculez en mode humain en 1 clic.';
-          botStatus.textContent = 'Moncef IA · ' + PERSONA_LABELS[state.persona];
+          desc.textContent = 'Assistant actif — basculez en mode humain en 1 clic.';
+          botStatus.textContent = 'Assistant Moncef · ' + (PERSONA_LABELS[state.persona] || state.persona);
           input.placeholder = 'Tapez un message test…';
         }
 
@@ -858,7 +858,7 @@
       function handleIncoming(kind, userText, isVoice) {
         if (state.humanTakeover) {
           pushMsg({ role: 'human', text: userText });
-          document.getElementById('dash-trace').textContent = 'Message humain direct (IA en pause).';
+          document.getElementById('dash-trace').textContent = 'Message humain direct (assistant en pause).';
           document.getElementById('dash-latency').textContent = 'humain';
           return;
         }
@@ -925,7 +925,7 @@
       function toggleTakeover() {
         state.humanTakeover = !state.humanTakeover;
         renderDashboard();
-        S.showToast(state.humanTakeover ? 'Humain actif — Moncef IA en pause' : 'Moncef IA réactivé ✓');
+        S.showToast(state.humanTakeover ? 'Humain actif — assistant en pause' : 'Assistant réactivé ✓');
       }
 
       document.querySelectorAll('[data-subtab]').forEach(function (btn) {
@@ -952,13 +952,14 @@
           document.querySelectorAll('#persona-tabs button').forEach(function (b) { b.classList.remove('is-active'); });
           btn.classList.add('is-active');
           state.persona = btn.getAttribute('data-persona');
-          document.getElementById('active-persona-badge').textContent = PERSONA_LABELS[state.persona];
+          const personaLabel = PERSONA_LABELS[state.persona] || state.persona;
+          document.getElementById('active-persona-badge').textContent = personaLabel;
           document.getElementById('custom-prompt-wrap').style.display = state.persona === 'custom' ? 'flex' : 'none';
           const preview = applyPersonaReply('darija', SCENARIOS[state.coop].darijaQ);
-          pushMsg({ role: 'out', text: preview.text, trace: 'Ton personnalisé · ' + state.persona });
-          document.getElementById('dash-trace').textContent = 'Ton : ' + PERSONA_LABELS[state.persona];
+          pushMsg({ role: 'out', text: preview.text, trace: 'Ton personnalisé · ' + personaLabel });
+          document.getElementById('dash-trace').textContent = 'Ton : ' + personaLabel;
           renderDashboard();
-          S.showToast('Ton : ' + PERSONA_LABELS[state.persona]);
+          S.showToast('Ton : ' + personaLabel);
         });
       });
 

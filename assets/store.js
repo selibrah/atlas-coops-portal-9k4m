@@ -101,9 +101,9 @@
 		},
 		{
 			id: "portal-comms",
-			name: "Portal & Comms Agent",
-			name_fr: "Agent Portail Client & Communications",
-			name_ar: "وكيل البوابة والتواصل",
+			name: "Portal & Comms Desk",
+			name_fr: "Pôle Portail Client & Communications",
+			name_ar: "قسم البوابة والتواصل",
 			badge: "Portail · Suivi Client",
 			focus:
 				"Met à jour votre Portail Client mobile + 4 outils interactifs, réceptionne les informations et fichiers envoyés via « Envoyer », et coordonne les communications validées.",
@@ -752,7 +752,7 @@
 					'">Copier</button>' +
 					'<button type="button" class="btn btn-sm" data-atlas-dl-tk="' +
 					esc(t.id) +
-					'">JSON</button>' +
+					'">Télécharger le récapitulatif</button>' +
 					'<button type="button" class="btn btn-sm btn-ghost text-danger" data-atlas-del-tk="' +
 					esc(t.id) +
 					'">Supprimer</button>' +
@@ -1097,7 +1097,7 @@
 			'<input type="tel" id="atlas-send-desk-wa" placeholder="Ex. 2126XXXXXXXX" />' +
 			"</div>" +
 			"</div>" +
-			'<button type="button" class="btn btn-sm" id="atlas-btn-export-json">Télécharger brouillon JSON</button>' +
+			'<button type="button" class="btn btn-sm" id="atlas-btn-export-json">Télécharger le récapitulatif</button>' +
 			"</div>" +
 			"</details>" +
 			'<details class="clean-details" id="atlas-send-history-details">' +
@@ -1240,12 +1240,12 @@
 		document
 			.getElementById("atlas-btn-export-json")
 			.addEventListener("click", function () {
-				const payload = collectSendPayload("JSON");
+				const payload = collectSendPayload("Récapitulatif");
 				downloadJson(
 					"atlas-ticket-" + payload.ticket.id + ".json",
 					payload.ticket,
 				);
-				showToast("Brouillon JSON téléchargé");
+				showToast("Récapitulatif téléchargé");
 			});
 
 		document
