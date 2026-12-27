@@ -297,18 +297,18 @@
           cat: 'Budget',
           qFr: 'Notre budget annuel est déjà voté. Combien demandez-vous à l’institution ?',
           qAr: 'الميزانية ديال هاد العام مصادق عليها. شحال كتطلبو من المؤسسة؟',
-          aFr: 'Zéro dirham de budget public. Nous offrons l’installation clé-en-main et un pilote gratuit de 14 jours pour une cohorte volontaire. L’institution apporte son parrainage moral et récupère un rapport d’impact digital co-brandé.',
-          aAr: 'زيرو درهم من ميزانية المؤسسة! كنوفرو التركيب وتجربة 14 يوم فابور، والمؤسسة كتربح تقرير أثر رقمي مشترك.',
+          aFr: 'Aucun budget public n’est requis. Nous prenons en charge la mise en place et un pilote offert de 14 jours pour une cohorte volontaire. L’institution apporte son parrainage moral et reçoit un rapport d’impact digital co-brandé.',
+          aAr: 'ما كنطلبو حتى ميزانية من المؤسسة! كنوفرو التركيب وتجربة 14 يوم مجانية، والمؤسسة كتربح تقرير أثر رقمي مشترك.',
           tip: 'Élimine la friction de marché public dès le premier RDV.'
         },
         {
           id: 'qa-03',
-          cat: 'Terrain 4G',
+          cat: 'Continuité',
           qFr: 'Que se passe-t-il en cas de coupure d’électricité ou de Wi-Fi dans une coopérative rurale ?',
           qAr: 'وإلى تقطع الضو أو الويفي فشي منطقة قروية، واش غادي يحبس النظام؟',
-          aFr: 'Notre architecture « Pocket Server » (Samsung Galaxy S20 FE sous Termux ARM64, ~65–85 MB RAM) intègre une batterie UPS, la bascule automatique vers SIM 4G et cloudflared. En cas de coupure locale, le service continue.',
-          aAr: 'نظام Pocket Server (Samsung S20 FE، أقل من 85 MB RAM) فيه باتري UPS وكيبدل تلقائياً لـ 4G إلا تقطع الويفي.',
-          tip: 'Rassure sur la réalité terrain hors Casablanca/Rabat.'
+          aFr: 'La continuité de service est pensée pour les réalités du terrain : notre équipe assure la surveillance active, la sauvegarde régulière des échanges et un basculement simple vers le suivi humain sur WhatsApp en cas d’imprévu réseau ou électrique. Aucune commande n’est perdue.',
+          aAr: 'الاستمرارية مهيّأة للواقع ديال الميدان: فريقنا كيراقب الخدمة يومياً مع نسخ احتياطية منتظمة، وفحالة انقطاع الشبكة أو الضو كيقدر الفريق يكمل المتابعة مباشرة فـ WhatsApp بلا ما تضيع حتى طلبية.',
+          tip: 'Rassure sur la continuité opérationnelle hors Casablanca/Rabat.'
         },
         {
           id: 'qa-04',
@@ -324,8 +324,8 @@
           cat: 'Darija',
           qFr: 'Est-ce que l’IA comprend vraiment la Darija marocaine et les notes vocales avec accent régional ?',
           qAr: 'واش الذكاء الاصطناعي كيفهم بصح الدارجة والفوكالات؟',
-          aFr: 'Oui : Pocket AI (Gemini 4 Hydrogen, ~4–7s) comprend la Darija (arabe & Arabizi), le Français et l’Anglais — texte & vocaux. En cas de doute ou commande complexe, il déclenche l’escalade humaine.',
-          aAr: 'إيه، Gemini 4 Hydrogen كيفهم الدارجة بالعربية ولا بالفرونصي، والفرنسية والإنجليزية — كتابة وفوكالات، وكيحوّل الطلب المعقد للإنسان.',
+          aFr: 'Oui : Moncef comprend la Darija (arabe & Arabizi), le Français et l’Anglais — à l’écrit comme en notes vocales. Il s’adapte au ton de chaque coopérative et, en cas de doute ou de commande complexe, il passe immédiatement la main à l’équipe.',
+          aAr: 'إيه، منصف كيفهم الدارجة بالعربية ولا بالحروف اللاتينية، والفرنسية والإنجليزية — كتابة وفوكالات. وفحالة شي سؤال صعيب ولا طلبية كبيرة كيحوّلها مباشرة للفريق البشري.',
           tip: 'Souligner toujours le filet de sécurité humain.'
         },
         {
@@ -360,8 +360,8 @@
           cat: 'Scale',
           qFr: 'Passer à 50 ou 100+ filières différentes va-t-il tout casser ?',
           qAr: 'واش إلا دزنا لـ 50 ولا 100 تعاونية غادي يتحمل النظام؟',
-          aFr: 'Architecture multi-persona isolée par boutique : chaque coopérative a sa base SQLite, son catalogue, ses horaires et son persona (`bot-persona.ts`). Clonage d’une démo de 5 produits en 3 minutes (`clone_demo.mjs`).',
-          aAr: 'كل تعاونية عندها قاعدة بيانات وكاطالوغ وشخصية مستقلة. وكنوجدو ديمو ديال 5 منتجات فـ 3 دقائق.',
+          aFr: 'Chaque coopérative dispose d’un espace strictement isolé et personnalisé : son catalogue, ses prix, ses horaires, ses zones de livraison et son ton de voix. L’ouverture d’une nouvelle coopérative pilote est rapide et progressive, sans perturber les autres.',
+          aAr: 'كل تعاونية عندها فضاء مستقل ومفصل على مقاسها: الكاطالوغ ديالها، الأثمنة، الأوقات، مناطق التوصيل وطريقة التواصل. وبذلك نقدر نزيدو تعاونيات جداد بسهولة وبشكل تدريجي.',
           tip: 'Défendre le déploiement progressif par vagues.'
         },
         {
@@ -369,8 +369,8 @@
           cat: 'Support',
           qFr: 'Qui gère le support et que se passe-t-il si le bot ne répond plus un week-end ?',
           qAr: 'شكون كيتكلف بالدعم التقني وإلى وقع مشكل فويكاند؟',
-          aFr: 'La Chambre n’assure aucun support technique : notre équipe pilote la surveillance. Sauvegardes quotidiennes automatisées (`jazolino.db`, session WhatsApp) + bouton Bot Mute 1 clic.',
-          aAr: 'الغرفة ما عندها حتى عبء تقني: فريقنا كيتكلف، مع نسخ احتياطية يومية وتوقيف البوت بكليكة وحدة.',
+          aFr: 'La Chambre n’assure aucun support technique : notre équipe accompagne les coopératives au quotidien, veille au bon fonctionnement et réalise des sauvegardes régulières. À tout moment, la responsable peut reprendre la main en 1 clic.',
+          aAr: 'الغرفة ما عندها حتى عبء تقني: فريقنا كيواكب التعاونيات يومياً مع مراقبة مستمرة ونسخ احتياطية منتظمة، والمسؤولة كتقدر تاخذ الكلمة بكليكة وحدة.',
           tip: 'Ne pas promettre de SLA 15 min non financé.'
         },
         {
@@ -378,8 +378,8 @@
           cat: 'Preuve',
           qFr: 'Votre solution Moncef tourne-t-elle vraiment en production ou est-ce une maquette ?',
           qAr: 'واش هاد منصف خدام بصح ولا غير ماكيت؟',
-          aFr: 'Déjà en production réelle pour Jazolino Do Brazil à Casablanca (`@jazolino_do_brazil`) : Node 22 + Baileys v7 + SQLite WAL sur Samsung S20 FE avec sauvegardes quotidiennes actives.',
-          aAr: 'خدام فعلاً فالميدان مع Jazolino Do Brazil فكازا على Samsung S20 FE مع نسخ احتياطية يومية.',
+          aFr: 'Oui, Moncef est déjà en production réelle au Maroc auprès de Jazolino Do Brazil à Casablanca, où il traite les échanges clients au quotidien sur WhatsApp avec suivi et accompagnement continus.',
+          aAr: 'إيه، منصف خدام فعلاً فالميدان فالمغرب مع Jazolino Do Brazil فكازا، كيتكلف بتواصل الزبناء اليومي فـ WhatsApp مع مواكبة ومراقبة مستمرة.',
           tip: 'Citer uniquement la vraie référence vérifiée.'
         },
         {
@@ -387,17 +387,17 @@
           cat: 'Sécurité',
           qFr: 'Et si l’IA invente un prix faux ou répond n’importe quoi à un client ?',
           qAr: 'وإلى الذكاء الاصطناعي اخترع شي ثمن غالط؟',
-          aFr: 'Trois verrous : (1) Layer-0 déterministe (0 token) verrouille prix, horaires et livraison hors de l’IA ; (2) persona validé par la coopérative ; (3) Dashboard équipe avec reprise humaine 1 clic.',
-          aAr: '3 حواجز: طبقة Layer-0 كتقفل الأثمنة والأوقات، شخصية مصادق عليها، وتحكم بشري بكليكة وحدة.',
-          tip: 'Ne jamais dire « 0 % erreur », montrer l’architecture.'
+          aFr: 'Trois garanties concrètes : (1) les prix, horaires et frais de livraison sont strictement verrouillés selon vos règles validées ; (2) le ton et les réponses sont personnalisés pour votre coopérative ; (3) l’équipe garde un tableau de suivi avec reprise humaine en 1 clic.',
+          aAr: '3 ضمانات واضحة: (1) الأثمنة والأوقات ومصاريف التوصيل مضبوطة على القواعد المصادق عليها؛ (2) طريقة التواصل مفصلة على قياس التعاونية؛ (3) لوحة متابعة كتعطي للفريق التحكم البشري بكليكة وحدة.',
+          tip: 'Ne jamais dire « 0 % erreur », montrer les garde-fous et le contrôle humain.'
         },
         {
           id: 'qa-13',
           cat: 'Budget',
           qFr: 'Que se passe-t-il après les 14 jours gratuits pour les petites coopératives ?',
           qAr: 'من بعد 14 يوم، كيفاش نحميو التعاونيات الصغار من اشتراك غالي؟',
-          aFr: 'Aucune reconduction forcée : la coopérative choisit librement d’arrêter ou continuer. L’infrastructure Pocket S20 FE garde les coûts techniques très bas.',
-          aAr: 'ما كاين حتى تجديد إجباري: التعاونية كتختار بحرية، والسيرفر Pocket كيخلي التكلفة منخفضة بزاف.',
+          aFr: 'Aucune reconduction forcée : après le pilote de 14 jours, la coopérative choisit librement d’arrêter ou de continuer. Les formules sont simples, transparentes et adaptées à la taille des coopératives, sans engagement long.',
+          aAr: 'ما كاين حتى تجديد إجباري: من بعد 14 يوم التعاونية كتختار بحرية توقف ولا تكمل، وبصيغ واضحة ومناسبة لحجم التعاونيات بلا التزام طويل.',
           tip: 'Rester transparent sur la validation tarifaire post-pilote.'
         },
         {
@@ -405,8 +405,8 @@
           cat: 'Logistique',
           qFr: 'Qui gère la livraison et le paiement à la livraison (COD) ?',
           qAr: 'شكون كيتكلف بالتوصيل والخلاص عند الاستلام (COD)؟',
-          aFr: 'Moncef s’adapte au circuit logistique existant : frais par zone, fiche commande claire, vue livreur mobile (`RolePortalView`) et suivi cash dans le tableau dirigeant protégé par PIN 4 chiffres.',
-          aAr: 'منصف كيتكيف مع طريقة التوصيل ديال التعاونية، كيعطي رابط مبسط للموزع، ومتابعة المداخيل محمية بكود PIN.',
+          aFr: 'Moncef s’intègre à votre organisation de livraison existante : frais calculés par zone, fiche commande claire prête à expédier, suivi simplifié pour la livraison et visibilité claire sur les règlements dans l’espace dirigeant sécurisé.',
+          aAr: 'منصف كيتكيف مع طريقة التوصيل الحالية ديال التعاونية: مصاريف حسب المنطقة، بطاقة طلبية واضحة، تتبع مبسط للتوصيل، ورؤية واضحة للمداخيل ففضاء خاص ومؤمن.',
           tip: 'Va jusqu’au terrain sans imposer de flotte externe.'
         }
       ];

@@ -413,7 +413,7 @@
         Tableau Équipe
         <span class="subtab-dot" id="team-alert-dot" aria-hidden="true"></span>
       </button>
-      <button type="button" class="subtab-btn" role="tab" aria-selected="false" data-subtab="tech">Tech $0</button>
+      <button type="button" class="subtab-btn" role="tab" aria-selected="false" data-subtab="surmesure">Sur-Mesure &amp; Suivi</button>
     </div>
 
     <!-- TAB 1: LIVE WHATSAPP DEMO (ABOVE THE FOLD!) -->
@@ -476,14 +476,14 @@
 
         <div class="panel stack-sm">
           <div style="display:flex; align-items:center; justify-content:space-between; gap:0.4rem;">
-            <strong style="font-size:0.95rem;">Persona IA (<code class="mono">bot-persona.ts</code>)</strong>
+            <strong style="font-size:0.95rem;">Ton &amp; Personnalité de l’Assistant</strong>
             <span class="badge badge-atlas" id="active-persona-badge">Warm Moroccan Darija</span>
           </div>
           <div class="persona-grid" id="persona-tabs">
             <button type="button" class="persona-btn" data-persona="classic">Classic Pro<span>Formel, structuré</span></button>
             <button type="button" class="persona-btn is-active" data-persona="warm_darija">Warm Darija<span>Chaleureux, terroir</span></button>
             <button type="button" class="persona-btn" data-persona="witty">Witty / Vif<span>Humain, mémorable</span></button>
-            <button type="button" class="persona-btn" data-persona="custom">Custom Prompt<span>Libre (1 200 car.)</span></button>
+            <button type="button" class="persona-btn" data-persona="custom">Ton sur mesure<span>Libre (1 200 car.)</span></button>
           </div>
           <div id="custom-prompt-wrap" style="display:none;" class="field">
             <label for="custom-prompt-input">Consigne libre (<span class="num" id="custom-char-count">0</span> / <span class="num">1200</span>)</label>
@@ -507,18 +507,18 @@
         <div class="panel stack-sm">
           <div style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem; flex-wrap:wrap;">
             <strong style="font-size:1rem;">Contrôle Équipe &amp; Reprise Humaine</strong>
-            <span class="badge badge-cobalt" style="font-family:var(--font-mono);"><span class="sse-dot" aria-hidden="true"></span>SSE · <span id="dash-latency">~4.0s</span></span>
+            <span class="badge badge-cobalt"><span class="sse-dot" aria-hidden="true"></span>En direct · <span class="num" id="dash-latency">~4.0s</span></span>
           </div>
           <p class="muted" style="margin:0; font-size:0.84rem;" id="takeover-desc">Bot IA actif — basculez en mode humain en 1 clic.</p>
           <button type="button" class="btn btn-ochre btn-lg" id="btn-human-takeover" style="width:100%;">✋ Prendre la main (Mute IA)</button>
           <div style="font-size:0.78rem; font-family:var(--font-mono); background:#f1f5f9; border:1px solid var(--cobalt-border); border-radius:8px; padding:0.55rem 0.65rem; color:#133452;">
-            Trace IA : <span id="dash-trace">En attente d’une interaction</span>
+            Activité : <span id="dash-trace">En attente d’une interaction</span>
           </div>
         </div>
 
         <div class="panel stack-sm">
           <div style="display:flex; align-items:center; justify-content:space-between;">
-            <strong style="font-size:0.92rem;">Owner MAD Revenue Pulse</strong>
+            <strong style="font-size:0.92rem;">Suivi des ventes (démo)</strong>
             <span class="badge badge-ochre">Session démo simulée</span>
           </div>
           <div class="pulse-kpi-row">
@@ -535,39 +535,39 @@
       </div>
     </section>
 
-    <!-- TAB 4: TECH $0 (Specs de référence Jazolino vérifiées) -->
-    <section class="tab-panel" id="panel-tech" role="tabpanel">
+    <!-- TAB 4: SUR-MESURE & SUIVI -->
+    <section class="tab-panel" id="panel-surmesure" role="tabpanel">
       <div class="grid-3">
         <article class="arch-card">
-          <span class="badge badge-cobalt">Hardware Pocket</span>
-          <h3>Samsung Galaxy S20 FE (« SFE »)</h3>
+          <span class="badge badge-cobalt">En continu · 24/7</span>
+          <h3>Assistant WhatsApp 24/7 éprouvé</h3>
           <ul class="arch-list">
-            <li>Production réelle : <strong>Jazolino Do Brazil</strong> (Rue Al Araar, Casablanca · <span class="mono">@jazolino_do_brazil</span>).</li>
-            <li>Empreinte : <strong class="num">~65–85 MB RAM</strong> sous <strong>bare-Termux ARM64</strong> (Node <span class="num">22</span> + Baileys <span class="num">v7</span> + SQLite WAL + Mobile POS/Admin).</li>
-            <li><strong>Batterie UPS</strong> + bascule <strong>SIM 4G</strong> + tunnel <code class="mono">cloudflared</code>.</li>
-            <li>Sauvegardes quotidiennes (<code class="mono">jazolino.db</code>, <code class="mono">whatsapp-auth/</code>).</li>
+            <li>Solution déjà active en production réelle à Casablanca (<strong>Jazolino Do Brazil</strong>).</li>
+            <li>Comprend naturellement la <strong>Darija (arabe &amp; Arabizi), le Français et l’Anglais</strong>, à l’écrit comme en note vocale.</li>
+            <li>Aucune nouvelle application à apprendre : vos clients et votre équipe restent sur <strong>WhatsApp</strong>.</li>
+            <li>Fiabilité et continuité de service suivies au quotidien avec sauvegardes régulières.</li>
           </ul>
         </article>
 
         <article class="arch-card" style="border-top-color:var(--atlas);">
-          <span class="badge badge-atlas">Pocket AI · $0.00 Bridge</span>
-          <h3>Gemini 4 Hydrogen &amp; Layer-0</h3>
+          <span class="badge badge-atlas">Sur-Mesure</span>
+          <h3>Personnalisation 100% Sur-Mesure</h3>
           <ul class="arch-list">
-            <li><strong>Layer-0 (<span class="num">0</span> token) :</strong> prix, horaires, frais par zone et statuts verrouillés hors IA.</li>
-            <li><strong>Gemini 4 Hydrogen (<span class="num">~4–7s</span>) :</strong> Darija (arabe &amp; Arabizi), FR et EN — texte &amp; notes vocales.</li>
-            <li><strong>Gemini 4 Neon Vision :</strong> lecture photo de stock/vitrine avec confirmation diff 1 clic.</li>
-            <li>Mémoire client longue durée (<code class="mono">customer-memory.ts</code>) + <code class="mono">bot-persona.ts</code>.</li>
+            <li>Ton de voix et accueil adaptés à l’identité de chaque coopérative (classique, chaleureux, terroir ou consignes libres).</li>
+            <li>Catalogue, prix, horaires et frais de livraison par zone <strong>strictement encadrés</strong> pour éviter toute erreur.</li>
+            <li>Mémoire des préférences clients et mise à jour simple du stock par photo ou message.</li>
+            <li>Espace dédié et isolé pour chaque coopérative : vos données ne sont jamais mélangées.</li>
           </ul>
         </article>
 
         <article class="arch-card" style="border-top-color:var(--ochre-bright);">
-          <span class="badge badge-ochre">Démo 3 min</span>
-          <h3>3-Minute Demo Cloner</h3>
+          <span class="badge badge-ochre">Accompagnement</span>
+          <h3>Accompagnement &amp; Relation Client</h3>
           <ul class="arch-list">
-            <li>Clonage rapide automatisé à partir d’un modèle unique.</li>
-            <li><strong>0:00</strong> — 5 produits phares + prix + zone livraison.</li>
-            <li><strong>1:30</strong> — Choix persona (Classic, Darija chaleureuse, Custom <span class="num">1 200</span> car.).</li>
-            <li><strong>3:00</strong> — Démo WhatsApp live + vue <code class="mono">RolePortalView</code> &amp; PIN Owner <span class="num">4</span> chiffres.</li>
+            <li>Mise en route rapide sur vos produits phares, vos tarifs et vos zones de livraison sans bloquer l’équipe.</li>
+            <li><strong>Reprise humaine en 1 clic</strong> depuis le Tableau Équipe pour les commandes importantes ou B2B.</li>
+            <li>Visibilité claire sur les commandes, les demandes en attente et le suivi des livraisons.</li>
+            <li>Accompagnement continu et bilan d’usage régulier tout au long du pilote.</li>
           </ul>
         </article>
       </div>
@@ -577,7 +577,7 @@
   <footer class="site-footer no-print">
     <div class="site-footer-inner">
       <span><a href="./collab-onepager.html">Étape suivante : Fiche PDF (1 Page A4) ›</a></span>
-      <span class="muted">Chat simulé localement · Specs Jazolino vérifiées</span>
+      <span class="muted">Chat de démonstration · Données d’exemple</span>
     </div>
   </footer>
 
@@ -703,7 +703,7 @@
               : state.persona === 'witty'
                 ? 'Ah, une vraie commande de pro ! Je passe la main à la présidente tout de suite sur le Tableau Équipe pour le tarif gros.'
                 : 'Marhba bik ! Talab B2B bhal hada khassou tarif gros khass. Hani seft alerte l ra2issa f Tableau Équipe bach t-tawasel m3ak daba !') + customNote,
-            trace: 'Escalade needsHuman=true · ~3.9s',
+            trace: 'Relais équipe activé · ~3.9s',
             latency: '~3.9s',
             escalate: true
           };
@@ -716,7 +716,7 @@
               : state.persona === 'witty'
                 ? 'Réservé avant rupture ! 🎯\n• ' + sc.sampleOrderDesc + '\n• Total démo : ' + sc.sampleOrderTotal + ' DH (COD).'
                 : 'Bssa7a w ra7a ! ✨ Sjelt lik (simulation) :\n• ' + sc.sampleOrderDesc + '\n• Total : ' + sc.sampleOrderTotal + ' DH (khlass f tawsil).') + customNote,
-            trace: 'Layer-0 prix verrouillés · +' + sc.sampleOrderTotal + ' DH',
+            trace: 'Tarifs & conditions vérifiés · +' + sc.sampleOrderTotal + ' DH',
             latency: '~4.1s',
             orderAmount: sc.sampleOrderTotal
           };
@@ -729,7 +729,7 @@
               : state.persona === 'witty'
                 ? 'Good news: yes, we deliver ' + sc.baseFacts.product + ' straight to your door!'
                 : 'Marhba / Welcome! Oui, disponible daba : ' + sc.baseFacts.product + '. ' + sc.baseFacts.delivery + '.') + customNote,
-            trace: 'Gemini 4 Hydrogen · Auto-langue FR/EN',
+            trace: 'Auto-langue FR/EN · Instantané',
             latency: '~4.3s'
           };
         }
@@ -741,7 +741,7 @@
               : state.persona === 'witty'
                 ? 'Vocal reçu 5/5 ! J’ai repéré : ' + sc.baseFacts.product + '. Je vous le mets de côté ?'
                 : 'Sm3t l-vocal dyalk mzyan! 🎤 Kayn daba : ' + sc.baseFacts.product + '. ' + sc.baseFacts.delivery + '. N-confirmi lik?') + customNote,
-            trace: 'Audio Darija · Gemini 4 Hydrogen (~5.2s)',
+            trace: 'Vocal Darija compris · Instantané',
             latency: '~5.2s'
           };
         }
@@ -749,8 +749,8 @@
         const lower = (userText || '').toLowerCase();
         if (lower.includes('horaire') || lower.includes('m7loul') || lower.includes('ouvert')) {
           return {
-            text: 'Horaires simulés : Lundi–Samedi 09h00–19h00 (Layer-0 déterministe, 0 token).',
-            trace: 'Layer-0 Rule · 0 token · ~0.1s',
+            text: 'Horaires d’exemple : Lundi–Samedi 09h00–19h00 (informations validées).',
+            trace: 'Horaires vérifiés · Instantané',
             latency: '~0.1s'
           };
         }
@@ -760,7 +760,7 @@
             : state.persona === 'witty'
               ? 'Salam ! Excellent choix chez ' + sc.name + '. Best-seller : ' + sc.baseFacts.product + '. On prépare combien ?'
               : 'Ahlan wa sahlan! Marhba f ' + sc.name + '. ' + sc.baseFacts.product + ' kayn daba. ' + sc.baseFacts.delivery + '. Chhal bghiti?') + customNote,
-          trace: 'Gemini 4 Hydrogen · ' + state.persona,
+          trace: 'Ton personnalisé · ' + state.persona,
           latency: '~4.0s'
         };
       }
@@ -881,7 +881,7 @@
           state.pulseEscalations += 1;
           state.threads.unshift({
             title: SCENARIOS[state.coop].name + ' · Escalade B2B',
-            badge: 'needsHuman',
+            badge: 'Relais équipe',
             detail: 'Devis gros demandé — reprise humaine conseillée.',
             escalate: true
           });
@@ -955,10 +955,10 @@
           document.getElementById('active-persona-badge').textContent = PERSONA_LABELS[state.persona];
           document.getElementById('custom-prompt-wrap').style.display = state.persona === 'custom' ? 'flex' : 'none';
           const preview = applyPersonaReply('darija', SCENARIOS[state.coop].darijaQ);
-          pushMsg({ role: 'out', text: preview.text, trace: 'Persona → ' + state.persona });
-          document.getElementById('dash-trace').textContent = 'Persona : ' + PERSONA_LABELS[state.persona];
+          pushMsg({ role: 'out', text: preview.text, trace: 'Ton personnalisé · ' + state.persona });
+          document.getElementById('dash-trace').textContent = 'Ton : ' + PERSONA_LABELS[state.persona];
           renderDashboard();
-          S.showToast('Persona : ' + PERSONA_LABELS[state.persona]);
+          S.showToast('Ton : ' + PERSONA_LABELS[state.persona]);
         });
       });
 

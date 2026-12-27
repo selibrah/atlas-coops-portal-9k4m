@@ -323,7 +323,7 @@
               : '<p>Bonjour, je suis ' + valHtml(p, 'identityName') + ', ' + valHtml(p, 'identityRole') + ', autour de ' + valHtml(p, 'cityCcIs') + '. J’aide les coopératives locales à mieux vendre sur WhatsApp sans application complexe.</p>',
             arHtml: isLong
               ? '<p>السلام عليكم سيدي الرئيس، السادة والسيدات أعضاء ' + valHtml(p, 'targetInstitution') + '.</p>' +
-                '<p>معكم ' + valHtml(p, 'identityName') + '، ' + valHtml(p, 'identityRole') + '، خدام فالميدان فـ ' + valHtml(p, 'cityCcIs') + ' هادي ' + valHtml(p, 'yearsExperience') + '. الهدف ديالي نعاون التعاونيات يحوّلو منتوجاتهم لمبيعات بلا تعقيد تقني وبزيرو درهم من ميزانية المؤسسة.</p>'
+                '<p>معكم ' + valHtml(p, 'identityName') + '، ' + valHtml(p, 'identityRole') + '، خدام فالميدان فـ ' + valHtml(p, 'cityCcIs') + ' هادي ' + valHtml(p, 'yearsExperience') + '. الهدف ديالي نعاون التعاونيات يحوّلو منتوجاتهم لمبيعات بلا تعقيد تقني وبلا أي عبء مالي على المؤسسة.</p>'
               : '<p>السلام عليكم، معكم ' + valHtml(p, 'identityName') + '، ' + valHtml(p, 'identityRole') + ' فـ ' + valHtml(p, 'cityCcIs') + '. كنعاون التعاونيات يبيعو بسهولة عبر واتساب بلا لوجيسيال معقد.</p>',
             frTxt: isLong
               ? 'Bonjour à toute l’équipe de ' + valTxt(p, 'targetInstitution') + '.\nJe suis ' + valTxt(p, 'identityName') + ', ' + valTxt(p, 'identityRole') + ', basé(e) à ' + valTxt(p, 'cityCcIs') + ' depuis ' + valTxt(p, 'yearsExperience') + '. J’aide les coopératives à vendre simplement sur WhatsApp, sans charge budgétaire pour l’institution.'
@@ -338,16 +338,16 @@
             frHtml: isLong
               ? keyLineFr +
                 '<p>À ce jour, notre bilan vérifiable comprend ' + valHtml(p, 'projectsDelivered') + ' projets/actions livrés et ' + valHtml(p, 'coopsAccompanied') + ' coopératives ou commerces accompagnés.</p>' +
-                '<p>Gain constaté sur WhatsApp : ' + valHtml(p, 'whatsappResponseGain') + '. Notre moteur <strong>Moncef (منصف)</strong> tourne déjà en production réelle au Maroc (Jazolino Do Brazil, Casablanca, serveur Pocket Samsung S20 FE ~65–85 MB RAM).</p>'
+                '<p>Gain constaté sur WhatsApp : ' + valHtml(p, 'whatsappResponseGain') + '. Notre assistant <strong>Moncef (منصف)</strong> tourne déjà en production réelle au Maroc (Jazolino Do Brazil, Casablanca).</p>'
               : keyLineFr +
                 '<p>Concrètement : ' + valHtml(p, 'projectsDelivered') + ' réalisations, ' + valHtml(p, 'coopsAccompanied') + ' structures accompagnées, gain de ' + valHtml(p, 'whatsappResponseGain') + '. <strong>Moncef</strong> tourne déjà en production réelle (Jazolino Do Brazil, Casablanca).</p>',
             arHtml: isLong
               ? keyLineAr +
                 '<p>بالأرقام الحقيقية: أنجزنا ' + valHtml(p, 'projectsDelivered') + ' مشروع/عمل وواكبنا ' + valHtml(p, 'coopsAccompanied') + ' تعاونية/محل، بربح فالوقت والتجاوب ديال ' + valHtml(p, 'whatsappResponseGain') + '.</p>' +
-                '<p>نظام <strong>منصف (Moncef)</strong> خدام فعلاً فالمغرب (Jazolino Do Brazil، كازا) على سيرفر Pocket خفيف (65–85 MB RAM).</p>'
+                '<p>نظام <strong>منصف (Moncef)</strong> خدام فعلاً فالمغرب (Jazolino Do Brazil، كازا) وكيتكلف باستقبال وطلبات الزبناء يومياً على واتساب.</p>'
               : keyLineAr +
                 '<p>بالأرقام: ' + valHtml(p, 'projectsDelivered') + ' إنجازات، ' + valHtml(p, 'coopsAccompanied') + ' تعاونيات/محلات، وربح ' + valHtml(p, 'whatsappResponseGain') + '. نظام <strong>منصف</strong> خدام فعلاً فكازا.</p>',
-            frTxt: keyLineTxt + 'Concrètement : ' + valTxt(p, 'projectsDelivered') + ' réalisations, ' + valTxt(p, 'coopsAccompanied') + ' structures, gain de ' + valTxt(p, 'whatsappResponseGain') + '. Moncef tourne déjà en production à Casablanca (Jazolino Do Brazil, Samsung S20 FE ~65–85 MB RAM).',
+            frTxt: keyLineTxt + 'Concrètement : ' + valTxt(p, 'projectsDelivered') + ' réalisations, ' + valTxt(p, 'coopsAccompanied') + ' structures, gain de ' + valTxt(p, 'whatsappResponseGain') + '. Moncef tourne déjà en production à Casablanca (Jazolino Do Brazil).',
             arTxt: keyLineTxt + 'بالأرقام: ' + valTxt(p, 'projectsDelivered') + ' إنجازات، ' + valTxt(p, 'coopsAccompanied') + ' تعاونيات، ربح ' + valTxt(p, 'whatsappResponseGain') + '. منصف خدام فعلاً فالمغرب.'
           },
           {
@@ -356,17 +356,17 @@
             title: 'Solution Moncef (منصف)',
             titleAr: 'الخدمات الحالية عبر واتساب',
             frHtml: isLong
-              ? '<p><strong>1. Zéro appli à apprendre :</strong> tout se passe sur WhatsApp, 24h/24 en <strong>Darija (arabe &amp; Arabizi), FR et EN</strong>, texte &amp; vocaux (~4–7s via Pocket AI Gemini 4 Hydrogen).</p>' +
-                '<p><strong>2. Tarifs verrouillés :</strong> persona sur mesure par coopérative et couche Layer-0 déterministe anti-erreur prix/horaires.</p>' +
-                '<p><strong>3. Reprise humaine en 1 clic :</strong> la présidente garde le contrôle total et nous clonons 5 produits en <strong>3 minutes</strong>.</p>'
-              : '<p>Tout passe sur <strong>WhatsApp</strong> via <strong>Moncef</strong> : réponses 24/7 en Darija/FR/EN (texte &amp; vocal), tarifs verrouillés sans erreur, reprise humaine en 1 clic, et démo clonée en <strong>3 minutes</strong>.</p>',
+              ? '<p><strong>1. Zéro appli à apprendre :</strong> tout se passe sur WhatsApp, 24h/24 en <strong>Darija (arabe &amp; Arabizi), FR et EN</strong>, texte &amp; notes vocales.</p>' +
+                '<p><strong>2. Personnalisation &amp; tarifs stricts :</strong> ton sur mesure par coopérative, prix, horaires et zones de livraison verrouillés selon vos règles.</p>' +
+                '<p><strong>3. Reprise humaine &amp; accompagnement :</strong> la présidente garde le contrôle en 1 clic et nous préparons une démo rapide sur vos vrais produits.</p>'
+              : '<p>Tout passe sur <strong>WhatsApp</strong> via <strong>Moncef</strong> : réponses 24/7 en Darija/FR/EN (texte &amp; vocal), tarifs encadrés, reprise humaine en 1 clic et accompagnement dédié sur vos produits.</p>',
             arHtml: isLong
-              ? '<p><strong>1. بلا تطبيق جديد:</strong> كلشي فواتساب 24/24 بالدارجة والفرنسية والإنجليزية (كتابة وفوكالات 4–7 ثواني).</p>' +
-                '<p><strong>2. أثمنة مقفولة:</strong> شخصية خاصة لكل تعاونية وحماية Layer-0 باش ما يغلطش.</p>' +
-                '<p><strong>3. تحكم بشري فكليكة وحدة:</strong> الرئيسة توقف البوت وقتما بغات، ونركبو 5 منتجات فـ <strong>3 دقائق</strong>.</p>'
-              : '<p><strong>منصف</strong> مباشرة فواتساب: دارجة/FR/EN (نص وفوكال)، أثمنة مقفولة، تحكم بشري فكليكة وحدة، وديمو فـ <strong>3 دقائق</strong>.</p>',
-            frTxt: 'Moncef sur WhatsApp : Darija/FR/EN (texte et vocaux ~4–7s Pocket AI Gemini 4 Hydrogen), tarifs verrouillés (Layer-0), persona sur mesure, reprise humaine en 1 clic, démo de 5 produits en 3 min.',
-            arTxt: 'منصف فواتساب: دارجة/FR/EN نص وفوكال، أثمنة مقفولة، تحكم بشري بكليكة، وديمو 5 منتجات فـ 3 دقائق.'
+              ? '<p><strong>1. بلا تطبيق جديد:</strong> كلشي فواتساب 24/24 بالدارجة والفرنسية والإنجليزية (كتابة وفوكالات).</p>' +
+                '<p><strong>2. تخصيص وأثمنة مضبوطة:</strong> شخصية خاصة لكل تعاونية، وأثمنة وأوقات ومناطق توصيل محترمة بدقة.</p>' +
+                '<p><strong>3. تحكم بشري ومواكبة:</strong> الرئيسة توقف المساعد وقتما بغات بكليكة وحدة، وكنوجدو ديمو سريع على منتوجاتكم.</p>'
+              : '<p><strong>منصف</strong> مباشرة فواتساب: دارجة/FR/EN (نص وفوكال)، أثمنة مضبوطة، تحكم بشري بكليكة ومواكبة كاملة.</p>',
+            frTxt: 'Moncef sur WhatsApp : Darija/FR/EN (texte et vocaux), ton personnalisé par coopérative, tarifs et horaires verrouillés, reprise humaine en 1 clic et accompagnement dédié.',
+            arTxt: 'منصف فواتساب: دارجة/FR/EN نص وفوكال، تخصيص وأثمنة مضبوطة، تحكم بشري بكليكة ومواكبة مستمرة.'
           },
           {
             step: 4,
@@ -389,20 +389,20 @@
             time: isLong ? '5:15–7:00' : '2:20–3:00',
             title: 'Collab Win-Win & 3 Portes (Loi 09-08)',
             titleAr: 'شراكة رابح-رابح و3 خيارات آمنة',
-            frHtml: '<p><strong>0 DH de budget</strong> demandé à ' + valHtml(p, 'targetInstitution') + '. En échange du parrainage moral, vous recevez un pilote gratuit et un <strong>rapport d’impact co-brandé</strong>.</p>' +
+            frHtml: '<p><strong>Pilote offert sans budget public requis</strong> pour ' + valHtml(p, 'targetInstitution') + '. En échange du parrainage moral, vous bénéficiez d’un accompagnement complet et d’un <strong>rapport d’impact co-brandé</strong>.</p>' +
               '<div class="doors-mini">' +
                 '<div class="door-box"><strong>Porte A · Annuaire public</strong>Contacts pros déjà publics uniquement.</div>' +
                 '<div class="door-box"><strong>Porte B · Envoi co-signé</strong>Vous diffusez l’invitation ; inscription volontaire.</div>' +
                 '<div class="door-box"><strong>Porte C · Atelier 2h</strong>Session live sur leurs vrais produits.</div>' +
               '</div>' +
               '<p style="margin-top:0.65rem;"><em>Clôture :</em> « Quelle porte vous paraît la plus simple pour démarrer ce mois-ci ? »</p>',
-            arHtml: '<p><strong>زيرو درهم</strong> من ميزانية ' + valHtml(p, 'targetInstitution') + '. المؤسسة كتربح تجربة مجانية وتقرير أثر رقمي مشترك، مع احترام <strong>القانون 09-08 (CNDP)</strong>:</p>' +
+            arHtml: '<p><strong>تجربة مجانية بلا أي ميزانية عمومية</strong> لـ ' + valHtml(p, 'targetInstitution') + '. المؤسسة كتربح مواكبة كاملة وتقرير أثر رقمي مشترك، مع احترام <strong>القانون 09-08 (CNDP)</strong>:</p>' +
               '<p><strong>الباب أ:</strong> المعطيات المهنية العمومية.<br />' +
               '<strong>الباب ب:</strong> دعوة رسمية من المؤسسة والتعاونيات تسجل بوحدها.<br />' +
               '<strong>الباب ج:</strong> ورشة تطبيقية ديال ساعتين مع ديمو حية.</p>' +
               '<p><em>سؤال الختم:</em> « أشمن خيار أسهل ليكم باش نبداو هاد الشهر؟ »</p>',
-            frTxt: '0 DH de budget. Rapport d’impact co-brandé.\nConformité Loi 09-08 (CNDP) :\n- Porte A : annuaire public\n- Porte B : invitation co-signée\n- Porte C : atelier pilote 2h\n« Quelle porte vous paraît la plus simple ? »',
-            arTxt: 'زيرو درهم. قانون 09-08: الباب أ (معطيات عمومية)، الباب ب (دعوة رسمية)، الباب ج (ورشة 2 ساعات). « أشمن خيار أسهل؟ »'
+            frTxt: 'Pilote offert sans budget public requis. Rapport d’impact co-brandé.\nConformité Loi 09-08 (CNDP) :\n- Porte A : annuaire public\n- Porte B : invitation co-signée\n- Porte C : atelier pilote 2h\n« Quelle porte vous paraît la plus simple ? »',
+            arTxt: 'تجربة مجانية بلا ميزانية عمومية. قانون 09-08: الباب أ (معطيات عمومية)، الباب ب (دعوة رسمية)، الباب ج (ورشة 2 ساعات). « أشمن خيار أسهل؟ »'
           }
         ];
       }

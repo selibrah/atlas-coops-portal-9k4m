@@ -74,7 +74,7 @@
 			name_ar: "استراتيجي المؤسسات العمومية والتعاونيات",
 			badge: "CCIS · ODCO · INDH",
 			focus:
-				"Cadre des partenariats Gagnant-Gagnant avec les Chambres de Commerce (CCIS), CRI, ODCO et INDH : impact mesurable, budget zéro pour l’institution, conformité Loi 09-08 (CNDP), et rapport d’impact co-brandé.",
+				"Cadre des partenariats Gagnant-Gagnant avec les Chambres de Commerce (CCIS), CRI, ODCO et INDH : impact mesurable, sans budget public requis pour l’institution, conformité Loi 09-08 (CNDP), et rapport d’impact co-brandé.",
 			deliverables: [
 				"Note de partenariat 1 page (PDF export)",
 				"Matrice d’alignement CCIS / ODCO / INDH",
@@ -88,13 +88,13 @@
 			name: "Moncef Product Specialist",
 			name_fr: "Spécialiste Produit Moncef (منصف)",
 			name_ar: "خبير منتج منصف للذكاء الاصطناعي",
-			badge: "WhatsApp AI · Pocket",
+			badge: "WhatsApp IA · Sur-Mesure",
 			focus:
-				"Adapte le système réel Moncef (déployé pour Jazolino Do Brazil sur Samsung S20 FE + Pocket AI Gemini 4 Hydrogen) aux besoins des coopératives marocaines : vente 24/7 en Darija/FR/EN, persona sur mesure par coopérative, dashboard support équipe.",
+				"Adapte l’assistant WhatsApp Moncef (éprouvé en production à Casablanca) aux besoins des coopératives marocaines : vente et accueil 24/7 en Darija, Français et Anglais (texte et vocaux), ton personnalisé par coopérative, reprise humaine en 1 clic et suivi clair des commandes.",
 			deliverables: [
 				"Fiche produit & démo interactive Moncef pour coopératives",
-				"Clonage démo catalogue coopérative en 3 minutes",
-				"Architecture zéro-coût API + autonomie batterie/4G",
+				"Mise en place rapide d’un catalogue pilote sur vos produits",
+				"Accompagnement complet, continuité de service et suivi dédié",
 			],
 			toolHref: "./moncef-demo.html",
 			toolLabel: "Ouvrir Démo Moncef",
@@ -104,13 +104,13 @@
 			name: "Portal & Comms Agent",
 			name_fr: "Agent Portail Client & Communications",
 			name_ar: "وكيل البوابة والتواصل",
-			badge: "Portal · Email Ops",
+			badge: "Portail · Suivi Client",
 			focus:
-				"Héberge et met à jour le Portail Client mobile-friendly + 4 outils HTML interactifs, réceptionne les tâches/fichiers envoyés via « Send to Company », et pilote les envois emails validés.",
+				"Met à jour votre Portail Client mobile + 4 outils interactifs, réceptionne les informations et fichiers envoyés via « Envoyer », et coordonne les communications validées.",
 			deliverables: [
-				"Portail Web hébergé HTTPS mobile-friendly",
-				"Boîte de réception Send to Company (briefs, chiffres, PDFs)",
-				"Envois test & campagnes institutionnelles validées",
+				"Portail Client accessible sur mobile et ordinateur",
+				"Boîte de réception directe (briefs, chiffres, documents)",
+				"Envois test & communications institutionnelles validées",
 			],
 			toolHref: "./collab-onepager.html",
 			toolLabel: "Ouvrir One-Pager PDF",
