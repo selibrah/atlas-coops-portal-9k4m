@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Mon Pitch (3 min) — Atlas Coops &amp; Moncef Desk</title>
-  <meta name="description" content="Cartes de lecture Pitch live en 5 actes (3 min / 7 min, FR & Darija) avec chrono et édition rapide en 1 clic." />
+  <title>Mon Pitch (4 Axes) — Atlas Coops &amp; Moncef Desk</title>
+  <meta name="description" content="Parcours Directeur CCIS Errachidia en 4 axes (3 min / 7 min, FR & Darija), chrono en direct et grille Pilote & Abonnements indicative." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Newsreader:opsz,wght@6..72,600;6..72,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -201,6 +201,111 @@
       color: var(--atlas-deep);
       margin-bottom: 0.18rem;
     }
+    .pricing-section {
+      margin-top: 1.15rem;
+      background: var(--surface);
+      border: 1.5px solid var(--atlas-border);
+      border-top: 4px solid var(--atlas-deep);
+      border-radius: 16px;
+      padding: 1rem 1.05rem;
+      scroll-margin-top: 76px;
+    }
+    .pricing-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.85rem;
+    }
+    .pricing-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.24rem;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+    .pricing-sub {
+      margin: 0.2rem 0 0;
+      font-size: 0.83rem;
+      color: var(--ink-muted);
+    }
+    .tier-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.7rem;
+    }
+    @media (min-width: 780px) {
+      .tier-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+    .tier-card {
+      border: 1.5px solid var(--rule);
+      border-radius: 14px;
+      padding: 0.88rem;
+      background: var(--paper);
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      min-width: 0;
+    }
+    .tier-card.is-pilot {
+      background: var(--atlas-soft);
+      border-color: var(--atlas);
+    }
+    .tier-card.is-pro {
+      background: #f5f9fc;
+      border-color: var(--cobalt-border);
+    }
+    .tier-name {
+      margin: 0;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .tier-price {
+      font-family: var(--font-mono);
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: var(--atlas-deep);
+      line-height: 1.15;
+    }
+    .tier-card.is-pro .tier-price {
+      color: var(--cobalt-deep);
+    }
+    .tier-price-sub {
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+      margin-top: 0.1rem;
+    }
+    .tier-list {
+      margin: 0;
+      padding-inline-start: 1.1rem;
+      font-size: 0.82rem;
+      line-height: 1.42;
+      color: var(--ink-soft);
+    }
+    .tier-list li + li {
+      margin-top: 0.25rem;
+    }
+    .tier-threshold {
+      margin-top: auto;
+      padding-top: 0.45rem;
+      border-top: 1px dashed var(--rule-strong);
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+    }
+    .pricing-disclaimer {
+      margin-top: 0.75rem;
+      padding: 0.55rem 0.75rem;
+      border-radius: 10px;
+      background: var(--ochre-soft);
+      border: 1px solid var(--ochre-border);
+      font-size: 0.79rem;
+      color: #5b3a05;
+      line-height: 1.38;
+    }
   </style>
 </head>
 <body>
@@ -211,7 +316,7 @@
         <span class="brand-mark" aria-hidden="true">A</span>
         <span class="brand-text">
           <span class="brand-title">Mon Pitch</span>
-          <span class="brand-sub">5 actes · Mode Réunion</span>
+          <span class="brand-sub">4 axes CCIS · Mode Réunion</span>
         </span>
       </a>
       <nav class="desktop-nav" aria-label="Navigation principale">
@@ -249,10 +354,11 @@
           <button type="button" class="btn btn-primary" id="btn-timer-toggle" style="flex:1;">▶ Chrono</button>
           <button type="button" class="btn" id="btn-timer-reset" aria-label="Réinitialiser le chrono">↺</button>
         </div>
-        <div style="display:flex; gap:0.45rem; flex:1 1 auto; justify-content:flex-end;">
+        <div style="display:flex; gap:0.45rem; flex-wrap:wrap; flex:1 1 auto; justify-content:flex-end;">
           <button type="button" class="btn" id="btn-size-toggle" aria-label="Agrandir le texte">A+</button>
+          <a href="#grille-tarifs" class="btn">Tarifs</a>
           <button type="button" class="btn" id="btn-copy-script">📋 Copier</button>
-          <button type="button" class="btn btn-cobalt" data-open-edit-drawer>✏️ Modifier mes chiffres</button>
+          <button type="button" class="btn btn-cobalt" data-open-edit-drawer>✏️ Infos</button>
         </div>
       </div>
     </section>
@@ -262,7 +368,80 @@
       <span class="badge badge-ochre">Modifier ›</span>
     </button>
 
-    <section id="acts-container" aria-label="Cartes Pitch en 5 actes"></section>
+    <section id="acts-container" aria-label="Parcours Directeur CCIS Errachidia en 4 axes"></section>
+
+    <section class="pricing-section" id="grille-tarifs" aria-label="Grille Pilote et Abonnements indicative">
+      <div class="pricing-head">
+        <div>
+          <h2 class="pricing-title">Grille Pilote &amp; Abonnements</h2>
+          <p class="pricing-sub">Modèle transparent &amp; progressif · <span id="pitch-pilot-offer-note"></span></p>
+        </div>
+        <span class="badge badge-ochre">Grille indicative (ajustable)</span>
+      </div>
+
+      <div class="tier-grid">
+        <article class="tier-card is-pilot">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:0.4rem;">
+            <span class="badge badge-atlas">1 · Démarrage</span>
+            <span class="badge badge-atlas num">30 jours</span>
+          </div>
+          <h3 class="tier-name">Phase Pilote CCIS</h3>
+          <div>
+            <div class="tier-price num">0 DH</div>
+            <div class="tier-price-sub">Offert · 1 à 5 coopératives pilotes</div>
+          </div>
+          <ul class="tier-list">
+            <li>1 à 5 coopératives sélectionnées par la CCIS</li>
+            <li>Mise en place complète : catalogue pro + Moncef WhatsApp</li>
+            <li>Accompagnement humain inclus tout au long du mois</li>
+            <li>Bilan mesuré et restitution en fin de période</li>
+          </ul>
+          <div class="tier-threshold"><strong>Seuil :</strong> cohorte limitée à 5 coopératives · sans engagement ni budget public.</div>
+        </article>
+
+        <article class="tier-card is-pro">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:0.4rem;">
+            <span class="badge badge-cobalt">2 · Abonnement</span>
+            <span class="badge badge-cobalt">Mensuel</span>
+          </div>
+          <h3 class="tier-name">Pack Coopérative</h3>
+          <div>
+            <div class="tier-price num">200 – 450 DH / mois</div>
+            <div class="tier-price-sub">ou forfait annuel préférentiel membres CCIS</div>
+          </div>
+          <ul class="tier-list">
+            <li>Fiche catalogue produits standardisée (photos, tarifs, poids, histoire du terroir)</li>
+            <li>Assistant Moncef WhatsApp 24/7 (Darija / FR / EN, texte &amp; vocaux)</li>
+            <li>Gestion fluide des commandes &amp; reprise humaine en 1 clic</li>
+            <li>Conseils pratiques présentation &amp; packaging</li>
+          </ul>
+          <div class="tier-threshold"><strong>Seuils :</strong> palier ajusté selon la taille du catalogue et le volume mensuel de commandes.</div>
+        </article>
+
+        <article class="tier-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:0.4rem;">
+            <span class="badge">3 · Réseau</span>
+            <span class="badge">Multi-coop.</span>
+          </div>
+          <h3 class="tier-name">Pack Union / Distributeur</h3>
+          <div>
+            <div class="tier-price">Sur devis</div>
+            <div class="tier-price-sub">Adapté aux unions &amp; réseaux</div>
+          </div>
+          <ul class="tier-list">
+            <li>Plusieurs coopératives ou gammes réunies sous une coordination claire</li>
+            <li>Espace de suivi consolidé par filière et par coopérative</li>
+            <li>Sessions pratiques collectives &amp; accompagnement dédié</li>
+            <li>Ouverture progressive par vagues maîtrisées</li>
+          </ul>
+          <div class="tier-threshold"><strong>Cadence :</strong> déploiement progressif par vagues de 5 coopératives pour garantir la qualité.</div>
+        </article>
+      </div>
+
+      <div class="pricing-disclaimer">
+        <strong>Transparence :</strong> cette grille est un <strong>modèle pilote et abonnement indicatif</strong>, ajustable avant signature — elle ne constitue pas une revendication de ventes passées. Les paiements et livraisons s’intègrent simplement aux habitudes déjà en place chez chaque coopérative.
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer no-print">
@@ -303,106 +482,110 @@
       function buildActs(p, isLong) {
         const hasKeyNumbers = !S.isPlaceholder(p.keyNumbers);
         const keyLineFr = hasKeyNumbers
-          ? '<p><strong>En résumé :</strong> ' + valHtml(p, 'keyNumbers') + '.</p>'
+          ? '<p><strong>Repères clés :</strong> ' + valHtml(p, 'keyNumbers') + '.</p>'
           : '';
         const keyLineAr = hasKeyNumbers
-          ? '<p><strong>باختصار:</strong> ' + valHtml(p, 'keyNumbers') + '.</p>'
+          ? '<p><strong>أرقام مختصرة:</strong> ' + valHtml(p, 'keyNumbers') + '.</p>'
           : '';
-        const keyLineTxt = hasKeyNumbers ? ('Résumé : ' + valTxt(p, 'keyNumbers') + '.\n') : '';
+        const keyLineTxt = hasKeyNumbers ? ('Repères : ' + valTxt(p, 'keyNumbers') + '.\n') : '';
 
         return [
           {
             step: 1,
-            time: isLong ? '0:00–1:00' : '0:00–0:30',
-            title: 'Qui je suis',
-            titleAr: 'شكون أنا',
+            time: isLong ? '0:00–1:30' : '0:00–0:40',
+            title: 'Axe 1 · Constat terrain (2 freins clés)',
+            titleAr: 'المحور 1 · التشخيص الميداني (جوج عوائق أساسية)',
             frHtml: isLong
-              ? '<p>Bonjour Monsieur/Madame le Président, bonjour à toute l’équipe de ' + valHtml(p, 'targetInstitution') + '.</p>' +
-                '<p>Je suis ' + valHtml(p, 'identityName') + ', ' + valHtml(p, 'identityRole') + ', engagé(e) sur le terrain dans la zone ' + valHtml(p, 'cityCcIs') + '. Depuis ' + valHtml(p, 'yearsExperience') + ', j’aide les coopératives à transformer leur savoir-faire en ventes simples sur WhatsApp.</p>' +
-                '<p>Aujourd’hui, je viens vous proposer une action immédiate et sans charge budgétaire.</p>'
-              : '<p>Bonjour, je suis ' + valHtml(p, 'identityName') + ', ' + valHtml(p, 'identityRole') + ', autour de ' + valHtml(p, 'cityCcIs') + '. J’aide les coopératives locales à mieux vendre sur WhatsApp sans application complexe.</p>',
+              ? '<p>Bonjour Monsieur/Madame le Directeur, bonjour à toute l’équipe de ' + valHtml(p, 'targetInstitution') + ' (RDV ' + valHtml(p, 'meetingDate') + ').</p>' +
+                '<p>Je suis ' + valHtml(p, 'identityName') + ', ' + valHtml(p, 'identityRole') + ', active sur ' + valHtml(p, 'cityCcIs') + ' (expérience : ' + valHtml(p, 'yearsExperience') + ' · réalisations : ' + valHtml(p, 'projectsDelivered') + ' · coopératives suivies : ' + valHtml(p, 'coopsAccompanied') + ').</p>' +
+                '<p>Sur le terrain, nos coopératives font face à <strong>2 freins concrets</strong> :<br />' +
+                '1. <strong>Marketing &amp; gestion manuelle des commandes</strong> : messages WhatsApp dispersés, réponses tardives et commandes perdues.<br />' +
+                '2. <strong>Exposition &amp; packaging peu valorisants</strong> : photos informelles envoyées en vrac, sans fiche produit claire ni prix structuré.</p>' +
+                keyLineFr
+              : '<p>Bonjour ' + valHtml(p, 'targetInstitution') + '. Je suis ' + valHtml(p, 'identityName') + ', à ' + valHtml(p, 'cityCcIs') + '. Sur le terrain, les coopératives perdent des ventes à cause de <strong>2 freins</strong> : (1) la <strong>gestion manuelle des messages et commandes</strong> sur WhatsApp, et (2) une <strong>exposition / packaging peu valorisants</strong>.</p>' +
+                keyLineFr +
+                '<p><em>Bilan vérifiable :</em> ' + valHtml(p, 'projectsDelivered') + ' actions · ' + valHtml(p, 'coopsAccompanied') + ' coopératives · gain WhatsApp : ' + valHtml(p, 'whatsappResponseGain') + '.</p>',
             arHtml: isLong
-              ? '<p>السلام عليكم سيدي الرئيس، السادة والسيدات أعضاء ' + valHtml(p, 'targetInstitution') + '.</p>' +
-                '<p>معكم ' + valHtml(p, 'identityName') + '، ' + valHtml(p, 'identityRole') + '، خدام فالميدان فـ ' + valHtml(p, 'cityCcIs') + ' هادي ' + valHtml(p, 'yearsExperience') + '. الهدف ديالي نعاون التعاونيات يحوّلو منتوجاتهم لمبيعات بلا تعقيد تقني وبلا أي عبء مالي على المؤسسة.</p>'
-              : '<p>السلام عليكم، معكم ' + valHtml(p, 'identityName') + '، ' + valHtml(p, 'identityRole') + ' فـ ' + valHtml(p, 'cityCcIs') + '. كنعاون التعاونيات يبيعو بسهولة عبر واتساب بلا لوجيسيال معقد.</p>',
-            frTxt: isLong
-              ? 'Bonjour à toute l’équipe de ' + valTxt(p, 'targetInstitution') + '.\nJe suis ' + valTxt(p, 'identityName') + ', ' + valTxt(p, 'identityRole') + ', basé(e) à ' + valTxt(p, 'cityCcIs') + ' depuis ' + valTxt(p, 'yearsExperience') + '. J’aide les coopératives à vendre simplement sur WhatsApp, sans charge budgétaire pour l’institution.'
-              : 'Bonjour, je suis ' + valTxt(p, 'identityName') + ', ' + valTxt(p, 'identityRole') + ', autour de ' + valTxt(p, 'cityCcIs') + '. J’aide les coopératives à mieux vendre sur WhatsApp.',
-            arTxt: 'السلام عليكم، معكم ' + valTxt(p, 'identityName') + '، ' + valTxt(p, 'identityRole') + ' فـ ' + valTxt(p, 'cityCcIs') + '. كنعاون التعاونيات يبيعو عبر واتساب.'
+              ? '<p>السلام عليكم سيدي المدير، وأعضاء ' + valHtml(p, 'targetInstitution') + ' (موعد ' + valHtml(p, 'meetingDate') + ').</p>' +
+                '<p>معكم ' + valHtml(p, 'identityName') + '، ' + valHtml(p, 'identityRole') + ' فـ ' + valHtml(p, 'cityCcIs') + ' (خبرة: ' + valHtml(p, 'yearsExperience') + ' · إنجازات: ' + valHtml(p, 'projectsDelivered') + ' · تعاونيات: ' + valHtml(p, 'coopsAccompanied') + ').</p>' +
+                '<p>فالميدان كاينين <strong>جوج عوائق واضحة</strong> كتضيع البيع:<br />' +
+                '1. <strong>التسويق وتدبير الطلبيات يدوياً</strong> فواتساب، رسائل مفرقة وأجوبة متأخرة.<br />' +
+                '2. <strong>طريقة العرض والتغليف (Packaging)</strong>: تصاور عشوائية بلا بطاقة منتوج واضحة ولا ثمن منظم.</p>' +
+                keyLineAr
+              : '<p>السلام عليكم، معكم ' + valHtml(p, 'identityName') + ' فـ ' + valHtml(p, 'cityCcIs') + '. التعاونيات كيطيحو فـ<strong>جوج مشاكل</strong>: (1) تدبير الطلبيات يدوياً فواتساب، و(2) عرض وتغليف ما كيعطيش للمنتوج قيمتو.</p>' +
+                keyLineAr +
+                '<p><em>الحصيلة الحقيقية:</em> ' + valHtml(p, 'projectsDelivered') + ' إنجازات · ' + valHtml(p, 'coopsAccompanied') + ' تعاونيات · ربح: ' + valHtml(p, 'whatsappResponseGain') + '.</p>',
+            frTxt: keyLineTxt + 'Constat terrain à ' + valTxt(p, 'cityCcIs') + ' (' + valTxt(p, 'targetInstitution') + ') :\n1. Gestion manuelle et tardive des commandes WhatsApp.\n2. Exposition et packaging peu valorisants.\nBilan éditable : ' + valTxt(p, 'projectsDelivered') + ' projets, ' + valTxt(p, 'coopsAccompanied') + ' coopératives, gain ' + valTxt(p, 'whatsappResponseGain') + '.',
+            arTxt: keyLineTxt + 'التشخيص فـ ' + valTxt(p, 'cityCcIs') + ': (1) تدبير يدوي للطلبيات فواتساب (2) عرض وتغليف ناقصين. الأرقام الحقيقية: ' + valTxt(p, 'projectsDelivered') + ' إنجازات، ' + valTxt(p, 'coopsAccompanied') + ' تعاونيات.'
           },
           {
             step: 2,
-            time: isLong ? '1:00–2:15' : '0:30–1:05',
-            title: 'Réalisations & Les Chiffres',
-            titleAr: 'الإنجازات والأرقام الحقيقية',
+            time: isLong ? '1:30–3:30' : '0:40–1:30',
+            title: 'Axe 2 · Notre Solution (Double levier)',
+            titleAr: 'المحور 2 · الحل ديالنا (رافعة مزدوجة)',
             frHtml: isLong
-              ? keyLineFr +
-                '<p>À ce jour, notre bilan vérifiable comprend ' + valHtml(p, 'projectsDelivered') + ' projets/actions livrés et ' + valHtml(p, 'coopsAccompanied') + ' coopératives ou commerces accompagnés.</p>' +
-                '<p>Gain constaté sur WhatsApp : ' + valHtml(p, 'whatsappResponseGain') + '. Notre assistant <strong>Moncef (منصف)</strong> tourne déjà en production réelle au Maroc (Jazolino Do Brazil, Casablanca).</p>'
-              : keyLineFr +
-                '<p>Concrètement : ' + valHtml(p, 'projectsDelivered') + ' réalisations, ' + valHtml(p, 'coopsAccompanied') + ' structures accompagnées, gain de ' + valHtml(p, 'whatsappResponseGain') + '. <strong>Moncef</strong> tourne déjà en production réelle (Jazolino Do Brazil, Casablanca).</p>',
+              ? '<p>Nous apportons une réponse directe en <strong>2 leviers complémentaires</strong>, sans application complexe à apprendre :</p>' +
+                '<p><strong>1. Vitrine / Catalogue produit standardisé :</strong> chaque produit phare (ex. Dattes Majhoul Extra) dispose d’une fiche claire — photo propre, poids, origine, histoire du terroir, prix encadré et conseils pratiques de packaging.</p>' +
+                '<p><strong>2. Assistant WhatsApp Moncef (منصف) 24/7 :</strong> accueil et réponses en <strong>Darija (arabe &amp; Arabizi), Français et Anglais</strong> (écrit &amp; vocaux), calcul des frais de livraison par zone, fiche commande propre et <strong>reprise humaine en 1 clic</strong>.</p>' +
+                '<p>Référence concrète : Moncef est <strong>déjà en production réelle à Casablanca</strong> (<em>Jazolino Do Brazil</em>). Gain observé sur votre terrain : ' + valHtml(p, 'whatsappResponseGain') + '.</p>'
+              : '<p><strong>Double levier concret :</strong><br />' +
+                '1. <strong>Catalogue produit standardisé</strong> (photos propres, poids, origine, prix encadrés &amp; conseils packaging).<br />' +
+                '2. <strong>Moncef (منصف) sur WhatsApp 24/7</strong> (Darija/FR/EN écrit &amp; vocal, frais par zone, fiche commande prête, reprise humaine 1 clic) — <strong>déjà en production réelle à Casablanca (Jazolino Do Brazil)</strong>.</p>',
             arHtml: isLong
-              ? keyLineAr +
-                '<p>بالأرقام الحقيقية: أنجزنا ' + valHtml(p, 'projectsDelivered') + ' مشروع/عمل وواكبنا ' + valHtml(p, 'coopsAccompanied') + ' تعاونية/محل، بربح فالوقت والتجاوب ديال ' + valHtml(p, 'whatsappResponseGain') + '.</p>' +
-                '<p>نظام <strong>منصف (Moncef)</strong> خدام فعلاً فالمغرب (Jazolino Do Brazil، كازا) وكيتكلف باستقبال وطلبات الزبناء يومياً على واتساب.</p>'
-              : keyLineAr +
-                '<p>بالأرقام: ' + valHtml(p, 'projectsDelivered') + ' إنجازات، ' + valHtml(p, 'coopsAccompanied') + ' تعاونيات/محلات، وربح ' + valHtml(p, 'whatsappResponseGain') + '. نظام <strong>منصف</strong> خدام فعلاً فكازا.</p>',
-            frTxt: keyLineTxt + 'Concrètement : ' + valTxt(p, 'projectsDelivered') + ' réalisations, ' + valTxt(p, 'coopsAccompanied') + ' structures, gain de ' + valTxt(p, 'whatsappResponseGain') + '. Moncef tourne déjà en production à Casablanca (Jazolino Do Brazil).',
-            arTxt: keyLineTxt + 'بالأرقام: ' + valTxt(p, 'projectsDelivered') + ' إنجازات، ' + valTxt(p, 'coopsAccompanied') + ' تعاونيات، ربح ' + valTxt(p, 'whatsappResponseGain') + '. منصف خدام فعلاً فالمغرب.'
+              ? '<p>كنقدمو حل عملي بـ<strong>جوج رافعات مكملين لبعضياتهم</strong> وبلا تطبيقات معقدة:</p>' +
+                '<p><strong>1. بطاقة كاطالوغ احترافية ومنظمة:</strong> كل منتوج (مثلاً تمور المجهول) عندو صورة نقية، الوزن، الأصل، قصة المنتوج، ثمن واضح ونصائح عملية للتغليف والعرض.</p>' +
+                '<p><strong>2. المساعد منصف (Moncef) فواتساب 24/7:</strong> كيجاوب بالدارجة (عربية وحروف لاتينية)، الفرنسية والإنجليزية، كتابة وفوكال، كيحسب مصاريف التوصيل حسب المدينة، كيوجد بطاقة الطلبية، و<strong>التحكم البشري بكليكة وحدة</strong>.</p>' +
+                '<p>الدليل الميداني: منصف <strong>خدام فعلاً فالإنتاج فكازا</strong> (<em>Jazolino Do Brazil</em>).</p>'
+              : '<p><strong>جوج رافعات عملية:</strong> (1) بطاقة كاطالوغ نقية ومنظمة + نصائح packaging، و(2) <strong>منصف فواتساب 24/7</strong> بالدارجة/FR/EN (نص وفوكال)، حساب التوصيل، وتحكم بشري بكليكة — <strong>خدام فعلاً فكازا (Jazolino Do Brazil)</strong>.</p>',
+            frTxt: 'Double levier :\n1. Vitrine / Catalogue produit standardisé (photos, prix, poids, origine, conseils packaging).\n2. Assistant WhatsApp Moncef 24/7 (Darija/FR/EN écrit & vocal, calcul des zones, fiche commande prête, reprise humaine 1 clic). Déjà en production réelle à Casablanca (Jazolino Do Brazil).',
+            arTxt: 'الحل: (1) كاطالوغ احترافي ومنظم + نصائح packaging (2) منصف فواتساب 24/7 (دارجة/FR/EN نص وفوكال، تحكم بشري بكليكة). خدام فعلاً فكازا (Jazolino Do Brazil).'
           },
           {
             step: 3,
-            time: isLong ? '2:15–3:45' : '1:05–1:45',
-            title: 'Solution Moncef (منصف)',
-            titleAr: 'الخدمات الحالية عبر واتساب',
+            time: isLong ? '3:30–5:20' : '1:30–2:20',
+            title: 'Axe 3 · Plan d’action & Tarifs transparents',
+            titleAr: 'المحور 3 · خطة العمل والأثمنة الواضحة',
             frHtml: isLong
-              ? '<p><strong>1. Zéro appli à apprendre :</strong> tout se passe sur WhatsApp, 24h/24 en <strong>Darija (arabe &amp; Arabizi), FR et EN</strong>, texte &amp; notes vocales.</p>' +
-                '<p><strong>2. Personnalisation &amp; tarifs stricts :</strong> ton sur mesure par coopérative, prix, horaires et zones de livraison verrouillés selon vos règles.</p>' +
-                '<p><strong>3. Reprise humaine &amp; accompagnement :</strong> la présidente garde le contrôle en 1 clic et nous préparons une démo rapide sur vos vrais produits.</p>'
-              : '<p>Tout passe sur <strong>WhatsApp</strong> via <strong>Moncef</strong> : réponses 24/7 en Darija/FR/EN (texte &amp; vocal), tarifs encadrés, reprise humaine en 1 clic et accompagnement dédié sur vos produits.</p>',
+              ? '<p><strong>Phase Pilote offerte (30 jours · 0 DH) :</strong> <strong>1 à 5 coopératives pilotes</strong> d’Errachidia sélectionnées avec la CCIS (cohorte visée : ' + valHtml(p, 'pilotCohortTarget') + '). Catalogue + Moncef mis en place avec accompagnement humain complet et bilan mesuré en fin de mois.</p>' +
+                '<p><strong>Après le pilote (grille indicative, ajustable) :</strong><br />' +
+                '• <strong>Pack Coopérative : 200 – 450 DH / mois</strong> (ou forfait annuel préférentiel membres CCIS) selon la taille du catalogue et le volume.<br />' +
+                '• <strong>Pack Union / Distributeur : Sur devis.</strong><br />' +
+                '• <strong>Déploiement maîtrisé par vagues de 5 coopératives</strong>, en s’intégrant aux modes de paiement et de livraison existants.</p>' +
+                '<p><strong>Objectifs éditables :</strong> J+30 : ' + valHtml(p, 'goal30Days') + ' · J+90 : ' + valHtml(p, 'goal90Days') + ' · J+180 : ' + valHtml(p, 'goal180Days') + '.</p>'
+              : '<p><strong>Étape 1 — Pilote CCIS 30 jours offert (0 DH)</strong> sur <strong>1 à 5 coopératives d’Errachidia</strong> (bilan mesuré à J+30, sans engagement).</p>' +
+                '<p><strong>Étape 2 — Abonnement accessible (indicatif) :</strong> <strong>200 – 450 DH/mois</strong> (Pack Coopérative) · <strong>Sur devis</strong> (Union / Distributeur) · déploiement progressif <strong>par vagues de 5 coopératives</strong>.</p>' +
+                '<p><strong>Jalons :</strong> J+30 : ' + valHtml(p, 'goal30Days') + ' · J+90 : ' + valHtml(p, 'goal90Days') + '.</p>',
             arHtml: isLong
-              ? '<p><strong>1. بلا تطبيق جديد:</strong> كلشي فواتساب 24/24 بالدارجة والفرنسية والإنجليزية (كتابة وفوكالات).</p>' +
-                '<p><strong>2. تخصيص وأثمنة مضبوطة:</strong> شخصية خاصة لكل تعاونية، وأثمنة وأوقات ومناطق توصيل محترمة بدقة.</p>' +
-                '<p><strong>3. تحكم بشري ومواكبة:</strong> الرئيسة توقف المساعد وقتما بغات بكليكة وحدة، وكنوجدو ديمو سريع على منتوجاتكم.</p>'
-              : '<p><strong>منصف</strong> مباشرة فواتساب: دارجة/FR/EN (نص وفوكال)، أثمنة مضبوطة، تحكم بشري بكليكة ومواكبة كاملة.</p>',
-            frTxt: 'Moncef sur WhatsApp : Darija/FR/EN (texte et vocaux), ton personnalisé par coopérative, tarifs et horaires verrouillés, reprise humaine en 1 clic et accompagnement dédié.',
-            arTxt: 'منصف فواتساب: دارجة/FR/EN نص وفوكال، تخصيص وأثمنة مضبوطة، تحكم بشري بكليكة ومواكبة مستمرة.'
+              ? '<p><strong>المرحلة التجريبية فابور (30 يوم · 0 درهم):</strong> على <strong>1 حتى 5 تعاونيات</strong> من الراشيدية كتختارهم الغرفة (العدد المستهدف: ' + valHtml(p, 'pilotCohortTarget') + '). تركيب الكاطالوغ ومنصف مع مواكبة بشرية كاملة وحصيلة بالأرقام فآخر الشهر.</p>' +
+                '<p><strong>من بعد التجربة (أثمنة تقديرية قابلة للمراجعة):</strong><br />' +
+                '• <strong>باك التعاونية: 200 – 450 درهم / الشهر</strong> (أو اشتراك سنوي تفاضلي لأعضاء الغرفة) حسب حجم المنتوجات والطلبيات.<br />' +
+                '• <strong>باك الاتحاد / الموزع: حسب الطلب.</strong><br />' +
+                '• <strong>توسيع تدريجي على شكل دفعات ديال 5 تعاونيات</strong> باش نحافظو على الجودة.</p>' +
+                '<p><strong>الأهداف:</strong> 30 يوم: ' + valHtml(p, 'goal30Days') + ' · 90 يوم: ' + valHtml(p, 'goal90Days') + ' · 180 يوم: ' + valHtml(p, 'goal180Days') + '.</p>'
+              : '<p><strong>تجربة 30 يوم فابور (0 درهم)</strong> على <strong>1 حتى 5 تعاونيات</strong> من الراشيدية. من بعد: <strong>200 – 450 درهم/الشهر</strong> (تقديرية)، والتوسيع <strong>بدفعات ديال 5 تعاونيات</strong> بلا التزام إجباري.</p>' +
+                '<p><strong>الأهداف:</strong> 30 يوم: ' + valHtml(p, 'goal30Days') + ' · 90 يوم: ' + valHtml(p, 'goal90Days') + '.</p>',
+            frTxt: 'Plan d’action & Tarifs (grille indicative) :\n- Phase Pilote CCIS (30j) : 0 DH sur 1 à 5 coopératives d’Errachidia, bilan mesuré en fin de mois.\n- Pack Coopérative : 200 – 450 DH/mois (forfait annuel préférentiel membres CCIS).\n- Pack Union / Distributeur : Sur devis.\n- Déploiement progressif par vagues de 5 coopératives.\nJalons : 30j ' + valTxt(p, 'goal30Days') + ' | 90j ' + valTxt(p, 'goal90Days') + ' | 180j ' + valTxt(p, 'goal180Days') + '.',
+            arTxt: 'تجربة 30 يوم فابور (0 درهم) لـ 1–5 تعاونيات بالراشيدية. من بعد: باك التعاونية 200–450 درهم/الشهر (تقديرية)، باك الاتحاد حسب الطلب، توسيع بدفعات ديال 5 تعاونيات.'
           },
           {
             step: 4,
-            time: isLong ? '3:45–5:15' : '1:45–2:20',
-            title: 'Plan 30 / 90 / 180 jours',
-            titleAr: 'أهداف المشروع',
-            frHtml: '<p>Cohorte pilote : ' + valHtml(p, 'pilotCohortTarget') + '</p>' +
-              '<p><strong>• J+30 (Pilote 14j sans risque) :</strong> ' + valHtml(p, 'goal30Days') + '</p>' +
-              '<p><strong>• J+90 (Rapport co-brandé) :</strong> ' + valHtml(p, 'goal90Days') + '</p>' +
-              '<p><strong>• J+180 (Extension) :</strong> ' + valHtml(p, 'goal180Days') + '</p>',
-            arHtml: '<p>الفوج التجريبي: ' + valHtml(p, 'pilotCohortTarget') + '</p>' +
-              '<p><strong>• 30 يوم (تجربة 14 يوم بلا مخاطرة):</strong> ' + valHtml(p, 'goal30Days') + '</p>' +
-              '<p><strong>• 90 يوم (تقرير مشترك):</strong> ' + valHtml(p, 'goal90Days') + '</p>' +
-              '<p><strong>• 180 يوم (توسيع جهوي):</strong> ' + valHtml(p, 'goal180Days') + '</p>',
-            frTxt: 'Plan (cohorte ' + valTxt(p, 'pilotCohortTarget') + ') :\n- 30j : ' + valTxt(p, 'goal30Days') + '\n- 90j : ' + valTxt(p, 'goal90Days') + '\n- 180j : ' + valTxt(p, 'goal180Days'),
-            arTxt: '30 يوم: ' + valTxt(p, 'goal30Days') + ' | 90 يوم: ' + valTxt(p, 'goal90Days') + ' | 180 يوم: ' + valTxt(p, 'goal180Days')
-          },
-          {
-            step: 5,
-            time: isLong ? '5:15–7:00' : '2:20–3:00',
-            title: 'Collab Win-Win & 3 Portes (Loi 09-08)',
-            titleAr: 'شراكة رابح-رابح و3 خيارات آمنة',
-            frHtml: '<p><strong>Pilote offert sans budget public requis</strong> pour ' + valHtml(p, 'targetInstitution') + '. En échange du parrainage moral, vous bénéficiez d’un accompagnement complet et d’un <strong>rapport d’impact co-brandé</strong>.</p>' +
+            time: isLong ? '5:20–7:00' : '2:20–3:00',
+            title: 'Axe 4 · Pourquoi la CCIS Errachidia (Win-Win)',
+            titleAr: 'المحور 4 · علاش غرفة الراشيدية (شراكة رابح-رابح)',
+            frHtml: '<p>La <strong>' + valHtml(p, 'targetInstitution') + '</strong> modernise son tissu coopératif — <strong>dattes Majhoul, henné, rose et terroir Drâa-Tafilalet</strong> — <strong>sans charge technique ni budget initial</strong>, avec un <strong>rapport d’impact co-brandé</strong> à la clé.</p>' +
               '<div class="doors-mini">' +
-                '<div class="door-box"><strong>Porte A · Annuaire public</strong>Contacts pros déjà publics uniquement.</div>' +
-                '<div class="door-box"><strong>Porte B · Envoi co-signé</strong>Vous diffusez l’invitation ; inscription volontaire.</div>' +
-                '<div class="door-box"><strong>Porte C · Atelier 2h</strong>Session live sur leurs vrais produits.</div>' +
+                '<div class="door-box"><strong>Porte A · Annuaire public</strong>Coordonnées pros déjà publiques uniquement (Loi 09-08).</div>' +
+                '<div class="door-box"><strong>Porte B · Envoi co-signé</strong>La Chambre diffuse l’invitation ; inscription volontaire.</div>' +
+                '<div class="door-box"><strong>Porte C · Atelier 2h</strong>Session pratique sur les vrais produits d’Errachidia.</div>' +
               '</div>' +
-              '<p style="margin-top:0.65rem;"><em>Clôture :</em> « Quelle porte vous paraît la plus simple pour démarrer ce mois-ci ? »</p>',
-            arHtml: '<p><strong>تجربة مجانية بلا أي ميزانية عمومية</strong> لـ ' + valHtml(p, 'targetInstitution') + '. المؤسسة كتربح مواكبة كاملة وتقرير أثر رقمي مشترك، مع احترام <strong>القانون 09-08 (CNDP)</strong>:</p>' +
-              '<p><strong>الباب أ:</strong> المعطيات المهنية العمومية.<br />' +
-              '<strong>الباب ب:</strong> دعوة رسمية من المؤسسة والتعاونيات تسجل بوحدها.<br />' +
-              '<strong>الباب ج:</strong> ورشة تطبيقية ديال ساعتين مع ديمو حية.</p>' +
-              '<p><em>سؤال الختم:</em> « أشمن خيار أسهل ليكم باش نبداو هاد الشهر؟ »</p>',
-            frTxt: 'Pilote offert sans budget public requis. Rapport d’impact co-brandé.\nConformité Loi 09-08 (CNDP) :\n- Porte A : annuaire public\n- Porte B : invitation co-signée\n- Porte C : atelier pilote 2h\n« Quelle porte vous paraît la plus simple ? »',
-            arTxt: 'تجربة مجانية بلا ميزانية عمومية. قانون 09-08: الباب أ (معطيات عمومية)، الباب ب (دعوة رسمية)، الباب ج (ورشة 2 ساعات). « أشمن خيار أسهل؟ »'
+              '<p style="margin-top:0.65rem;"><em>Question de clôture :</em> « Quelles 1 à 5 coopératives pilotes voyez-vous pour démarrer les 30 jours offerts ? »</p>',
+            arHtml: '<p><strong>' + valHtml(p, 'targetInstitution') + '</strong> كتطور التعاونيات ديال الجهة — <strong>تمور المجهول، الحناء، الورد ومنتوجات درعة-تافيلالت</strong> — <strong>بلا عبء تقني وبلا ميزانية أولية</strong>، مع تقرير أثر مشترك وباحترام تام لـ<strong>القانون 09-08 (CNDP)</strong>:</p>' +
+              '<p><strong>الباب أ:</strong> غير المعطيات المهنية العمومية.<br />' +
+              '<strong>الباب ب:</strong> الغرفة تصيفط الدعوة الرسمية والتعاونيات تتسجل برضاها.<br />' +
+              '<strong>الباب ج:</strong> ورشة تطبيقية ديال ساعتين بالمنتوجات ديال الراشيدية.</p>' +
+              '<p><em>سؤال الختم:</em> « شكون هما 1 حتى 5 تعاونيات نموذجية اللي تقترحو نبداو معهم تجربة 30 يوم فابور؟ »</p>',
+            frTxt: 'Partenariat Win-Win ' + valTxt(p, 'targetInstitution') + ' : modernisation des filières dattes Majhoul, henné, rose & terroir Drâa-Tafilalet sans charge technique ni budget initial, rapport d’impact co-brandé.\nConformité Loi 09-08 (CNDP) :\n- Porte A : annuaire public\n- Porte B : invitation co-signée\n- Porte C : atelier pilote 2h\n« Quelles 1 à 5 coopératives pilotes voyez-vous pour démarrer les 30 jours offerts ? »',
+            arTxt: 'شراكة رابح-رابح مع ' + valTxt(p, 'targetInstitution') + ': تمور المجهول، الحناء، الورد بدرعة-تافيلالت بلا ميزانية أولية. قانون 09-08: الباب أ / ب / ج. « شكون 1–5 تعاونيات نبداو معهم 30 يوم فابور؟ »'
           }
         ];
       }
@@ -424,6 +607,10 @@
         }
 
         document.getElementById('pitch-sync-status').textContent = S.formatUpdatedAt(p.updatedAt);
+        const pilotNoteEl = document.getElementById('pitch-pilot-offer-note');
+        if (pilotNoteEl) {
+          pilotNoteEl.innerHTML = S.fmtValueHtml(p.pilotOffer, S.DEFAULT_PROFILE.pilotOffer);
+        }
 
         container.innerHTML = acts.map(function (a) {
           const showFr = state.lang === 'fr' || state.lang === 'both';
@@ -454,13 +641,15 @@
         const p = S.getProfile();
         const isLong = state.duration === '7';
         const acts = buildActs(p, isLong);
-        const lines = ['PITCH (' + (isLong ? '7 min' : '3 min') + ') — ' + S.fmtValuePlain(p.identityName), ''];
+        const lines = ['PITCH 4 AXES (' + (isLong ? '7 min' : '3 min') + ') — ' + S.fmtValuePlain(p.identityName), ''];
         acts.forEach(function (a) {
           lines.push('=== ' + a.step + '. ' + a.title + ' [' + a.time + '] ===');
           if (state.lang === 'fr' || state.lang === 'both') lines.push(a.frTxt);
           if (state.lang === 'ar' || state.lang === 'both') lines.push(a.arTxt);
           lines.push('');
         });
+        lines.push('=== Grille Pilote & Abonnements (Indicative) ===');
+        lines.push(S.fmtValuePlain(p.pilotOffer, S.DEFAULT_PROFILE.pilotOffer));
         return lines.join('\n');
       }
 

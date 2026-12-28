@@ -12,6 +12,13 @@
 	const TICKETS_KEY = "atlas_coops_tickets_v1";
 	const QA_STATE_KEY = "atlas_coops_qa_v1";
 	const DEFAULT_DESK_EMAIL = "selibrah13@gmail.com";
+	const SCHEMA_VERSION = "1.1.0";
+	const CONTEXT_UPGRADE_KEYS = [
+		"targetInstitution",
+		"cityCcIs",
+		"meetingDate",
+		"pilotOffer",
+	];
 
 	const PLACEHOLDER_TOKENS = new Set([
 		"[Votre Nom / Structure]",
@@ -24,16 +31,18 @@
 	]);
 
 	const DEFAULT_PROFILE = Object.freeze({
-		schemaVersion: "1.0.0",
+		schemaVersion: SCHEMA_VERSION,
 		identityName: "[Votre Nom / Structure]",
 		identityRole: "[Votre rôle / titre]",
-		cityCcIs: "[Ville / CCIS cible]",
-		targetInstitution: "[Nom de l’institution cible]",
+		cityCcIs: "Errachidia",
+		targetInstitution: "CCIS Drâa-Tafilalet — Errachidia",
 		contactPhone: "[Téléphone / WhatsApp pro]",
 		contactEmail: "[Email pro]",
 		// Essential quick-demo fields (shown first in 1-Tap Quick-Edit Drawer)
 		keyNumbers: "[À saisir]",
-		meetingDate: "[À saisir]",
+		meetingDate: "2026-12-29",
+		pilotOffer:
+			"Pilote 30 jours offert (0 DH · 1 à 5 coopératives) · Pack Coopérative : 200 – 450 DH/mois (indicatif)",
 		// "Les Chiffres" — strictly editable, zero invented stats
 		yearsExperience: "[À saisir]",
 		projectsDelivered: "[À saisir]",
@@ -60,9 +69,9 @@
 			focus:
 				"Structure le discours complet (Qui je suis → Réalisations & Les Chiffres → Services Actuels → Projet Futur Steps & Objectifs → Demande de Collab) + réponses Darija & Français aux questions difficiles.",
 			deliverables: [
-				"Script oral 3 min & 7 min (FR + Darija)",
-				"Simulateur Q&A institutionnel (14 objections)",
-				"Accroche Collab « Win-Win » pour débloquer l’annuaire des coopératives",
+				"Parcours Directeur 4 axes (FR + Darija, 3 min & 7 min)",
+				"Simulateur Q&A institutionnel (18 objections)",
+				"Grille Pilote 30j (0 DH) & abonnements indicatifs",
 			],
 			toolHref: "./pitch-builder.html",
 			toolLabel: "Ouvrir Pitch Builder",
@@ -129,7 +138,7 @@
 		{
 			key: "cityCcIs",
 			label: "Ville / Chambre cible",
-			placeholder: "Ex. Agadir · CCIS Souss-Massa",
+			placeholder: "Ex. Errachidia · CCIS Drâa-Tafilalet",
 			group: "essential",
 			hint: "Ex. CCIS, ODCO, CRI ou ville",
 		},
@@ -143,7 +152,7 @@
 		{
 			key: "meetingDate",
 			label: "Date du RDV",
-			placeholder: "Ex. Mardi 14h30",
+			placeholder: "Ex. 2026-12-29",
 			group: "essential",
 			hint: "Utilisé dans les messages & PDF",
 		},
@@ -249,6 +258,14 @@
 			group: "chiffres",
 			hint: "Cible mesurable à 6 mois",
 		},
+		{
+			key: "pilotOffer",
+			label: "Offre pilote & tarifs (indicatif)",
+			placeholder:
+				"Pilote 30j : 0 DH (1–5 coop.) · Pack Coopérative : 200–450 DH/mois",
+			group: "chiffres",
+			hint: "Grille indicative ajustable avant signature",
+		},
 	]);
 
 	const SECONDARY_FIELDS_META = PROFILE_FIELDS_META.filter(function (f) {
@@ -325,6 +342,16 @@
 	function getProfile() {
 		const saved = safeReadJson(PROFILE_KEY, {});
 		const merged = Object.assign({}, DEFAULT_PROFILE, saved);
+		// Upgrade untouched placeholder context fields from prior schema versions
+		// without overwriting any custom value already entered by the user.
+		if (saved.schemaVersion !== SCHEMA_VERSION) {
+			CONTEXT_UPGRADE_KEYS.forEach(function (k) {
+				if (saved[k] === undefined || isPlaceholder(saved[k])) {
+					merged[k] = DEFAULT_PROFILE[k];
+				}
+			});
+			merged.schemaVersion = SCHEMA_VERSION;
+		}
 		if (!merged.deskEmail || !String(merged.deskEmail).trim()) {
 			merged.deskEmail = DEFAULT_DESK_EMAIL;
 		}
@@ -334,7 +361,7 @@
 	function saveProfile(partial) {
 		const current = getProfile();
 		const next = Object.assign({}, current, partial, {
-			schemaVersion: "1.0.0",
+			schemaVersion: SCHEMA_VERSION,
 			updatedAt: new Date().toISOString(),
 		});
 		if (!next.deskEmail || !String(next.deskEmail).trim()) {
@@ -596,9 +623,9 @@
 	function buildPresetMessage(presetKey, profile) {
 		const p = profile || getProfile();
 		const name = fmtValuePlain(p.identityName, "[Votre Nom / Structure]");
-		const city = fmtValuePlain(p.cityCcIs, "[Ville / CCIS cible]");
+		const city = fmtValuePlain(p.cityCcIs, "Errachidia");
 		const keyNums = fmtValuePlain(p.keyNumbers, "[À saisir]");
-		const rdv = fmtValuePlain(p.meetingDate, "[À saisir]");
+		const rdv = fmtValuePlain(p.meetingDate, "2026-12-29");
 
 		if (presetKey === "rdv") {
 			return [

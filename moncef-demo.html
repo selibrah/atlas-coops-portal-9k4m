@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Démo Moncef Live — Atlas Coops &amp; Moncef Desk</title>
-  <meta name="description" content="Démo WhatsApp IA Moncef (منصف) prête en 1 clic pour les directeurs CCIS : Argan, Miel, Safran, vocal Darija, commande B2B et reprise humaine." />
+  <meta name="description" content="Démo WhatsApp Moncef (منصف) prête en 1 clic pour la CCIS Errachidia : Dattes Majhoul (Tafilalet), Argan, Miel, Safran, Catalogue Pro et reprise humaine." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Newsreader:opsz,wght@6..72,600;6..72,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -222,23 +222,27 @@
       border-radius: 999px;
       padding: 0 0.95rem;
     }
-    /* 6 Giant 1-Tap Demo Buttons Right Below the Phone */
-    .demo-pad {
+    /* 6+ Giant 1-Tap Demo Buttons Right Below the Phone */
+    .demo-primary-row {
       max-width: 520px;
       margin: 0.7rem auto 0;
+    }
+    .demo-pad {
+      max-width: 520px;
+      margin: 0.45rem auto 0;
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 0.45rem;
     }
     .demo-tap-btn {
-      min-height: 50px;
+      min-height: 48px;
       padding: 0.42rem 0.35rem;
       border-radius: 12px;
       border: 1.5px solid var(--rule-strong);
       background: var(--surface);
       color: var(--ink);
       font-family: inherit;
-      font-size: 0.82rem;
+      font-size: 0.81rem;
       font-weight: 700;
       cursor: pointer;
       display: flex;
@@ -247,6 +251,12 @@
       gap: 0.25rem;
       text-align: center;
       line-height: 1.15;
+    }
+    .demo-tap-btn.is-primary-coop {
+      width: 100%;
+      min-height: 50px;
+      font-size: 0.9rem;
+      border-color: var(--atlas);
     }
     .demo-tap-btn:hover {
       background: var(--paper-tint);
@@ -272,6 +282,91 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 0.45rem;
+    }
+    .catalogue-toggle-wrap {
+      max-width: 520px;
+      margin: 0.65rem auto 0;
+    }
+    .catalogue-pro-toggle {
+      width: 100%;
+      min-height: 46px;
+      border-radius: 12px;
+      border: 1.5px solid var(--cobalt-border);
+      background: var(--cobalt-soft);
+      color: var(--cobalt-deep);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.5rem 0.85rem;
+    }
+    .catalogue-pro-card {
+      margin-top: 0.55rem;
+      background: var(--surface);
+      border: 1.5px solid var(--atlas-border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+    .catalogue-pro-banner {
+      background: linear-gradient(135deg, #073d2d 0%, #0f6b4e 100%);
+      color: #ffffff;
+      padding: 0.75rem 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .catalogue-pro-thumb {
+      width: 60px;
+      height: 60px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .catalogue-pro-body {
+      padding: 0.85rem 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+    .catalogue-pro-specs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.45rem;
+    }
+    .cat-spec-box {
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-radius: 10px;
+      padding: 0.45rem 0.6rem;
+      font-size: 0.78rem;
+      line-height: 1.28;
+      min-width: 0;
+    }
+    .cat-spec-box span {
+      display: block;
+      font-size: 0.69rem;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+    .cat-spec-box strong {
+      color: var(--ink);
+      font-size: 0.83rem;
+    }
+    .cat-before-after {
+      background: var(--ochre-soft);
+      border: 1px solid var(--ochre-border);
+      border-radius: 10px;
+      padding: 0.45rem 0.65rem;
+      font-size: 0.77rem;
+      color: #5b3a05;
+      line-height: 1.32;
     }
     /* Persona / Dashboard / Tech Tabs */
     .persona-grid {
@@ -422,10 +517,10 @@
         <div class="phone-screen">
           <div class="wa-header">
             <div class="wa-identity">
-              <div class="wa-avatar" id="wa-avatar">A</div>
+              <div class="wa-avatar" id="wa-avatar">D</div>
               <div style="min-width:0;">
-                <div class="wa-name" id="wa-coop-name">Argan Souss</div>
-                <div class="wa-sub" id="wa-bot-status">Assistant Moncef actif · Darija / FR / EN</div>
+                <div class="wa-name" id="wa-coop-name">Dattes Majhoul · Tafilalet</div>
+                <div class="wa-sub" id="wa-assistant-status">Assistant Moncef actif · Darija / FR / EN</div>
               </div>
             </div>
             <span class="badge" style="background:rgba(255,255,255,0.16); color:#fff; border-color:rgba(255,255,255,0.28); font-size:0.68rem;">DÉMO</span>
@@ -445,9 +540,13 @@
         </div>
       </div>
 
-      <!-- 6 BIG 1-Tap Buttons -->
+      <!-- Primary #1 Errachidia Preset + Quick Scenario & Action Buttons -->
+      <div class="demo-primary-row" role="group" aria-label="Scénario prioritaire CCIS Errachidia">
+        <button type="button" class="demo-tap-btn is-primary-coop is-active" data-quick-coop="majhoul">🌴 Dattes Majhoul — Tafilalet / Errachidia</button>
+      </div>
+
       <div class="demo-pad" role="group" aria-label="Boutons rapides démo Moncef">
-        <button type="button" class="demo-tap-btn is-active" data-quick-coop="argan">🫒 Argan</button>
+        <button type="button" class="demo-tap-btn" data-quick-coop="argan">🫒 Argan</button>
         <button type="button" class="demo-tap-btn" data-quick-coop="miel">🍯 Miel</button>
         <button type="button" class="demo-tap-btn" data-quick-coop="safran">🌺 Safran</button>
         <button type="button" class="demo-tap-btn" data-trigger="voice">🎙️ Vocal Darija</button>
@@ -459,6 +558,42 @@
         <button type="button" class="btn btn-sm" data-trigger="order">📦 Simuler commande</button>
         <button type="button" class="btn btn-sm" data-trigger="fren">🌍 Question FR / EN</button>
       </div>
+
+      <!-- Lightweight 1-Tap Catalogue Pro (Exposition) Preview Card -->
+      <div class="catalogue-toggle-wrap">
+        <button type="button" class="catalogue-pro-toggle" id="btn-toggle-catalogue" aria-expanded="false" aria-controls="catalogue-pro-card">
+          <span>✨ Aperçu Catalogue Pro (Exposition)</span>
+          <span id="catalogue-toggle-icon" aria-hidden="true">Voir ›</span>
+        </button>
+        <article class="catalogue-pro-card" id="catalogue-pro-card" hidden>
+          <div class="catalogue-pro-banner">
+            <div class="catalogue-pro-thumb" aria-hidden="true">
+              <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+                <rect x="6" y="13" width="24" height="17" rx="3" stroke="#fef3c7" stroke-width="2" fill="rgba(254,243,199,0.16)"/>
+                <path d="M5 13h26l-2-5H7l-2 5z" stroke="#fef3c7" stroke-width="2" fill="rgba(254,243,199,0.28)"/>
+                <path d="M18 8v22M6 21h24" stroke="#dcf8c6" stroke-width="1.6" stroke-dasharray="2 2"/>
+              </svg>
+            </div>
+            <div style="min-width:0; flex:1;">
+              <div style="font-size:0.7rem; opacity:0.9; font-weight:600;" id="cat-pro-coop">Coopérative Pilote Tafilalet</div>
+              <div style="font-family:var(--font-display); font-size:1.08rem; font-weight:700; line-height:1.18;" id="cat-pro-title">Dattes Majhoul Extra</div>
+              <div style="font-size:0.76rem; color:#dcf8c6; margin-top:0.1rem;" id="cat-pro-origin">Origine : Tafilalet — Errachidia</div>
+            </div>
+          </div>
+          <div class="catalogue-pro-body">
+            <div class="catalogue-pro-specs">
+              <div class="cat-spec-box"><span>Format &amp; Présentation</span><strong id="cat-pro-format">1 kg · Boîte cadeau terroir</strong></div>
+              <div class="cat-spec-box"><span>Prix encadré (démo)</span><strong class="num" id="cat-pro-price">120 DH</strong></div>
+              <div class="cat-spec-box"><span>Qualité &amp; Soin</span><strong id="cat-pro-packaging">Emballage terroir soigné</strong></div>
+              <div class="cat-spec-box"><span>Format famille / gros</span><strong class="num" id="cat-pro-alt">Boîte 5 kg : 540 DH</strong></div>
+            </div>
+            <div class="cat-before-after">
+              <strong>Avant :</strong> photos floues envoyées en désordre dans le chat &nbsp;→&nbsp; <strong>Après :</strong> fiche claire + poids + prix encadré + commande en 1 clic.
+            </div>
+            <button type="button" class="btn btn-primary" id="btn-cat-order" style="width:100%;">Commander via Moncef ›</button>
+          </div>
+        </article>
+      </div>
     </section>
 
     <!-- TAB 2: PERSONNALISER -->
@@ -467,7 +602,8 @@
         <div class="panel stack-sm">
           <strong style="font-size:0.95rem;">Choisir une coopérative</strong>
           <div class="persona-grid" id="coop-switcher">
-            <button type="button" class="persona-btn is-active" data-coop="argan">🫒 Argan Souss<span>Huile Bio &amp; Terroir</span></button>
+            <button type="button" class="persona-btn is-active" data-coop="majhoul">🌴 Dattes Majhoul<span>Tafilalet / Errachidia</span></button>
+            <button type="button" class="persona-btn" data-coop="argan">🫒 Argan Souss<span>Huile Bio &amp; Terroir</span></button>
             <button type="button" class="persona-btn" data-coop="miel">🍯 Miel Atlas<span>Daghmous &amp; Thym</span></button>
             <button type="button" class="persona-btn" data-coop="safran">🌺 Safran Taliouine<span>Cat. I &amp; Coffrets</span></button>
             <button type="button" class="persona-btn" data-coop="amlou">🥣 Amlou / Couscous<span>Beldi 5 Céréales</span></button>
@@ -588,6 +724,34 @@
       const S = window.AtlasStore;
 
       const SCENARIOS = {
+        majhoul: {
+          name: 'Dattes Majhoul · Tafilalet (Démo)',
+          avatar: 'D',
+          catalog: [
+            { name: 'Dattes Majhoul Extra 1 kg (Boîte terroir)', price: 120, stock: 32 },
+            { name: 'Dattes Majhoul Jumbo 5 kg (Carton famille)', price: 540, stock: 12 },
+            { name: 'Coffret Cadeau Tafilalet 2 kg', price: 260, stock: 9 }
+          ],
+          sampleOrderTotal: 275,
+          sampleOrderDesc: '2× Dattes Majhoul Extra 1 kg + livraison Casa/Rabat (35 DH)',
+          darijaQ: 'Salam, chhal tmar Majhoul dyal Errachidia? Bghit n3ref taman boîte 1 kg w 5 kg, w wach kayn livraison l Casa wla Rabat?',
+          voiceTranscript: 'Vocal 6s (Darija) : "Bghit jouj boîtes Majhoul Extra 1 kg l Rabat, khlass 3nd tawsil"',
+          frenQ: 'Bonjour, avez-vous des boîtes cadeaux de Dattes Majhoul d’Errachidia livrables à Casablanca ?',
+          b2bQ: 'Bonjour, nous sommes un distributeur à Casablanca et cherchons 80 kg/mois de Majhoul Extra.',
+          baseFacts: {
+            product: 'Dattes Majhoul Extra d’Errachidia — Boîte 1 kg : 120 DH · Carton 5 kg : 540 DH (ex. simulés)',
+            delivery: 'Livraison Casa / Rabat : 35 DH (estimation selon zone, paiement à la livraison). Merci de confirmer nom, ville et quantité pour préparer la fiche commande. Pour le gros (B2B), relais humain en 1 clic !'
+          },
+          proCard: {
+            coop: 'Coopérative Pilote Tafilalet',
+            title: 'Dattes Majhoul Extra',
+            origin: 'Origine : Tafilalet — Errachidia',
+            format: '1 kg · Boîte cadeau terroir',
+            price: '120 DH',
+            packaging: 'Triées main · Boîte propre',
+            alt: 'Boîte 5 kg : 540 DH'
+          }
+        },
         argan: {
           name: 'Argan Souss (Démo)',
           avatar: 'A',
@@ -605,6 +769,15 @@
           baseFacts: {
             product: 'Huile d’Argan Bio 100ml (140 DH, ex. simulé)',
             delivery: 'Livraison 24–48h, paiement à la réception (COD)'
+          },
+          proCard: {
+            coop: 'Coopérative Pilote Souss',
+            title: 'Huile d’Argan Bio',
+            origin: 'Origine : Souss-Massa',
+            format: '100 ml · Flacon scellé',
+            price: '140 DH',
+            packaging: 'Étiquette claire · Anti-choc',
+            alt: 'Alimentaire 250 ml : 120 DH'
           }
         },
         miel: {
@@ -624,6 +797,15 @@
           baseFacts: {
             product: 'Miel de Daghmous 500g (190 DH, ex. simulé)',
             delivery: 'Expédition 24–48h emballage sécurisé'
+          },
+          proCard: {
+            coop: 'Coopérative Pilote Atlas',
+            title: 'Miel de Daghmous Pur',
+            origin: 'Origine : Haut Atlas',
+            format: '500 g · Pot verre scellé',
+            price: '190 DH',
+            packaging: 'Emballage protégé transport',
+            alt: 'Thym 500 g : 165 DH'
           }
         },
         safran: {
@@ -643,6 +825,15 @@
           baseFacts: {
             product: 'Coffret Prestige Safran 5g (230 DH, ex. simulé)',
             delivery: 'Livraison express toutes villes du Maroc'
+          },
+          proCard: {
+            coop: 'Coopérative Pilote Taliouine',
+            title: 'Safran Taliouine Cat. I',
+            origin: 'Origine : Taliouine',
+            format: '2 g · Écrin hermétique',
+            price: '95 DH',
+            packaging: 'Coffret cadeau prêt à offrir',
+            alt: 'Coffret 5 g : 230 DH'
           }
         },
         amlou: {
@@ -662,6 +853,15 @@
           baseFacts: {
             product: 'Amlou 500g (115 DH) & Couscous 1kg (45 DH, ex. simulés)',
             delivery: 'Préparation fraîche + livraison suivie'
+          },
+          proCard: {
+            coop: 'Coopérative Pilote Terroir',
+            title: 'Amlou Amandes & Argan',
+            origin: 'Origine : Terroir Marocain',
+            format: '500 g · Pot hermétique',
+            price: '115 DH',
+            packaging: 'Fiche claire · Lot & poids',
+            alt: 'Couscous 1 kg : 45 DH'
           }
         }
       };
@@ -674,7 +874,7 @@
       };
 
       const state = {
-        coop: 'argan',
+        coop: 'majhoul',
         persona: 'warm_darija',
         customPrompt: '',
         humanTakeover: false,
@@ -808,8 +1008,18 @@
         const btnQuickTake = document.getElementById('btn-quick-takeover');
         const btnTake = document.getElementById('btn-human-takeover');
         const desc = document.getElementById('takeover-desc');
-        const botStatus = document.getElementById('wa-bot-status');
+        const assistantStatus = document.getElementById('wa-assistant-status');
         const input = document.getElementById('wa-input');
+
+        if (sc.proCard) {
+          document.getElementById('cat-pro-coop').textContent = sc.proCard.coop;
+          document.getElementById('cat-pro-title').textContent = sc.proCard.title;
+          document.getElementById('cat-pro-origin').textContent = sc.proCard.origin;
+          document.getElementById('cat-pro-format').textContent = sc.proCard.format;
+          document.getElementById('cat-pro-price').textContent = sc.proCard.price;
+          document.getElementById('cat-pro-packaging').textContent = sc.proCard.packaging;
+          document.getElementById('cat-pro-alt').textContent = sc.proCard.alt;
+        }
 
         banner.classList.toggle('is-active', state.humanTakeover);
         btnQuickTake.classList.toggle('is-paused', state.humanTakeover);
@@ -818,14 +1028,14 @@
           btnTake.textContent = '🤖 Reprendre l’assistant';
           btnTake.className = 'btn btn-primary btn-lg';
           desc.textContent = 'Mode humain actif : vos messages partent directement en votre nom.';
-          botStatus.textContent = 'Humain actif (assistant en pause)';
+          assistantStatus.textContent = 'Humain actif (assistant en pause)';
           input.placeholder = 'Répondre en tant qu’équipe…';
         } else {
           btnQuickTake.textContent = '✋ Prendre la main';
           btnTake.textContent = '✋ Prendre la main (Mettre en pause)';
           btnTake.className = 'btn btn-ochre btn-lg';
           desc.textContent = 'Assistant actif — basculez en mode humain en 1 clic.';
-          botStatus.textContent = 'Assistant Moncef · ' + (PERSONA_LABELS[state.persona] || state.persona);
+          assistantStatus.textContent = 'Assistant Moncef · ' + (PERSONA_LABELS[state.persona] || state.persona);
           input.placeholder = 'Tapez un message test…';
         }
 
@@ -992,12 +1202,38 @@
         handleIncoming('darija', txt, false);
       });
 
+      document.getElementById('btn-toggle-catalogue').addEventListener('click', function () {
+        const card = document.getElementById('catalogue-pro-card');
+        const btn = document.getElementById('btn-toggle-catalogue');
+        const icon = document.getElementById('catalogue-toggle-icon');
+        const open = card.hasAttribute('hidden');
+        if (open) {
+          card.removeAttribute('hidden');
+          btn.setAttribute('aria-expanded', 'true');
+          icon.textContent = 'Fermer ▾';
+        } else {
+          card.setAttribute('hidden', '');
+          btn.setAttribute('aria-expanded', 'false');
+          icon.textContent = 'Voir ›';
+        }
+      });
+
+      document.getElementById('btn-cat-order').addEventListener('click', function () {
+        const sc = SCENARIOS[state.coop];
+        if (state.humanTakeover) {
+          state.humanTakeover = false;
+          renderDashboard();
+        }
+        handleIncoming('order', 'Bghit n-confirmi : ' + sc.sampleOrderDesc, false);
+        document.querySelector('.phone-frame').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+
       document.getElementById('btn-quick-takeover').addEventListener('click', toggleTakeover);
       document.getElementById('btn-human-takeover').addEventListener('click', toggleTakeover);
       document.getElementById('btn-banner-resume').addEventListener('click', toggleTakeover);
 
       S.mountShell({ activeTab: 'demo' });
-      loadCoop('argan');
+      loadCoop('majhoul');
     })();
   </script>
 </body>

@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Atlas Coops &amp; Moncef Desk — Portail Live Demo</title>
-  <meta name="description" content="Portail mobile ultra-simple en 1 clic pour vos démos CCIS, ODCO, CRI et INDH avec Moncef (منصف) WhatsApp AI." />
+  <meta name="description" content="Portail mobile ultra-simple en 1 clic pour votre réunion CCIS Drâa-Tafilalet — Errachidia : Catalogue Pro, Moncef (منصف) WhatsApp et grille pilote." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Newsreader:opsz,wght@6..72,600;6..72,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -174,6 +174,99 @@
       background: var(--atlas);
       transition: width 0.25s ease;
     }
+    .value-pair {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+    }
+    @media (min-width: 720px) {
+      .value-pair {
+        grid-template-columns: 1fr 1fr;
+        gap: 0.65rem;
+      }
+    }
+    .value-pill {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      padding: 0.62rem 0.78rem;
+      border-radius: 13px;
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      font-size: 0.82rem;
+      line-height: 1.32;
+      color: var(--ink-soft);
+    }
+    .value-pill strong {
+      display: block;
+      color: var(--ink);
+      font-size: 0.86rem;
+      margin-bottom: 0.1rem;
+    }
+    .value-pill-icon {
+      font-size: 1.15rem;
+      flex-shrink: 0;
+      margin-top: 0.05rem;
+    }
+    .pricing-strip {
+      display: block;
+      text-decoration: none;
+      margin-top: 0.85rem;
+      padding: 0.78rem 0.9rem;
+      border-radius: 15px;
+      background: linear-gradient(135deg, var(--atlas-soft) 0%, #f3f7fa 100%);
+      border: 1.5px solid var(--atlas-border);
+      color: var(--ink);
+      transition: border-color 0.14s ease, box-shadow 0.14s ease;
+    }
+    .pricing-strip:hover {
+      border-color: var(--atlas);
+      box-shadow: var(--shadow-sm);
+      text-decoration: none;
+    }
+    .pricing-strip-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.48rem;
+    }
+    .pricing-strip-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--atlas-deep);
+    }
+    .pricing-strip-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.4rem;
+    }
+    @media (min-width: 680px) {
+      .pricing-strip-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+    .pricing-chip {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 10px;
+      padding: 0.45rem 0.6rem;
+      font-size: 0.8rem;
+      line-height: 1.25;
+      min-width: 0;
+    }
+    .pricing-chip strong {
+      display: block;
+      color: var(--ink);
+      font-size: 0.84rem;
+    }
+    .pricing-strip-note {
+      margin-top: 0.42rem;
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+    }
     .agents-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -201,7 +294,7 @@
         <span class="brand-mark" aria-hidden="true">A</span>
         <span class="brand-text">
           <span class="brand-title">Atlas Coops</span>
-          <span class="brand-sub">Moncef · CCIS Live Demo</span>
+          <span class="brand-sub">Moncef · CCIS Errachidia</span>
         </span>
       </a>
       <nav class="desktop-nav" aria-label="Navigation principale">
@@ -219,12 +312,29 @@
   </header>
 
   <main class="main-wrap">
-    <!-- Above the Fold: Clean Header + 2 Giant Actions + 4 Giant 1-Tap Tool Cards -->
+    <!-- Above the Fold: Clean Header + 2 Field Levers + 2 Giant Actions + 4 Giant 1-Tap Tool Cards -->
     <section class="hub-top" aria-label="Tableau de bord rapide">
       <h1 class="hub-greeting">Tout prêt en 1 clic</h1>
       <div class="hub-status-line" id="hub-status-line">
-        <span class="badge badge-atlas num" id="hub-essential-badge">0 / 4 infos</span>
-        <span id="hub-target-preview">Ajoutez vos infos en 30 sec</span>
+        <span class="badge badge-atlas num" id="hub-essential-badge">2 / 4 infos</span>
+        <span id="hub-target-preview">CCIS Drâa-Tafilalet — Errachidia · RDV 2026-12-29</span>
+      </div>
+    </section>
+
+    <section class="value-pair" aria-label="Double levier terrain">
+      <div class="value-pill">
+        <span class="value-pill-icon" aria-hidden="true">📦</span>
+        <div>
+          <strong>Exposition &amp; Catalogue Pro</strong>
+          <span>Fiche produit claire (photos, prix, poids, origine &amp; conseils packaging).</span>
+        </div>
+      </div>
+      <div class="value-pill">
+        <span class="value-pill-icon" aria-hidden="true">💬</span>
+        <div>
+          <strong>Vente &amp; Commandes 24/7 (Moncef)</strong>
+          <span>Réponses Darija/FR/EN écrit &amp; vocal, fiche commande prête, reprise humaine 1 clic.</span>
+        </div>
       </div>
     </section>
 
@@ -243,8 +353,8 @@
       <a href="./pitch-builder.html" class="tap-tool-card">
         <span class="tap-tool-icon" aria-hidden="true">🎤</span>
         <span class="tap-tool-body">
-          <span class="tap-tool-title" style="display:block;">Mon Pitch (3 min)</span>
-          <span class="tap-tool-sub" style="display:block;">5 actes FR + الدارجة et chrono en direct</span>
+          <span class="tap-tool-title" style="display:block;">Mon Pitch (4 axes)</span>
+          <span class="tap-tool-sub" style="display:block;">Parcours Directeur CCIS Errachidia (FR + الدارجة) &amp; tarifs</span>
         </span>
         <span class="tap-tool-arrow" aria-hidden="true">›</span>
       </a>
@@ -253,7 +363,7 @@
         <span class="tap-tool-icon" aria-hidden="true">💬</span>
         <span class="tap-tool-body">
           <span class="tap-tool-title" style="display:block;">Réponses CCIS (Q&amp;A)</span>
-          <span class="tap-tool-sub" style="display:block;">14 objections prêtes + mode Quiz</span>
+          <span class="tap-tool-sub" style="display:block;">18 objections prêtes + mode Quiz</span>
         </span>
         <span class="tap-tool-arrow" aria-hidden="true">›</span>
       </a>
@@ -262,7 +372,7 @@
         <span class="tap-tool-icon" aria-hidden="true">🤖</span>
         <span class="tap-tool-body">
           <span class="tap-tool-title" style="display:block;">Démo Moncef Live</span>
-          <span class="tap-tool-sub" style="display:block;">WhatsApp IA Argan, Miel, Safran + reprise humaine</span>
+          <span class="tap-tool-sub" style="display:block;">Dattes Majhoul (Errachidia), Argan, Miel, Safran + Catalogue Pro</span>
         </span>
         <span class="tap-tool-arrow" aria-hidden="true">›</span>
       </a>
@@ -276,6 +386,28 @@
         <span class="tap-tool-arrow" aria-hidden="true">›</span>
       </a>
     </section>
+
+    <a href="./pitch-builder.html#grille-tarifs" class="pricing-strip" aria-label="Voir la grille pilote et tarifs indicatifs">
+      <div class="pricing-strip-head">
+        <span class="pricing-strip-title">💡 Pilote &amp; Tarifs — Modèle transparent</span>
+        <span class="badge badge-ochre">Voir le détail ›</span>
+      </div>
+      <div class="pricing-strip-grid">
+        <div class="pricing-chip">
+          <span>Pilote CCIS (30j · 1–5 coop.)</span>
+          <strong class="num">0 DH</strong>
+        </div>
+        <div class="pricing-chip">
+          <span>Pack Coopérative</span>
+          <strong class="num">200–450 DH/mois</strong>
+        </div>
+        <div class="pricing-chip">
+          <span>Union / Distributeur</span>
+          <strong>Sur devis</strong>
+        </div>
+      </div>
+      <div class="pricing-strip-note">Grille indicative · ajustable avant signature · déploiement progressif par vagues de 5 coopératives.</div>
+    </a>
 
     <!-- Below the Fold: Compact Collapsible Sections -->
     <div class="below-fold-stack">
@@ -295,6 +427,7 @@
             <div><strong>Ville / Chambre :</strong> <span id="hub-prev-city"></span></div>
             <div><strong>Chiffres clés :</strong> <span id="hub-prev-nums"></span></div>
             <div><strong>Date du RDV :</strong> <span id="hub-prev-rdv"></span></div>
+            <div><strong>Pilote &amp; Tarifs :</strong> <span id="hub-prev-pilot"></span></div>
           </div>
           <div style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-top:0.85rem;">
             <button type="button" class="btn btn-sm btn-primary" data-open-edit-drawer>✏️ Modifier mes infos</button>
@@ -363,9 +496,10 @@
         }
 
         document.getElementById('hub-prev-name').innerHTML = S.fmtValueHtml(p.identityName, '[Votre Nom / Structure]');
-        document.getElementById('hub-prev-city').innerHTML = S.fmtValueHtml(p.cityCcIs, '[Ville / CCIS cible]');
+        document.getElementById('hub-prev-city').innerHTML = S.fmtValueHtml(p.cityCcIs, 'Errachidia');
         document.getElementById('hub-prev-nums').innerHTML = S.fmtValueHtml(p.keyNumbers, '[À saisir]');
-        document.getElementById('hub-prev-rdv').innerHTML = S.fmtValueHtml(p.meetingDate, '[À saisir]');
+        document.getElementById('hub-prev-rdv').innerHTML = S.fmtValueHtml(p.meetingDate, '2026-12-29');
+        document.getElementById('hub-prev-pilot').innerHTML = S.fmtValueHtml(p.pilotOffer, S.DEFAULT_PROFILE.pilotOffer);
         document.getElementById('hub-sync-time').textContent = S.formatUpdatedAt(p.updatedAt);
       }
 

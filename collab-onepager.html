@@ -38,9 +38,9 @@
       padding: 12mm;
       display: flex;
       flex-direction: column;
-      gap: 3.2mm;
-      font-size: 9pt;
-      line-height: 1.36;
+      gap: 2.6mm;
+      font-size: 8.6pt;
+      line-height: 1.32;
     }
     @media (max-width: 680px) {
       .a4-sheet {
@@ -222,6 +222,20 @@
       border: 1px solid #b5cce1;
       color: #133654;
     }
+    .op-pricing-bar {
+      background: #fdf4e2;
+      border: 1px solid #ebd09d;
+      border-inline-start: 3.5px solid #c58416;
+      border-radius: 3px;
+      padding: 1.7mm 2.8mm;
+      font-size: 7.45pt;
+      color: #4b3105;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 4px;
+    }
     .op-footer {
       margin-top: auto;
       border-top: 2px solid #073d2d;
@@ -289,7 +303,7 @@
         border: 1px dashed #c58416 !important;
         color: #6b4506 !important;
       }
-      .op-box, .op-kpi, .op-moncef-bar, .op-header, .op-footer {
+      .op-box, .op-kpi, .op-moncef-bar, .op-pricing-bar, .op-header, .op-footer {
         break-inside: avoid;
         page-break-inside: avoid;
       }
@@ -333,15 +347,15 @@
       <article class="a4-sheet" id="a4-sheet" aria-label="Aperçu A4 de la note de partenariat">
         <header class="op-header">
           <div>
-            <div class="op-brand-kicker">NOTE DE PARTENARIAT INSTITUTIONNEL · <bdi dir="auto" id="op-target-inst">[Nom de l’institution cible]</bdi></div>
-            <h2 class="op-title">Accélération Digitale des Coopératives sur WhatsApp IA</h2>
-            <p class="op-ar-sub ar" dir="rtl" lang="ar">مبادرة شراكة رابح-رابح لتسريع مبيعات التعاونيات المغربية عبر منصف (WhatsApp AI)</p>
+            <div class="op-brand-kicker">NOTE DE PARTENARIAT INSTITUTIONNEL · <bdi dir="auto" id="op-target-inst">CCIS Drâa-Tafilalet — Errachidia</bdi></div>
+            <h2 class="op-title">Exposition Pro &amp; Ventes WhatsApp des Coopératives</h2>
+            <p class="op-ar-sub ar" dir="rtl" lang="ar">مبادرة شراكة رابح-رابح: عرض احترافي ومبيعات عبر منصف (WhatsApp) لتعاونيات درعة-تافيلالت</p>
           </div>
           <div class="op-id-box">
             <strong id="op-id-name">[Votre Nom / Structure]</strong>
             <div id="op-id-role">[Votre rôle / titre]</div>
-            <div id="op-id-city">[Ville / CCIS cible]</div>
-            <div class="num" style="margin-top:2px;" id="op-id-date"></div>
+            <div id="op-id-city">Errachidia</div>
+            <div class="num" style="margin-top:2px;" id="op-id-date">RDV : 2026-12-29</div>
           </div>
         </header>
 
@@ -368,9 +382,9 @@
             <div class="op-box op-box-tint">
               <h3>Ce que votre institution obtient (Pilote offert)</h3>
               <ul class="op-list">
-                <li><strong>Pilote clé-en-main gratuit (<span class="num">14</span> jours)</strong> pour une cohorte volontaire (<span id="op-pilot-cohort">[À saisir]</span>) sans charge technique.</li>
-                <li><strong>Inclusion digitale concrète :</strong> zéro application complexe, tout s’opère directement sur WhatsApp en Darija, FR et EN.</li>
-                <li><strong>Rapport d’impact co-brandé</strong> (J+<span class="num">30</span> / J+<span class="num">90</span>) : coopératives équipées, temps de réponse, commandes traitées et escalades B2B.</li>
+                <li><strong>Pilote clé-en-main gratuit (<span class="num">30</span> jours · <span class="num">0 DH</span>)</strong> pour <strong><span class="num">1</span> à <span class="num">5</span> coopératives</strong> (<span id="op-pilot-cohort">[À saisir]</span>) sans charge technique.</li>
+                <li><strong>Double levier concret :</strong> <strong>Exposition / Catalogue Pro</strong> (photos, prix, poids, origine &amp; conseils packaging) + <strong>Commandes WhatsApp 24/7</strong> (Darija/FR/EN).</li>
+                <li><strong>Rapport d’impact co-brandé</strong> (J+<span class="num">30</span> / J+<span class="num">90</span>) : coopératives équipées, temps de réponse, commandes et escalades B2B.</li>
                 <li><strong>Neutralité &amp; réversibilité :</strong> aucune exclusivité ni engagement annuel contraignant.</li>
               </ul>
             </div>
@@ -393,9 +407,9 @@
           </h3>
           <div class="op-three-col">
             <div class="op-box">
-              <h3>Paliers <span class="num">J+30</span> · Pilote <span class="num">14j</span></h3>
-              <p style="margin:0; font-size:7.7pt; color:#1d302a;" id="op-goal-30">[À saisir]</p>
-              <p style="margin:1.1mm 0 0; font-size:6.9pt; color:#496059;">Mise en place sur WhatsApp, catalogue pilote &amp; suivi terrain.</p>
+              <h3>Palier <span class="num">J+30</span> · Pilote <span class="num">30j</span></h3>
+              <p style="margin:0; font-size:7.6pt; color:#1d302a;" id="op-goal-30">[À saisir]</p>
+              <p style="margin:0.9mm 0 0; font-size:6.8pt; color:#496059;">Catalogue pro + Moncef WhatsApp sur 1 à 5 coopératives.</p>
             </div>
             <div class="op-box">
               <h3>Paliers <span class="num">J+90</span> · Validation</h3>
@@ -435,18 +449,23 @@
             <span>5. La Solution — Moncef (<bdi dir="rtl" class="ar">منصف</bdi>) Assistant WhatsApp</span>
             <span style="font-size:6.8pt; font-weight:600;">En production réelle · Jazolino Do Brazil (Casablanca)</span>
           </h3>
-          <p style="margin:0; font-size:7.7pt; color:#133654;">
-            Assistant commercial WhatsApp 24/7 adapté aux coopératives marocaines (Argan, Miel, Safran, Amlou, Couscous, Artisanat) : accueil et réponses en <strong>Darija (arabe &amp; Arabizi), Français et Anglais</strong> (texte &amp; vocaux), <strong>ton et catalogue sur mesure par coopérative</strong>, tarifs et zones de livraison encadrés, et <strong>tableau de suivi équipe avec reprise humaine en 1 clic</strong>.
+          <p style="margin:0; font-size:7.55pt; color:#133654;">
+            Double levier adapté aux filières de Drâa-Tafilalet (<strong>Dattes Majhoul</strong>, Henné, Rose, Argan, Miel, Safran) : <strong>fiche catalogue standardisée</strong> (photos, poids, origine, conseils packaging) + assistant WhatsApp 24/7 en <strong>Darija, Français et Anglais</strong> (texte &amp; vocaux), calcul des frais de livraison par zone, intégration aux paiements/livraisons existants et <strong>reprise humaine en 1 clic</strong>.
           </p>
           <div class="op-spec-chips">
-            <span class="op-spec-chip">WhatsApp 24/7 · Aucune appli à installer</span>
-            <span class="op-spec-chip">Darija · FR · EN (texte &amp; vocaux)</span>
-            <span class="op-spec-chip">Ton &amp; catalogue 100% sur mesure</span>
-            <span class="op-spec-chip">Tarifs, horaires &amp; zones encadrés</span>
-            <span class="op-spec-chip">Reprise humaine en 1 clic &amp; suivi</span>
-            <span class="op-spec-chip">Mise en place &amp; accompagnement dédié</span>
+            <span class="op-spec-chip">Catalogue Pro &amp; conseils packaging</span>
+            <span class="op-spec-chip">WhatsApp 24/7 · Darija · FR · EN</span>
+            <span class="op-spec-chip">Tarifs, poids &amp; zones encadrés</span>
+            <span class="op-spec-chip">Paiements &amp; livraisons existants</span>
+            <span class="op-spec-chip">Reprise humaine en 1 clic</span>
+            <span class="op-spec-chip">Accompagnement dédié</span>
           </div>
         </section>
+
+        <div class="op-pricing-bar" aria-label="Modèle Pilote et Abonnement indicatif">
+          <span><strong>Modèle Pilote &amp; Abonnement (indicatif) :</strong> Pilote <span class="num">30j</span> : <strong><span class="num">0 DH</span></strong> (<span class="num">1–5</span> coop.) · Pack Coopérative : <strong><span class="num">200–450 DH/mois</span></strong> · Déploiement par vagues de <span class="num">5</span></span>
+          <span style="font-size:6.8pt; color:#6b4506;">Ajustable avant signature</span>
+        </div>
 
         <footer class="op-footer">
           <div>
@@ -486,14 +505,13 @@
 
       function renderSheet(profile) {
         const p = profile || S.getProfile();
-        setField('op-target-inst', p.targetInstitution, '[Nom de l’institution cible]');
+        setField('op-target-inst', p.targetInstitution, 'CCIS Drâa-Tafilalet — Errachidia');
         setField('op-id-name', p.identityName, '[Votre Nom / Structure]');
         setField('op-id-role', p.identityRole, '[Votre rôle / titre]');
-        setField('op-id-city', p.cityCcIs, '[Ville / CCIS cible]');
+        setField('op-id-city', p.cityCcIs, 'Errachidia');
 
         const dateEl = document.getElementById('op-id-date');
-        const todayStr = new Date().toLocaleDateString('fr-FR', { dateStyle: 'medium' });
-        dateEl.textContent = S.isPlaceholder(p.meetingDate) ? todayStr : ('RDV : ' + p.meetingDate);
+        dateEl.textContent = 'RDV : ' + (S.isPlaceholder(p.meetingDate) ? '2026-12-29' : p.meetingDate);
 
         setField('op-stat-years', p.yearsExperience, '[À saisir]');
         setField('op-stat-projects', p.projectsDelivered, '[À saisir]');
